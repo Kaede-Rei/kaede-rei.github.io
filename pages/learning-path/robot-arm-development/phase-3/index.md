@@ -1,12 +1,12 @@
 ---
-title: "三、机械臂外设开发"
-layout: technical-doc
-contentType: learning-phase
-track: robot-arm-development
-order: 3
+title: "三、外设与作业单元开发"
+layout: "technical-doc"
+contentType: "learning-phase"
+track: "robot-arm-development"
+order: 4
 parentLink: "/learning-path/robot-arm-development"
-summary: "明确视觉设备、末端工具、示教装置和辅助设备的接口与运行条件，完成系统联调和任务验证"
-phase: phase-3
+summary: "相机、力觉、工具和示教设备的安装、接线、固件、测量与整机协作"
+phase: "phase-3"
 ---
 
-外设按独立设备明确机械、电气、本地固件与局部控制的职责，向机械臂提供可解释的动作、数据、坐标和状态；本部分说明设备实际能够执行和测量什么、接入需要哪些条件，感知算法与整臂控制、规划和任务在第二部分展开
+相机提供观测，夹爪作用于工件，示教装置提供人工输入，辅助轴与工位设备改变作业条件；各外设作为可独立测试的设备，分别记录机械、电气、采集接口、局部固件与整机协作关系

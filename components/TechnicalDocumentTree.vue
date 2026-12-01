@@ -36,7 +36,7 @@ function toggleSection(id: string, event: MouseEvent) {
     <ul>
       <li v-for="section in sections" :key="section.id">
         <div class="technical-tree-section" :class="{ 'is-current': section.path === currentPath, 'has-branch-motion': movingSection === section.id }">
-          <button type="button" :aria-expanded="expanded.includes(section.id)"
+          <button v-if="section.children.length" type="button" :aria-expanded="expanded.includes(section.id)"
             :aria-label="`${expanded.includes(section.id) ? '收起' : '展开'}${section.title}`"
             @click="toggleSection(section.id, $event)">
             <span class="i-ri-arrow-right-s-line" aria-hidden="true" />
@@ -47,7 +47,7 @@ function toggleSection(id: string, event: MouseEvent) {
           </RouterLink>
         </div>
         <Transition name="technical-branch" :css="movingSection === section.id">
-          <ul v-show="expanded.includes(section.id)" class="technical-tree-children" :inert="!expanded.includes(section.id)">
+          <ul v-if="section.children.length" v-show="expanded.includes(section.id)" class="technical-tree-children" :inert="!expanded.includes(section.id)">
             <li v-for="entry in section.children" :key="entry.path">
               <RouterLink :to="entry.path" custom v-slot="{ href, navigate }">
                 <a :href="href" :aria-current="entry.path === currentPath ? 'page' : undefined"
@@ -73,7 +73,7 @@ function toggleSection(id: string, event: MouseEvent) {
 .technical-branch-leave-active { transition: opacity 120ms ease, translate 120ms ease; }
 .technical-branch-enter-from, .technical-branch-leave-to { opacity: 0; translate: 0 -7px; }
 .technical-tree a { min-width: 0; min-height: 36px; padding: 7px 6px; color: var(--ink); font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
-.technical-tree-section a { display: flex; align-items: center; font-weight: 600; }
+.technical-tree-section a { grid-column: 2; display: flex; align-items: center; font-weight: 600; }
 .technical-tree .technical-tree-children { margin: 0 0 5px 13px; padding-left: 8px; border-inline-start: 1px solid var(--line); }
 .technical-tree-children a { display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: start; gap: 6px; border-radius: 6px; }
 .technical-tree-children a > span:first-child { margin-top: .14em; color: var(--muted); }

@@ -20,6 +20,7 @@ const sections = computed(() => robotArmDocumentSections(router.getRoutes()))
 const currentPath = computed(() => route.path.replace(/\/$/, ''))
 const section = computed(() => sections.value.find(item => item.id === frontmatter.value.phase))
 const listing = computed(() => {
+  if (frontmatter.value.hideDocumentIndex === true) return []
   if (currentPath.value === robotArmDevelopmentPath) return sections.value
   if (section.value?.path === currentPath.value) return section.value.children
   return []

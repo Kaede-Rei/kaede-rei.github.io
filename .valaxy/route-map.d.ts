@@ -181,6 +181,48 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/learning-path/robot-arm-development/appendix/': RouteRecordInfo<
+      '/learning-path/robot-arm-development/appendix/',
+      '/learning-path/robot-arm-development/appendix',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/robot-arm-development/appendix/a': RouteRecordInfo<
+      '/learning-path/robot-arm-development/appendix/a',
+      '/learning-path/robot-arm-development/appendix/a',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/robot-arm-development/appendix/b': RouteRecordInfo<
+      '/learning-path/robot-arm-development/appendix/b',
+      '/learning-path/robot-arm-development/appendix/b',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/robot-arm-development/appendix/c': RouteRecordInfo<
+      '/learning-path/robot-arm-development/appendix/c',
+      '/learning-path/robot-arm-development/appendix/c',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/robot-arm-development/appendix/references/': RouteRecordInfo<
+      '/learning-path/robot-arm-development/appendix/references/',
+      '/learning-path/robot-arm-development/appendix/references',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/robot-arm-development/guide/': RouteRecordInfo<
+      '/learning-path/robot-arm-development/guide/',
+      '/learning-path/robot-arm-development/guide',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/learning-path/robot-arm-development/phase-1/': RouteRecordInfo<
       '/learning-path/robot-arm-development/phase-1/',
       '/learning-path/robot-arm-development/phase-1',
@@ -188,37 +230,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-1/1-1': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-1/1-1',
-      '/learning-path/robot-arm-development/phase-1/1-1',
+    '/learning-path/robot-arm-development/phase-1/1': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-1/1',
+      '/learning-path/robot-arm-development/phase-1/1',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-1/1-2': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-1/1-2',
-      '/learning-path/robot-arm-development/phase-1/1-2',
+    '/learning-path/robot-arm-development/phase-1/2': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-1/2',
+      '/learning-path/robot-arm-development/phase-1/2',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-1/1-3': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-1/1-3',
-      '/learning-path/robot-arm-development/phase-1/1-3',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-1/1-4': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-1/1-4',
-      '/learning-path/robot-arm-development/phase-1/1-4',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-1/1-5': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-1/1-5',
-      '/learning-path/robot-arm-development/phase-1/1-5',
+    '/learning-path/robot-arm-development/phase-1/3': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-1/3',
+      '/learning-path/robot-arm-development/phase-1/3',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -230,107 +258,51 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-1': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-1',
-      '/learning-path/robot-arm-development/phase-2/2-1',
+    '/learning-path/robot-arm-development/phase-2/4': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/4',
+      '/learning-path/robot-arm-development/phase-2/4',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-10': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-10',
-      '/learning-path/robot-arm-development/phase-2/2-10',
+    '/learning-path/robot-arm-development/phase-2/5': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/5',
+      '/learning-path/robot-arm-development/phase-2/5',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-11': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-11',
-      '/learning-path/robot-arm-development/phase-2/2-11',
+    '/learning-path/robot-arm-development/phase-2/6': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/6',
+      '/learning-path/robot-arm-development/phase-2/6',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-12': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-12',
-      '/learning-path/robot-arm-development/phase-2/2-12',
+    '/learning-path/robot-arm-development/phase-2/7': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/7',
+      '/learning-path/robot-arm-development/phase-2/7',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-13': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-13',
-      '/learning-path/robot-arm-development/phase-2/2-13',
+    '/learning-path/robot-arm-development/phase-2/8': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/8',
+      '/learning-path/robot-arm-development/phase-2/8',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-14': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-14',
-      '/learning-path/robot-arm-development/phase-2/2-14',
+    '/learning-path/robot-arm-development/phase-2/9': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/9',
+      '/learning-path/robot-arm-development/phase-2/9',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-2/2-15': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-15',
-      '/learning-path/robot-arm-development/phase-2/2-15',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-2': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-2',
-      '/learning-path/robot-arm-development/phase-2/2-2',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-3': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-3',
-      '/learning-path/robot-arm-development/phase-2/2-3',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-4': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-4',
-      '/learning-path/robot-arm-development/phase-2/2-4',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-5': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-5',
-      '/learning-path/robot-arm-development/phase-2/2-5',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-6': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-6',
-      '/learning-path/robot-arm-development/phase-2/2-6',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-7': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-7',
-      '/learning-path/robot-arm-development/phase-2/2-7',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-8': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-8',
-      '/learning-path/robot-arm-development/phase-2/2-8',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-2/2-9': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-2/2-9',
-      '/learning-path/robot-arm-development/phase-2/2-9',
+    '/learning-path/robot-arm-development/phase-2/basics': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-2/basics',
+      '/learning-path/robot-arm-development/phase-2/basics',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -342,44 +314,30 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-3/3-1': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-3/3-1',
-      '/learning-path/robot-arm-development/phase-3/3-1',
+    '/learning-path/robot-arm-development/phase-3/10': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-3/10',
+      '/learning-path/robot-arm-development/phase-3/10',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-3/3-2': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-3/3-2',
-      '/learning-path/robot-arm-development/phase-3/3-2',
+    '/learning-path/robot-arm-development/phase-3/11': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-3/11',
+      '/learning-path/robot-arm-development/phase-3/11',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-3/3-3': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-3/3-3',
-      '/learning-path/robot-arm-development/phase-3/3-3',
+    '/learning-path/robot-arm-development/phase-3/12': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-3/12',
+      '/learning-path/robot-arm-development/phase-3/12',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-3/3-4': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-3/3-4',
-      '/learning-path/robot-arm-development/phase-3/3-4',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-3/3-5': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-3/3-5',
-      '/learning-path/robot-arm-development/phase-3/3-5',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-3/3-6': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-3/3-6',
-      '/learning-path/robot-arm-development/phase-3/3-6',
+    '/learning-path/robot-arm-development/phase-3/basics': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-3/basics',
+      '/learning-path/robot-arm-development/phase-3/basics',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -391,30 +349,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-4/4-1': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-4/4-1',
-      '/learning-path/robot-arm-development/phase-4/4-1',
+    '/learning-path/robot-arm-development/phase-4/13': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-4/13',
+      '/learning-path/robot-arm-development/phase-4/13',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-4/4-2': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-4/4-2',
-      '/learning-path/robot-arm-development/phase-4/4-2',
+    '/learning-path/robot-arm-development/phase-4/14': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-4/14',
+      '/learning-path/robot-arm-development/phase-4/14',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/robot-arm-development/phase-4/4-3': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-4/4-3',
-      '/learning-path/robot-arm-development/phase-4/4-3',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/learning-path/robot-arm-development/phase-4/references/': RouteRecordInfo<
-      '/learning-path/robot-arm-development/phase-4/references/',
-      '/learning-path/robot-arm-development/phase-4/references',
+    '/learning-path/robot-arm-development/phase-4/15': RouteRecordInfo<
+      '/learning-path/robot-arm-development/phase-4/15',
+      '/learning-path/robot-arm-development/phase-4/15',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -641,39 +592,63 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/learning-path/robot-arm-development/appendix/index.md': {
+      routes:
+        | '/learning-path/robot-arm-development/appendix/'
+      views:
+        | never
+    }
+    'pages/learning-path/robot-arm-development/appendix/a.md': {
+      routes:
+        | '/learning-path/robot-arm-development/appendix/a'
+      views:
+        | never
+    }
+    'pages/learning-path/robot-arm-development/appendix/b.md': {
+      routes:
+        | '/learning-path/robot-arm-development/appendix/b'
+      views:
+        | never
+    }
+    'pages/learning-path/robot-arm-development/appendix/c.md': {
+      routes:
+        | '/learning-path/robot-arm-development/appendix/c'
+      views:
+        | never
+    }
+    'pages/learning-path/robot-arm-development/appendix/references/index.md': {
+      routes:
+        | '/learning-path/robot-arm-development/appendix/references/'
+      views:
+        | never
+    }
+    'pages/learning-path/robot-arm-development/guide/index.md': {
+      routes:
+        | '/learning-path/robot-arm-development/guide/'
+      views:
+        | never
+    }
     'pages/learning-path/robot-arm-development/phase-1/index.md': {
       routes:
         | '/learning-path/robot-arm-development/phase-1/'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-1/1-1.md': {
+    'pages/learning-path/robot-arm-development/phase-1/1.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-1/1-1'
+        | '/learning-path/robot-arm-development/phase-1/1'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-1/1-2.md': {
+    'pages/learning-path/robot-arm-development/phase-1/2.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-1/1-2'
+        | '/learning-path/robot-arm-development/phase-1/2'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-1/1-3.md': {
+    'pages/learning-path/robot-arm-development/phase-1/3.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-1/1-3'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-1/1-4.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-1/1-4'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-1/1-5.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-1/1-5'
+        | '/learning-path/robot-arm-development/phase-1/3'
       views:
         | never
     }
@@ -683,93 +658,45 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-1.md': {
+    'pages/learning-path/robot-arm-development/phase-2/4.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-1'
+        | '/learning-path/robot-arm-development/phase-2/4'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-10.md': {
+    'pages/learning-path/robot-arm-development/phase-2/5.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-10'
+        | '/learning-path/robot-arm-development/phase-2/5'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-11.md': {
+    'pages/learning-path/robot-arm-development/phase-2/6.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-11'
+        | '/learning-path/robot-arm-development/phase-2/6'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-12.md': {
+    'pages/learning-path/robot-arm-development/phase-2/7.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-12'
+        | '/learning-path/robot-arm-development/phase-2/7'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-13.md': {
+    'pages/learning-path/robot-arm-development/phase-2/8.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-13'
+        | '/learning-path/robot-arm-development/phase-2/8'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-14.md': {
+    'pages/learning-path/robot-arm-development/phase-2/9.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-14'
+        | '/learning-path/robot-arm-development/phase-2/9'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-2/2-15.md': {
+    'pages/learning-path/robot-arm-development/phase-2/basics.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-2/2-15'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-2.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-2'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-3.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-3'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-4.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-4'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-5.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-5'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-6.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-6'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-7.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-7'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-8.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-8'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-2/2-9.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-2/2-9'
+        | '/learning-path/robot-arm-development/phase-2/basics'
       views:
         | never
     }
@@ -779,39 +706,27 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-3/3-1.md': {
+    'pages/learning-path/robot-arm-development/phase-3/10.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-3/3-1'
+        | '/learning-path/robot-arm-development/phase-3/10'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-3/3-2.md': {
+    'pages/learning-path/robot-arm-development/phase-3/11.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-3/3-2'
+        | '/learning-path/robot-arm-development/phase-3/11'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-3/3-3.md': {
+    'pages/learning-path/robot-arm-development/phase-3/12.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-3/3-3'
+        | '/learning-path/robot-arm-development/phase-3/12'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-3/3-4.md': {
+    'pages/learning-path/robot-arm-development/phase-3/basics.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-3/3-4'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-3/3-5.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-3/3-5'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-3/3-6.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-3/3-6'
+        | '/learning-path/robot-arm-development/phase-3/basics'
       views:
         | never
     }
@@ -821,27 +736,21 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-4/4-1.md': {
+    'pages/learning-path/robot-arm-development/phase-4/13.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-4/4-1'
+        | '/learning-path/robot-arm-development/phase-4/13'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-4/4-2.md': {
+    'pages/learning-path/robot-arm-development/phase-4/14.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-4/4-2'
+        | '/learning-path/robot-arm-development/phase-4/14'
       views:
         | never
     }
-    'pages/learning-path/robot-arm-development/phase-4/4-3.md': {
+    'pages/learning-path/robot-arm-development/phase-4/15.md': {
       routes:
-        | '/learning-path/robot-arm-development/phase-4/4-3'
-      views:
-        | never
-    }
-    'pages/learning-path/robot-arm-development/phase-4/references/index.md': {
-      routes:
-        | '/learning-path/robot-arm-development/phase-4/references/'
+        | '/learning-path/robot-arm-development/phase-4/15'
       views:
         | never
     }

@@ -19,15 +19,40 @@ function validateChapter({ data, content, path, route }: MarkdownPage) {
     throw new Error(`${path}: 学习章节的字段或阶段无效`)
 
   const slug = chapter.path.slice(chapter.path.lastIndexOf('/') + 1)
-  const chapterNumber = slug.match(/^(\d+)(?:-(\d+))?$/)
-  const titleNumber = chapter.title.match(/^(\d+(?:\.\d+)?)\.\s/)
-  const major = Number(chapterNumber?.[1])
-  const phaseNumber = chapter.track === 'electrical-control' ? Math.max(major - 1, 1) : major
-  const order = Number(chapterNumber?.[2] ?? (phaseNumber === 1 ? major : 1))
-  const expectedPath = context.track.path + (chapter.track === 'electrical-control' ? '' : `/phase-${phaseNumber}`)
-  if (chapter.path !== `${expectedPath}/${slug}` || chapter.phase !== `phase-${phaseNumber}`
-    || order !== chapter.order || titleNumber?.[1] !== slug.replace('-', '.'))
-    throw new Error(`${path}: 章节标题、编号、顺序或阶段与路由不一致`)
+  if (chapter.track === 'robot-arm-development') {
+    let validNumber = false
+    if (chapter.phase === 'appendix') {
+      const order = ['a', 'b', 'c'].indexOf(slug) + 1
+      validNumber = order > 0 && chapter.order === order
+        && chapter.title.startsWith(`${slug.toUpperCase()}. `)
+    } else if (slug === 'basics') {
+      validNumber = ['phase-2', 'phase-3'].includes(chapter.phase)
+        && chapter.order === 1 && chapter.title.startsWith('基础、')
+    } else {
+      const ranges: Record<string, [number, number]> = {
+        'phase-1': [1, 3],
+        'phase-2': [4, 9],
+        'phase-3': [10, 12],
+        'phase-4': [13, 15],
+      }
+      const range = ranges[chapter.phase]
+      const number = Number(slug)
+      validNumber = !!range && /^[1-9]\d?$/.test(slug)
+        && number >= range[0] && number <= range[1]
+        && chapter.order === number && chapter.title.startsWith(`${number}. `)
+    }
+    if (!validNumber || chapter.path !== `${context.phase.overviewLink}/${slug}`)
+      throw new Error(`${path}: 笔记标题、编号、顺序或分组与路由不一致`)
+  } else {
+    const chapterNumber = slug.match(/^(\d+)(?:-(\d+))?$/)
+    const titleNumber = chapter.title.match(/^(\d+(?:\.\d+)?)\.\s/)
+    const major = Number(chapterNumber?.[1])
+    const phaseNumber = Math.max(major - 1, 1)
+    const order = Number(chapterNumber?.[2] ?? (phaseNumber === 1 ? major : 1))
+    if (chapter.path !== `${context.track.path}/${slug}` || chapter.phase !== `phase-${phaseNumber}`
+      || order !== chapter.order || titleNumber?.[1] !== slug.replace('-', '.'))
+      throw new Error(`${path}: 章节标题、编号、顺序或阶段与路由不一致`)
+  }
 
   const hasBody = content.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)
     .some(line => line.trim() && !/^\s*#{1,6}(?:\s|$)/.test(line))

@@ -1,29 +1,23 @@
 ---
 title: "机械臂系统开发"
-layout: technical-doc
-contentType: learning-route
-track: robot-arm-development
-order: 2
+layout: "technical-doc"
+contentType: "learning-route"
+track: "robot-arm-development"
+order: 1
 parentLink: "/learning-path"
-summary: "从机械臂本体设计、软件开发与外设接入，走到仿真验证和实机部署"
+summary: "以视觉抓放为线索，整理本体、软件、外设和整机验证中的原理、算例与实验方法"
+hideDocumentIndex: true
 ---
 
-## 全书结构与术语分层
+以一件工件的视觉抓放为线索，整理本体设计、软件开发、外设接入和整机验收中的原理、算例与实验方法；验证目标是在规定工具、负载和工况下，可靠完成最初定义的作业
 
-| 部分 | 回答的问题 | 要点 |
-| --- | --- | --- |
-| 一、机械臂本体设计 | 机械本体能否支撑任务？ | 构型、结构、传动、执行器、电气与走线、几何/动力学模型、装配与验证报告 |
-| 二、机械臂软件开发 | 如何把模型变成可执行、可验证的运动？ | 软件架构、设备接口、实时运行、建模/标定、控制、规划、任务、学习、仿真与部署 |
-| 三、机械臂外设开发 | 相机、工具、示教与辅助设备如何接入？ | 设备边界、接口语义、时间/坐标约定、联调与验收 |
-| 附录 | 怎样选择运行架构并开展验证？ | 章节实现矩阵、三种架构的实施路线、仿真平台实践与参考资料 |
+## 首页总目录
 
-| 层级 | 核心问题 | 典型术语、算法与接口 |
-| --- | --- | --- |
-| 设备/接口层 | 命令与反馈如何可靠传输？ | EtherCAT（CoE、DC）、CAN/CAN FD（CANopen）、RS-485/Modbus、EtherNet/IP、PROFINET、DDS、gRPC；CiA 402；CSP/CSV/CST、MIT 模式 |
-| 关节层 | 单个关节如何稳定跟踪？ | PID、串级 P-PI、前馈、重力/摩擦补偿、计算力矩控制、DOB、抗饱和、增益调度 |
-| 建模层 | 几何与动力学量如何计算？ | DH/MDH、POE、Jacobian、RNEA/ABA/CRBA、Lagrange/Newton–Euler、最小二乘辨识 |
-| 状态估计层 | 不可直接测量的状态如何获得？ | 低通/互补滤波、KF/EKF/UKF、动量观测器、扰动观测器 |
-| 控制层 | 末端如何跟踪与交互？ | 计算力矩、操作空间控制（OSC）、阻抗/导纳、力位混合、LQR/MPC、IBVS/PBVS |
-| 规划层 | 如何在约束下找到运动？ | RRT/RRT\*、PRM、A\*、CHOMP/STOMP/TrajOpt、TOPP、TOTG、Ruckig |
-| 任务层 | 如何选择并组织动作？ | 状态机、行为树、PDDL/HTN、TAMP、PDDLStream、MoveIt Task Constructor |
-| 学习层 | 如何从数据中获得策略？ | 行为克隆、ACT、Diffusion Policy、PPO/SAC、Sim2Real、VLA |
+| 主题 | 内容导航 |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [导读、一次视觉抓放，整台机械臂怎样工作](/learning-path/robot-arm-development/guide) | 抓放流程与系统图 · 模块职责 · 三条开发路线与实践顺序 |
+| [一、本体设计与机电实现](/learning-path/robot-arm-development/phase-1) | [1. 作业需求、构型与工作空间](/learning-path/robot-arm-development/phase-1/1)<br>[2. 结构、传动、驱动选型与供电走线](/learning-path/robot-arm-development/phase-1/2)<br>[3. 装配、零位、质量参数与本体验证](/learning-path/robot-arm-development/phase-1/3) |
+| [二、机械臂软件开发](/learning-path/robot-arm-development/phase-2) | [基础、软件架构与运行基础](/learning-path/robot-arm-development/phase-2/basics)<br>[4. 机械臂建模、标定与参数辨识](/learning-path/robot-arm-development/phase-2/4)<br>[5. 状态估计与环境感知](/learning-path/robot-arm-development/phase-2/5)<br>[6. 驱动接入与关节执行](/learning-path/robot-arm-development/phase-2/6)<br>[7. 运动控制、力控制与柔顺交互](/learning-path/robot-arm-development/phase-2/7)<br>[8. 运动规划与轨迹生成](/learning-path/robot-arm-development/phase-2/8)<br>[9. 操作技能与任务编排](/learning-path/robot-arm-development/phase-2/9) |
+| [三、外设与作业单元开发](/learning-path/robot-arm-development/phase-3) | [基础、外设边界与共同接口](/learning-path/robot-arm-development/phase-3/basics)<br>[10. 相机、力觉与测量设备](/learning-path/robot-arm-development/phase-3/10)<br>[11. 夹爪、工具与辅助轴](/learning-path/robot-arm-development/phase-3/11)<br>[12. 示教器、遥操作与人工接管](/learning-path/robot-arm-development/phase-3/12) |
+| [四、仿真、实机联调与验收](/learning-path/robot-arm-development/phase-4) | [13. 从模型仿真、单关节上机到整臂运行](/learning-path/robot-arm-development/phase-4/13)<br>[14. 视觉抓放全过程与故障诊断](/learning-path/robot-arm-development/phase-4/14)<br>[15. 性能验收、参数维护与复测](/learning-path/robot-arm-development/phase-4/15) |
+| [附录、按需查阅](/learning-path/robot-arm-development/appendix) | [A. 三种架构的详细分工与实施路线](/learning-path/robot-arm-development/appendix/a) · [B. 仿真平台对照](/learning-path/robot-arm-development/appendix/b) · [C. 术语与故障索引](/learning-path/robot-arm-development/appendix/c) · [参考资料](/learning-path/robot-arm-development/appendix/references) |

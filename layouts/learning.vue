@@ -27,7 +27,7 @@ const summary = computed(() => context.value?.phase.description || track.value?.
       </nav>
       <KaedeMastheadTitle>{{ title }}</KaedeMastheadTitle>
       <p data-masthead-copy class="learning-description">{{ summary }}</p>
-      <p v-if="context" data-masthead-copy="detail" class="learning-audience">适合：{{ context.phase.audience }}</p>
+      <p v-if="context?.phase.audience" data-masthead-copy="detail" class="learning-audience">适合：{{ context.phase.audience }}</p>
     </header>
     <nav v-if="!track" class="learning-track-links" aria-label="技术积累方向">
       <RouterLink v-for="entry in currentLearningTracks" :key="entry.path" v-viewport-entrance:learning-tracks="'pair'" :to="entry.path" data-scene-card="panel">

@@ -41,7 +41,7 @@ const showChapters = computed(() => context.value || track.value?.path.endsWith(
       </h2>
       <template v-if="!context">
         <p v-viewport-entrance.fade>{{ section.description }}</p>
-        <p v-viewport-entrance.fade class="learning-audience">适合：{{ section.audience }}</p>
+        <p v-if="section.audience" v-viewport-entrance.fade class="learning-audience">适合：{{ section.audience }}</p>
       </template>
       <p v-viewport-entrance.fade class="learning-count">{{ section.readable }} 个章节可阅读</p>
 

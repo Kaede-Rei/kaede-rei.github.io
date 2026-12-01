@@ -2,6 +2,39 @@ import { robotArmDevelopmentPath } from '../theme/utils/robot-arm-development'
 
 const oldArmPath = '/learning-path/arm-motion-control'
 
+const updatedArmPages: Record<string, string> = {
+  '/phase-1/1-1': '/phase-1/1',
+  '/phase-1/1-2': '/phase-1/2',
+  '/phase-1/1-3': '/phase-1/3',
+  '/phase-1/1-4': '/phase-1/3',
+  '/phase-1/1-5': '/phase-1/3',
+  '/phase-2/2-1': '/phase-2/basics',
+  '/phase-2/2-2': '/phase-2/6',
+  '/phase-2/2-3': '/phase-2/basics',
+  '/phase-2/2-4': '/phase-2/4',
+  '/phase-2/2-5': '/phase-2/4',
+  '/phase-2/2-6': '/phase-2/5',
+  '/phase-2/2-7': '/phase-2/7',
+  '/phase-2/2-8': '/phase-2/7',
+  '/phase-2/2-9': '/phase-2/8',
+  '/phase-2/2-10': '/phase-2/8',
+  '/phase-2/2-11': '/phase-2/9',
+  '/phase-2/2-12': '/phase-2',
+  '/phase-2/2-13': '/phase-2',
+  '/phase-2/2-14': '/phase-4/13',
+  '/phase-2/2-15': '/phase-4/13',
+  '/phase-3/3-1': '/phase-3/basics',
+  '/phase-3/3-2': '/phase-3/10',
+  '/phase-3/3-3': '/phase-3/11',
+  '/phase-3/3-4': '/phase-3/12',
+  '/phase-3/3-5': '/phase-3/11',
+  '/phase-3/3-6': '/phase-4/14',
+  '/phase-4/4-1': '/appendix/a',
+  '/phase-4/4-2': '/appendix/b',
+  '/phase-4/4-3': '/appendix/b',
+  '/phase-4/references': '/appendix/references',
+}
+
 const armRedirects = [
   { from: ['', '/index'], to: '' },
   { from: ['/phase-1', '/phase-1/index', '/phase-1/1-4'], to: '/phase-1' },
@@ -19,7 +52,13 @@ const armRedirects = [
   { from: ['/phase-3/3-2'], to: '/phase-4/4-3' },
 ]
 
-export const legacyArmRedirects = armRedirects.map(({ from, to }) => ({
-  from: from.map(suffix => oldArmPath + suffix),
-  to: robotArmDevelopmentPath + to,
-}))
+export const legacyArmRedirects = [
+  ...armRedirects.map(({ from, to }) => ({
+    from: from.map(suffix => oldArmPath + suffix),
+    to: robotArmDevelopmentPath + (updatedArmPages[to] ?? to),
+  })),
+  ...Object.entries(updatedArmPages).map(([from, to]) => ({
+    from: [from, `${from}/index`].map(suffix => robotArmDevelopmentPath + suffix),
+    to: robotArmDevelopmentPath + to,
+  })),
+]

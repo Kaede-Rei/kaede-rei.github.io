@@ -16,7 +16,7 @@ export function robotArmDocumentSections(routes: RouteRecordNormalized[]): Techn
   return robotArmDevelopmentTrack.phases.map((phase) => {
     const children = learningChapters(routes, robotArmDevelopmentTrack, phase)
       .map(({ title, path }) => ({ title, path }))
-    if (phase.id === 'phase-4') children.push({ title: '参考资料', path: robotArmDevelopmentReferencesPath })
+    if (phase.id === 'appendix') children.push({ title: '参考资料', path: robotArmDevelopmentReferencesPath })
 
     return { id: phase.id, title: phase.title, path: phase.overviewLink, children }
   })
