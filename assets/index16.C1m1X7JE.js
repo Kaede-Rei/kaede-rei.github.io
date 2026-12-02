@@ -1,0 +1,1 @@
+import{Ft as e,Pt as t,Tt as n}from"./theme.COnj3zZX.js";var r=n({cast(e){return typeof e==`string`&&(e={name:e}),e},defaults:{"@type":`ListItem`},resolve(n,r){return typeof n.item==`string`?n.item=e(r.meta.host,n.item):typeof n.item==`object`&&(n.item=t(n.item,r)),n}});export{r as listItemResolver};

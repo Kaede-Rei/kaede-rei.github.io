@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 255" role="img" aria-labelledby="t d">
+  <title id="t">加热控制的反馈、前馈与扰动补偿</title>
+  <desc id="d">参考前馈、误差反馈与扰动补偿在请求处相加，再经过限幅作用到热对象，温度传感器产生下一次测量</desc>
+  <defs><marker id="a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M0 0 10 4 0 8" fill="#354e57"/></marker></defs>
+  <rect width="590" height="255" rx="12" fill="#f5f7f5"/>
+  <g fill="none" stroke="#354e57" stroke-width="2" marker-end="url(#a)">
+    <path d="M32 129H89 M120 129H153 M240 129H284 M318 129H359 M424 129H465 M533 129H570"/>
+    <path d="M60 129V49H157 M240 49H301V111 M551 129V196H103V147 M397 149V212H303V148"/>
+    <path d="M496 63V108"/>
+  </g>
+  <g fill="#e3f0ed" stroke="#31724d" stroke-width="1.5">
+    <rect x="157" y="31" width="83" height="36" rx="5"/><rect x="155" y="111" width="85" height="37" rx="5"/>
+    <rect x="361" y="111" width="63" height="37" rx="5"/><rect x="466" y="111" width="67" height="37" rx="5"/>
+    <circle cx="105" cy="129" r="15"/><circle cx="301" cy="129" r="15"/>
+  </g>
+  <rect x="319" y="197" width="74" height="31" rx="4" fill="#fae6d7" stroke="#be501e"/>
+  <g fill="#19343a" font-size="18" font-family="system-ui,sans-serif" text-anchor="middle">
+    <text x="198" y="55">参考前馈</text><text x="197" y="135">反馈控制</text><text x="393" y="135">限幅</text><text x="500" y="135">热对象</text>
+    <text x="105" y="135">Σ</text><text x="301" y="135">Σ</text><text x="356" y="218">观测器</text>
+    <text x="39" y="114">目标 r</text><text x="556" y="113">温升 x</text><text x="496" y="53">热扰动 d</text>
+    <text x="172" y="188">− 测量 y</text><text x="278" y="234">− 估计扰动</text>
+  </g>
+  <path d="M546 196H408V213H394" fill="none" stroke="#354e57" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#a)"/>
+</svg>

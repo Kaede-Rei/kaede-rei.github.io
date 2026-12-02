@@ -1,0 +1,1 @@
+import{Tt as e}from"./theme.COnj3zZX.js";var t=e({defaults:{"@type":`PostalAddress`}});export{t as addressResolver};

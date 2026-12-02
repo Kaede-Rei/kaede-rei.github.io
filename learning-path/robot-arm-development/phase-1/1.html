@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html  lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/brand/atil-mark.png">
+    <script>
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{opacity:0!important}</style><style>body{transition:opacity .15s ease}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      if (!links[i].sheet) return;
+    }
+    reveal();
+  }
+  new MutationObserver(check).observe(document.head, {
+    childList: true,
+    attributes: true,
+    attributeFilter: ["media", "rel"]
+  });
+  addEventListener("load", reveal);
+  if (maxDuration)
+    setTimeout(reveal, maxDuration);
+})(5000)</script>
+    <script>
+    const locale = localStorage.getItem('valaxy-locale') || 'zh-CN';
+    document.documentElement.setAttribute('lang', locale);
+    </script>
+    
+  <script type="module" crossorigin src="/assets/index.Cgk2ywLm.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.CYVBeYYp.js">
+  <link rel="modulepreload" crossorigin href="/assets/framework.BxU7WtNw.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-i18n.COkzp55q.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/@vueuse/motion.CyH62ANl.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/dayjs.D-Oligom.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/pinia.kLFMDsOw.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-router.DSsatk_i.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme.COnj3zZX.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/nprogress.D5yedX_s.js">
+  <link rel="stylesheet" crossorigin href="/assets/style.4vbH0-UN.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="modulepreload" crossorigin href="/assets/theme.COnj3zZX.js">
+<link rel="modulepreload" crossorigin href="/assets/1.B_z9larL.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.D73S4XMk.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. 作业需求、构型与工作空间 · Kaede Rei</title>
+<script data-hid="post-layout">(function applyPostLayouts(layouts) {
+	document.documentElement.dataset.desktopPostLayout = layouts.desktop;
+	document.documentElement.dataset.mobilePostLayout = layouts.mobile;
+})((function readPostLayouts() {
+	const defaults = {
+		version: 2,
+		desktop: "image",
+		mobile: "image"
+	};
+	try {
+		const storage = window.localStorage;
+		const key = "kaede-post-layout-v2";
+		const isDesktop = (mode) => mode === "image" || mode === "text" || mode === "alternate";
+		const isMobile = (mode) => mode === "image" || mode === "text";
+		const saved = storage.getItem(key);
+		if (saved !== null) {
+			const value = JSON.parse(saved);
+			return {
+				version: 2,
+				desktop: value?.version === 2 && isDesktop(value.desktop) ? value.desktop : "image",
+				mobile: value?.version === 2 && isMobile(value.mobile) ? value.mobile : "image"
+			};
+		}
+		const legacy = storage.getItem("kaede-post-layout");
+		const migrated = {
+			version: 2,
+			desktop: isDesktop(legacy) ? legacy : "image",
+			mobile: isMobile(legacy) ? legacy : "image"
+		};
+		if (legacy !== null) storage.setItem(key, JSON.stringify(migrated));
+		return migrated;
+	} catch {
+		return defaults;
+	}
+})())</script>
+<meta name="description" content="把作业流程、工具、负载、姿态与节拍转成构型和工作空间要求">
+<meta property="og:description" content="把作业流程、工具、负载、姿态与节拍转成构型和工作空间要求">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:locale:alternate" content>
+<meta property="og:site_name" content="Kaede Rei の 小窝 · 机器人开发与技术笔记">
+<meta property="og:title" content="1. 作业需求、构型与工作空间 · Kaede Rei">
+<meta property="og:image" content="https://kaede-rei.github.io/images/optimized/hero-1920.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaede-rei.github.io/learning-path/robot-arm-development/phase-1/1">
+<link rel="icon" href="/images/brand/atil-mark.png" type="image/png">
+<meta name="generator" content="Valaxy 0.28.4">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="canonical" href="https://kaede-rei.github.io/learning-path/robot-arm-development/phase-1/1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1. 作业需求、构型与工作空间 · Kaede Rei">
+<meta name="twitter:description" content="把作业流程、工具、负载、姿态与节拍转成构型和工作空间要求">
+<meta name="twitter:image" content="https://kaede-rei.github.io/images/optimized/hero-1920.webp">
+</head>
+<body>
+  <div id="app"><!--[--><a class="kaede-skip-link" href="#main-content" data-v-9218f8cb>跳转到正文</a><header class="kaede-navbar" data-v-9218f8cb><div class="kaede-navbar-inner" data-v-9218f8cb><a href="/" class="kaede-brand" data-v-9218f8cb><img src="/images/kaede-rei-avatar.jpg" alt width="36" height="36" data-v-9218f8cb><span data-v-9218f8cb>Kaede Rei</span></a><nav class="kaede-nav-links" aria-label="主导航" data-v-9218f8cb><!--[--><a href="/" class="" data-v-9218f8cb>首页</a><a href="/archives" class="" data-v-9218f8cb>文章</a><a aria-current="location" href="/learning-path" class="is-current" data-v-9218f8cb>技术积累</a><a href="/about" class="" data-v-9218f8cb>关于</a><!--]--><span class="kaede-nav-indicator" aria-hidden="true" data-v-9218f8cb></span></nav><div class="kaede-nav-tools" data-v-9218f8cb><button type="button" class="kaede-search-trigger" aria-label="搜索文章与学习内容" aria-keyshortcuts="Control+K Meta+K" title="搜索文章与学习内容（Ctrl / ⌘ + K）" data-v-9218f8cb><span class="i-ri-search-line" aria-hidden="true" data-v-9218f8cb></span><kbd data-v-9218f8cb>Ctrl K</kbd></button><label class="kaede-theme-control" data-v-9218f8cb><span class="i-ri-contrast-2-line" aria-hidden="true" data-v-9218f8cb></span><select aria-label="显示主题" title="显示主题" data-v-9218f8cb><option value="auto" data-v-9218f8cb selected>跟随系统</option><option value="light" data-v-9218f8cb>浅色</option><option value="dark" data-v-9218f8cb>深色</option></select></label><button type="button" class="kaede-menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="kaede-mobile-nav" data-v-9218f8cb><span class="kaede-menu-symbol kaede-menu-symbol--open i-ri-menu-line" aria-hidden="true" data-v-9218f8cb></span><span class="kaede-menu-symbol kaede-menu-symbol--close i-ri-close-line" aria-hidden="true" data-v-9218f8cb></span></button></div><nav id="kaede-mobile-nav" class="kaede-mobile-nav" inert aria-label="移动导航" data-v-9218f8cb><!--[--><a href="/" class="" style="--menu-step:0;" data-v-9218f8cb>首页</a><a href="/archives" class="" style="--menu-step:1;" data-v-9218f8cb>文章</a><a aria-current="location" href="/learning-path" class="is-current" style="--menu-step:2;" data-v-9218f8cb>技术积累</a><a href="/about" class="" style="--menu-step:3;" data-v-9218f8cb>关于</a><!--]--></nav></div></header><main id="main-content" tabindex="-1" class="has-technical-doc-layout kaede-main" data-v-9218f8cb><div class="kaede-reader technical-doc-reader" data-v-9218f8cb data-v-fb36886b><aside class="technical-doc-sidebar" aria-label="文档列表" data-v-fb36886b><a href="/learning-path/robot-arm-development" class="technical-doc-tree-title" data-v-fb36886b>机械臂系统开发</a><div class="technical-doc-tree-scroll" data-v-fb36886b><nav class="technical-tree" aria-label="机械臂系统开发文档" data-v-fb36886b data-v-f7bd408e><ul data-v-f7bd408e><!--[--><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><!----><a href="/learning-path/robot-arm-development/guide" data-v-f7bd408e data-v-f7bd408e>导读、一次视觉抓放，整台机械臂怎样工作</a></div><!----></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="true" aria-label="收起一、本体设计与机电实现" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-1" data-v-f7bd408e data-v-f7bd408e>一、本体设计与机电实现</a></div><ul class="technical-tree-children" style="" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-1/1" aria-current="page" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>1. 作业需求、构型与工作空间</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-1/2" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>2. 结构、传动、驱动选型与供电走线</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-1/3" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>3. 装配、零位、质量参数与本体验证</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开二、机械臂软件开发" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-2" data-v-f7bd408e data-v-f7bd408e>二、机械臂软件开发</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/basics" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>基础、软件架构与运行基础</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/4" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>4. 机械臂建模、标定与参数辨识</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/5" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>5. 状态估计与环境感知</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/6" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>6. 驱动接入与关节执行</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/7" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>7. 运动控制、力控制与柔顺交互</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/8" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>8. 运动规划与轨迹生成</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/9" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>9. 操作技能与任务编排</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开三、外设与作业单元开发" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-3" data-v-f7bd408e data-v-f7bd408e>三、外设与作业单元开发</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/basics" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>基础、外设边界与共同接口</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/10" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>10. 相机、力觉与测量设备</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/11" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>11. 夹爪、工具与辅助轴</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/12" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>12. 示教器、遥操作与人工接管</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开四、仿真、实机联调与验收" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-4" data-v-f7bd408e data-v-f7bd408e>四、仿真、实机联调与验收</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-4/13" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>13. 从模型仿真、单关节上机到整臂运行</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-4/14" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>14. 视觉抓放全过程与故障诊断</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-4/15" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>15. 性能验收、参数维护与复测</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开附录、按需查阅" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/appendix" data-v-f7bd408e data-v-f7bd408e>附录、按需查阅</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/a" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>A. 三种架构的详细分工与实施路线</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/b" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>B. 仿真平台对照</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/c" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>C. 术语与故障索引</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/references" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>参考资料</span></a></li><!--]--></ul></li><!--]--></ul></nav></div></aside><article class="kaede-post kaede-page content technical-document" data-v-fb36886b><header class="kaede-page-header" data-route-masthead="document" data-v-fb36886b><nav class="kaede-breadcrumb" aria-label="面包屑" data-v-fb36886b><a href="/learning-path" class="" data-v-fb36886b>技术积累</a><!--[--><span aria-hidden="true" data-v-fb36886b>/</span><a href="/learning-path/robot-arm-development" class="" data-v-fb36886b>机械臂系统开发</a><!--]--><!--[--><span aria-hidden="true" data-v-fb36886b>/</span><a href="/learning-path/robot-arm-development/phase-1" class="" data-v-fb36886b>一、本体设计与机电实现</a><!--]--></nav><h1 class="kaede-page-title" tabindex="-1" data-v-fb36886b><span class="kaede-masthead-window"><span class="kaede-masthead-title"><!--[-->1. 作业需求、构型与工作空间<!--]--></span></span></h1><p data-masthead-copy class="kaede-page-summary" data-v-fb36886b>把作业流程、工具、负载、姿态与节拍转成构型和工作空间要求</p></header><div class="kaede-markdown-frame" data-v-fb36886b><!--[--><article class="markdown-body"><!--[--><div class="prose"><!--[--><p><strong>本节目录</strong></p><ul><li><a href="#_1-1-%E4%BB%8E%E5%AE%8C%E6%95%B4%E4%BD%9C%E4%B8%9A%E7%A1%AE%E5%AE%9A%E6%80%A7%E8%83%BD%E9%9C%80%E6%B1%82">1.1. 从完整作业确定性能需求</a></li><li><a href="#_1-2-%E6%9E%84%E5%9E%8B%E3%80%81%E8%87%AA%E7%94%B1%E5%BA%A6%E4%B8%8E%E8%BF%9E%E7%BB%AD%E5%8F%AF%E8%BE%BE%E6%80%A7">1.2. 构型、自由度与连续可达性</a></li><li><a href="#_1-3-%E5%B7%A5%E4%BD%9C%E7%A9%BA%E9%97%B4%E3%80%81%E5%B0%BA%E5%AF%B8%E4%B8%8E%E9%A9%B1%E5%8A%A8%E5%B8%83%E7%BD%AE">1.3. 工作空间、尺寸与驱动布置</a></li><li><a href="#_1-4-%E6%8A%8A%E9%9C%80%E6%B1%82%E8%90%BD%E5%88%B0%E5%90%8C%E4%B8%80%E6%AC%A1%E6%8A%93%E6%94%BE">1.4. 把需求落到同一次抓放</a></li></ul><p><strong>问题：</strong> 工具能碰到工件，为什么仍可能完不成抓放</p><p>沿“看清目标—接近—夹持—提起—搬运—放下—退出”写出完整运动过程，先确定必须达到的位置、姿态、负载和节拍，再选构型与尺寸；主线先完成一项限定工位内的视觉抓放，进阶时再比较冗余、闭链或辅助轴方案</p><h2 id="_1-1-从完整作业确定性能需求" tabindex="-1">1.1. 从完整作业确定性能需求 <a class="header-anchor" href="#_1-1-从完整作业确定性能需求" aria-label="Permalink to &quot;1.1. 从完整作业确定性能需求&quot;">​</a></h2><p>设计首先需要描述完整作业过程：操作什么对象，工具从哪里接近，以什么姿态执行动作，是否接触环境，以及完成后如何退出和转移；据此确定自由度、臂展、安装方式、运动空间和运行环境</p><p>负载应包含工具、相机、转接板、工件及作业反力；其中物体的质量、质心和惯量用于描述自身负载，接触产生的力与力矩应另外说明方向、作用位置和持续条件，分别保留这些负载量及相应作用关系</p><p>例如，同为 1 kg 的负载，在重力力臂分别为 0.1 m 和 0.3 m 时，对同一转轴产生的重力力矩约为 0.98 N·m 和 2.94 N·m；这里的力臂是转轴到重力作用线的垂直距离，机械臂自身各部分的负载还需另外计入</p><p>性能要求应在同一组任务条件下核对</p><table><thead><tr><th>需要明确的条件</th><th>对系统开发的实际含义</th></tr></thead><tbody><tr><td>工具、持物、质心位置及接触反力</td><td>决定关节负载、变形和模型参数；更换工具后需要重新核对</td></tr><tr><td>关键位置、姿态、接近与退出方向</td><td>决定任务是否有连续可行的运动过程，而不只是末端能否碰到目标点</td></tr><tr><td>关节与末端速度、加速度、节拍</td><td>区分各自的单位和约束；节拍应包含加减速、稳定等待及工具操作时间</td></tr><tr><td>绝对定位、重复定位和轨迹误差</td><td>分别关注到达位置的偏差、多次到达的离散程度及运动过程的偏差，各自采用相应测量指标</td></tr><tr><td>负载、温度、接近方向和测量方法</td><td>决定性能数据的适用条件，便于区分结构问题、标定问题和控制问题</td></tr></tbody></table><p>常见错误是分别证明“空载时够快”“低速时能承重”“某个姿态足够准”，随后将三项结果拼成整机能力；正文中的设计判断应落实到实际工具、负载、姿态和轨迹能够同时满足要求，否则软件只能降低速度、调整路径或缩小可用范围</p><p>还应区分静态保持、动态运动、持续运行和紧急停止工况，在质量、刚度、体积、能耗、制造成本及维护空间之间作出取舍；设计取舍需要说明受限的能力，例如减重带来的挠曲是否影响定位，维护空间是否影响回零工装的安装</p><h2 id="_1-2-构型、自由度与连续可达性" tabindex="-1">1.2. 构型、自由度与连续可达性 <a class="header-anchor" href="#_1-2-构型、自由度与连续可达性" aria-label="Permalink to &quot;1.2. 构型、自由度与连续可达性&quot;">​</a></h2><p>比较串联、并联、混联，以及转动和移动关节组合时，应先识别运动链、约束关系和独立自由度，再判断哪些位置与姿态分量必须由机械臂主动控制；冗余自由度可用于避障、远离关节极限或改善姿态，但会增加求解和协调工作</p><p>确定自由度数量后，继续检查轴线布局、连杆尺寸、腕部结构及关节行程，确认目标位置能否以所需姿态到达，并沿允许的接近方向完成操作</p><p>例如，工具尖端能够到达孔口，但工具轴线不能与孔轴线对齐，或者对齐后没有直线插入和退出空间，该构型仍不满足插入任务；这样的失败需要先检查机构与工位关系，再决定是否调整构型、工位或求解方法</p><p>构型评估应覆盖完整路径，并同时检查奇异位形、自碰撞、本体与环境碰撞、工具和线缆包络；接近奇异位形时，某些末端运动可能需要很大的关节速度，因此“几何上能经过”还需与实际速度和力矩能力一起判断</p><p>逆运动学存在多解时，应确认关键作业段能否沿连续分支运动，是否需要跨越关节极限或经过不适合执行任务的姿态；这些问题会直接影响路径规划、轨迹连续性及可用工作区域</p><p>构型还决定刚度与惯量分布、走线和装配难度；闭链和耦合传动需要明确独立坐标及约束，后续模型与驱动映射应保持一致，使软件中的多轴关系与机械耦合对应</p><h2 id="_1-3-工作空间、尺寸与驱动布置" tabindex="-1">1.3. 工作空间、尺寸与驱动布置 <a class="header-anchor" href="#_1-3-工作空间、尺寸与驱动布置" aria-label="Permalink to &quot;1.3. 工作空间、尺寸与驱动布置&quot;">​</a></h2><p>从关键作业姿态反推连杆长度和关节行程，结合工具长度、安装高度、退让空间和维护需求反复校核；增加臂展会改变负载力臂、惯量和变形，尺寸调整后应重新检查承载和运动能力</p><p>比较电机随动、远置驱动和传动耦合方案时，要追踪新增质量由哪些上游关节承受，以及远置驱动引入了什么传动柔性、摩擦或耦合关系；腕部增加一个部件，往往会同时改变腕部、肘部和肩部的负载，不能只核对部件所在的关节轴</p><p>先计算不利姿态下的重力力矩，再根据代表性运动估算加减速力矩、速度和功率需求；静态最不利姿态未必对应动态最大负载，停留、加速、减速和接触作业应分别检查</p><p>初选可采用运动学模型、简化结构模型和近似动力学计算；随着尺寸、传动和质量分布明确，再迭代到可信的部件参数与实际运动循环，具体的力矩—速度及热能力校核见<a href="/learning-path/robot-arm-development/phase-1/2#_2-3-电机、驱动器与关节传感器">2.3 节</a></p><p>本阶段应能说明：机械臂在什么工具、负载、姿态和运动条件下有望完成任务，哪些限制已经有计算或测量依据，哪些仍是待验证估计；这些条件将成为后续模型、轨迹生成和控制限值的输入</p><h2 id="_1-4-把需求落到同一次抓放" tabindex="-1">1.4. 把需求落到同一次抓放 <a class="header-anchor" href="#_1-4-把需求落到同一次抓放" aria-label="Permalink to &quot;1.4. 把需求落到同一次抓放&quot;">​</a></h2><p>给主线机械臂选定工件、夹爪、相机安装和工位布局，画出观察、预抓取、夹持、抬升、放置与退出姿态；逐段注明工具方向、周围间隙、持物状态及速度要求，再核对相邻姿态能否连续连接</p><p>用 1.1 的 1 kg 载荷算例检查一次布局改动：力臂从 0.1 m 增至 0.3 m，附加静态力矩从约 0.98 N·m 增至 2.94 N·m；这个变化可能来自更长的工具或更远的抓点，机械臂本体与其他附件的负载继续分别计入；据此确定受影响的关节，并将新工作点用于 <a href="/learning-path/robot-arm-development/phase-1/2#_2-3-电机、驱动器与关节传感器">2.3 节</a> 的驱动选型</p><p>工位图同时标出人员可能进入的位置、夹挤处、运动范围及可能跌落的负载；据此明确机械防护、保护输入与输出、运行许可对应的责任边界；机械设计提供结构与保持能力，运行许可按<a href="/learning-path/robot-arm-development/phase-2/basics">软件基础</a>配置，设备响应见<a href="/learning-path/robot-arm-development/phase-2/6">第 6 节</a>，最终在<a href="/learning-path/robot-arm-development/phase-4/13">第 13–15 节</a>结合实物验证</p><p>需求统一记录工具、负载、姿态与运行条件；验收按<a href="/learning-path/robot-arm-development/phase-4/15">第 15 节</a>使用这组条件评价是否完成最初定义的作业</p><!--]--><!--[--><!--]--></div><!--]--><!----><!----></article><!--]--><!--[--><!--]--><!--[--><!--]--></div><!----><nav class="kaede-post-nav" aria-label="前后文档" data-v-fb36886b><a href="/learning-path/robot-arm-development/phase-1" class="" data-scene-card="row" data-v-fb36886b><span data-scene-part="meta" data-v-fb36886b>← 上一篇</span><strong data-scene-part="title" data-v-fb36886b>一、本体设计与机电实现</strong></a><a href="/learning-path/robot-arm-development/phase-1/2" class="kaede-next" data-scene-card="row" data-v-fb36886b><span data-scene-part="meta" data-v-fb36886b>下一篇 →</span><strong data-scene-part="title" data-v-fb36886b>2. 结构、传动、驱动选型与供电走线</strong></a></nav></article><!----><button type="button" class="technical-documents-toggle" aria-haspopup="dialog" aria-controls="technical-documents-dialog" data-v-fb36886b><span class="i-ri-file-list-3-line" aria-hidden="true" data-v-fb36886b></span>文档 </button><dialog id="technical-documents-dialog" class="technical-documents-dialog kaede-modal-panel" aria-labelledby="technical-documents-title" data-v-fb36886b><div class="technical-documents-panel" data-v-fb36886b><header data-v-fb36886b><h2 id="technical-documents-title" data-v-fb36886b>文档</h2><button type="button" aria-label="关闭文档列表" autofocus data-v-fb36886b><span class="i-ri-close-line" aria-hidden="true" data-v-fb36886b></span></button></header><div class="technical-doc-tree-scroll" data-v-fb36886b><a href="/learning-path/robot-arm-development" class="technical-doc-tree-title" data-v-fb36886b data-v-fb36886b>机械臂系统开发</a><nav class="technical-tree" aria-label="机械臂系统开发文档" data-v-fb36886b data-v-f7bd408e><ul data-v-f7bd408e><!--[--><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><!----><a href="/learning-path/robot-arm-development/guide" data-v-f7bd408e data-v-f7bd408e>导读、一次视觉抓放，整台机械臂怎样工作</a></div><!----></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="true" aria-label="收起一、本体设计与机电实现" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-1" data-v-f7bd408e data-v-f7bd408e>一、本体设计与机电实现</a></div><ul class="technical-tree-children" style="" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-1/1" aria-current="page" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>1. 作业需求、构型与工作空间</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-1/2" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>2. 结构、传动、驱动选型与供电走线</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-1/3" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>3. 装配、零位、质量参数与本体验证</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开二、机械臂软件开发" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-2" data-v-f7bd408e data-v-f7bd408e>二、机械臂软件开发</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/basics" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>基础、软件架构与运行基础</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/4" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>4. 机械臂建模、标定与参数辨识</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/5" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>5. 状态估计与环境感知</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/6" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>6. 驱动接入与关节执行</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/7" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>7. 运动控制、力控制与柔顺交互</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/8" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>8. 运动规划与轨迹生成</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-2/9" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>9. 操作技能与任务编排</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开三、外设与作业单元开发" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-3" data-v-f7bd408e data-v-f7bd408e>三、外设与作业单元开发</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/basics" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>基础、外设边界与共同接口</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/10" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>10. 相机、力觉与测量设备</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/11" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>11. 夹爪、工具与辅助轴</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-3/12" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>12. 示教器、遥操作与人工接管</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开四、仿真、实机联调与验收" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/phase-4" data-v-f7bd408e data-v-f7bd408e>四、仿真、实机联调与验收</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-4/13" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>13. 从模型仿真、单关节上机到整臂运行</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-4/14" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>14. 视觉抓放全过程与故障诊断</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/phase-4/15" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>15. 性能验收、参数维护与复测</span></a></li><!--]--></ul></li><li data-v-f7bd408e><div class="technical-tree-section" data-v-f7bd408e><button type="button" aria-expanded="false" aria-label="展开附录、按需查阅" data-v-f7bd408e><span class="i-ri-arrow-right-s-line" aria-hidden="true" data-v-f7bd408e></span></button><a href="/learning-path/robot-arm-development/appendix" data-v-f7bd408e data-v-f7bd408e>附录、按需查阅</a></div><ul class="technical-tree-children" inert style="display:none;" data-v-f7bd408e><!--[--><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/a" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>A. 三种架构的详细分工与实施路线</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/b" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>B. 仿真平台对照</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/c" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>C. 术语与故障索引</span></a></li><li data-v-f7bd408e><a href="/learning-path/robot-arm-development/appendix/references" data-v-f7bd408e data-v-f7bd408e><span class="i-ri-file-text-line" aria-hidden="true" data-v-f7bd408e></span><span data-v-f7bd408e>参考资料</span></a></li><!--]--></ul></li><!--]--></ul></nav></div></div></dialog></div></main><footer class="kaede-footer" data-v-9218f8cb><div data-v-9218f8cb><a href="/" class="kaede-footer-name" data-v-9218f8cb>Kaede Rei の 小窝</a><p data-v-9218f8cb>记录代码、工具与机器人开发中的具体问题</p></div><div class="kaede-footer-links" data-v-9218f8cb><a href="/links" class="" data-v-9218f8cb>友情链接</a><a href="https://github.com/Kaede-Rei" data-v-9218f8cb>GitHub</a><a href="mailto:kaerei86@gmail.com" data-v-9218f8cb>邮箱</a><a href="/atom.xml" data-v-9218f8cb>RSS</a></div><small data-v-9218f8cb>© 2026 Kaede Rei · 由 Valaxy 驱动 · 布局参考 <a href="https://github.com/hairyf/valaxy-theme-hairy" data-v-9218f8cb>Hairy</a></small></footer><!----><!--[--><!--]--><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"app":{"showLoading":true}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://kaede-rei.github.io/#identity","@type":"Person","name":"Kaede Rei","url":"https://kaede-rei.github.io/","image":{"@id":"https://kaede-rei.github.io/#/schema/image/1"},"sameAs":["https://github.com/Kaede-Rei","https://space.bilibili.com/24410561","mailto:kaerei86@gmail.com","/atom.xml"]},{"@id":"https://kaede-rei.github.io/#website","@type":"WebSite","dateModified":"2026-12-02T17:44:10.034Z","datePublished":"2026-12-02T17:44:10.034Z","inLanguage":"zh-CN","name":"1. 作业需求、构型与工作空间","url":"https://kaede-rei.github.io/","publisher":{"@id":"https://kaede-rei.github.io/#identity"}},{"@id":"https://kaede-rei.github.io/#webpage","@type":"WebPage","description":"把作业流程、工具、负载、姿态与节拍转成构型和工作空间要求","name":"1. 作业需求、构型与工作空间 · Kaede Rei","url":"https://kaede-rei.github.io/","about":{"@id":"https://kaede-rei.github.io/#identity"},"isPartOf":{"@id":"https://kaede-rei.github.io/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://kaede-rei.github.io/"]}]},{"@id":"https://kaede-rei.github.io/#/schema/image/1","@type":"ImageObject","contentUrl":"https://kaede-rei.github.io/images/kaede-rei-avatar.jpg","inLanguage":"zh-CN","url":"https://kaede-rei.github.io/images/kaede-rei-avatar.jpg"}]}</script>
+  
+</body>
+</html>
