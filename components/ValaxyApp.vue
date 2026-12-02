@@ -122,7 +122,7 @@ function setNavbarHidden(hidden: boolean, instant = false) {
   const animate = !instant && !reduceMotion.value && typeof panel.animate === 'function'
   let frames: Keyframe[] = []
   if (animate) {
-    // A reversal starts from the transform currently visible on screen.
+    // A reversal starts from the transform currently visible on screen
     const style = getComputedStyle(panel)
     const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform)
     const opacity = Number(style.opacity)
@@ -152,7 +152,7 @@ function resetNavbarPosition() {
   if (!navbar.value) return
   revealNavbar()
   cancelAnimationFrame(navbarResetFrame)
-  // Read the position after Vue Router restores the destination page's scroll.
+  // Read the position after Vue Router restores the destination page's scroll
   navbarResetFrame = requestAnimationFrame(() => {
     measureNavbar()
     scrollEdge = navbarScrollPosition()
@@ -176,7 +176,7 @@ function updateNavbar() {
     return
   }
 
-  // Accumulate a direction change across small deltas so a trackpad never chatters.
+  // Accumulate a direction change across small deltas so a trackpad never chatters
   scrollEdge = navbarHidden.value ? Math.max(scrollEdge, y) : Math.min(scrollEdge, y)
   if (navbarHidden.value ? scrollEdge - y < 8 : y - scrollEdge < 16) return
   setNavbarHidden(!navbarHidden.value)
@@ -225,7 +225,7 @@ function setMenuOpen(open: boolean, fromPointer = false) {
   }
 
   menuVisible.value = true
-  // Retarget the existing motion value so its current velocity carries through.
+  // Retarget the existing motion value so its current velocity carries through
   void Promise.resolve(menuSpring.set({ y: target })).then(() => {
     if (transition === menuTransition && !menuOpen.value)
       menuVisible.value = false

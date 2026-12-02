@@ -64,7 +64,7 @@ function scrollToAnchor(target: HTMLElement, pointer: boolean) {
     scrollPosition.y = window.scrollY
     activeScroll = new AbortController()
     const { signal } = activeScroll
-    // Release the spring before Lenis reads this same wheel event.
+    // Release the spring before Lenis reads this same wheel event
     window.addEventListener('wheel', stopAnchorScroll, { capture: true, passive: true, signal })
     window.addEventListener('touchmove', stopAnchorScroll, { passive: true, signal })
     window.addEventListener('keydown', (event) => {

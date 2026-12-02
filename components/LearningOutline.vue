@@ -24,7 +24,7 @@ const sections = computed(() => {
     }
   })
 })
-const showChapters = computed(() => context.value || track.value?.path.endsWith('/electrical-control'))
+const showChapters = computed(() => Boolean(context.value))
 </script>
 
 <template>
@@ -43,7 +43,7 @@ const showChapters = computed(() => context.value || track.value?.path.endsWith(
         <p v-viewport-entrance.fade>{{ section.description }}</p>
         <p v-if="section.audience" v-viewport-entrance.fade class="learning-audience">适合：{{ section.audience }}</p>
       </template>
-      <p v-viewport-entrance.fade class="learning-count">{{ section.readable }} 个章节可阅读</p>
+      <p v-if="section.chapters.length" v-viewport-entrance.fade class="learning-count">{{ section.readable }} 个章节可阅读</p>
 
       <ul v-if="showChapters" class="learning-chapters">
         <li v-for="chapter in section.chapters" :key="chapter.path" v-viewport-entrance:chapter-list="'editorial'" data-scene-card="row">

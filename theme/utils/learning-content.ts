@@ -1,6 +1,5 @@
 import type { EditableTreeNode } from 'vue-router/unplugin'
-import { chapterFromRoute, learningContext, learningMeta, learningPath, learningTracks } from './learning'
-import { robotArmDevelopmentPath, robotArmDevelopmentReferencesPath } from './robot-arm-development'
+import { chapterFromRoute, learningContext, learningMeta, learningPath, learningTrack, learningTracks } from './learning'
 
 type MarkdownPage = {
   content: string
@@ -44,14 +43,15 @@ function validateChapter({ data, content, path, route }: MarkdownPage) {
     if (!validNumber || chapter.path !== `${context.phase.overviewLink}/${slug}`)
       throw new Error(`${path}: 笔记标题、编号、顺序或分组与路由不一致`)
   } else {
-    const chapterNumber = slug.match(/^(\d+)(?:-(\d+))?$/)
-    const titleNumber = chapter.title.match(/^(\d+(?:\.\d+)?)\.\s/)
-    const major = Number(chapterNumber?.[1])
-    const phaseNumber = Math.max(major - 1, 1)
-    const order = Number(chapterNumber?.[2] ?? (phaseNumber === 1 ? major : 1))
-    if (chapter.path !== `${context.track.path}/${slug}` || chapter.phase !== `phase-${phaseNumber}`
-      || order !== chapter.order || titleNumber?.[1] !== slug.replace('-', '.'))
-      throw new Error(`${path}: 章节标题、编号、顺序或阶段与路由不一致`)
+    const topics = ['motor-motion', 'embedded-vision', 'gui', 'storage', 'network-host', 'rtos']
+    const number = Number(slug)
+    const valid = chapter.phase === 'topics' ? chapter.order === topics.indexOf(slug) + 1
+      : chapter.phase === 'appendix' ? /^[a-e]$/.test(slug) && chapter.order === slug.charCodeAt(0) - 96
+        && chapter.title.startsWith(`${slug.toUpperCase()}. `)
+        : /^[1-9]\d?$/.test(slug) && number <= 15 && chapter.order === number
+          && chapter.phase === `phase-${Math.ceil(number / 3)}` && chapter.title.startsWith(`${number}. `)
+    if (!valid || chapter.path !== `${context.phase.overviewLink}/${slug}`)
+      throw new Error(`${path}: 笔记标题、编号、顺序或分组与路由不一致`)
   }
 
   const hasBody = content.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)
@@ -72,12 +72,13 @@ function validateOutline(root: EditableTreeNode) {
     const path = route.fullPath.replace(/\/$/, '')
     paths.add(path)
     const meta = learningMeta(route.meta.frontmatter)
-    if (meta.track === 'robot-arm-development') {
+    const track = learningTrack(meta)
+    if (track) {
       const expectedParent = meta.contentType === 'learning-route' ? learningPath
-        : meta.contentType === 'learning-phase' ? robotArmDevelopmentPath
+        : meta.contentType === 'learning-phase' ? track.path
           : learningContext(meta)?.phase.overviewLink
       if (!expectedParent || expectedParent !== meta.parentLink)
-        throw new Error(`${path}: 机械臂文档的父级与分组不一致`)
+        throw new Error(`${path}: 学习文档的父级与分组不一致`)
     }
     if (meta.contentType !== 'learning-chapter')
       continue
@@ -93,7 +94,7 @@ function validateOutline(root: EditableTreeNode) {
     chapterOrders.set(key, chapter.path)
   }
 
-  for (const path of [learningPath, robotArmDevelopmentPath, robotArmDevelopmentReferencesPath]) {
+  for (const path of [learningPath, ...Object.values(learningTracks).flatMap(track => [track.path, track.path + '/appendix/references'])]) {
     if (!paths.has(path)) throw new Error(`${path}: 技术积累入口不存在`)
   }
   for (const track of Object.values(learningTracks)) {

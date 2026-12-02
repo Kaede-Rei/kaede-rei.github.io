@@ -124,7 +124,7 @@ async function changeLayout(value: LayoutMode, event: MouseEvent) {
   if (!animate || reduceMotion.value) return
 
   const offsets: Parameters<typeof animateLayoutOffset>[] = []
-  // Measure every new position before starting any animation, so siblings share a single layout pass.
+  // Measure every new position before starting any animation, so siblings share a single layout pass
   for (const { card, bounds, preview, previewLeft, cover, coverBounds } of cards) {
     const y = bounds.top - card.getBoundingClientRect().top
     if (Math.abs(y) > .5) offsets.push([card, 0, y])

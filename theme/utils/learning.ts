@@ -1,4 +1,5 @@
 import type { RouteRecordNormalized } from 'vue-router'
+import { electricalControlTrack } from './electrical-control'
 import { robotArmDevelopmentTrack } from './robot-arm-development'
 
 export const learningPath = '/learning-path'
@@ -12,51 +13,15 @@ interface LearningPhase {
   description: string
 }
 
-interface LearningTrack {
+export interface LearningTrack {
   title: string
   path: string
   description: string
   phases: LearningPhase[]
 }
 
-const electricalPath = `${learningPath}/electrical-control`
-
 export const learningTracks = {
-  'electrical-control': {
-    title: '嵌入式电控',
-    path: electricalPath,
-    description: '从 C 语言与单片机入门，逐步学习 STM32、控制算法、RTOS 与工程组织，也可按基础和项目需求选学通信、电路和图形界面等方向',
-    phases: [
-      {
-        id: 'phase-1',
-        title: '第一阶段 · 基础入门',
-        overviewLink: `${electricalPath}#phase-1`,
-        audience: '刚接触 C 语言和单片机，想从小型硬件实验开始的读者',
-        description: '建立 C 语言、单片机与基础电路的开发经验，开始使用具体硬件完成小型实验',
-      },
-      {
-        id: 'phase-2',
-        title: '第二阶段 · 能力扩展',
-        overviewLink: `${electricalPath}#phase-2`,
-        audience: '已能使用单片机完成基础实验，希望把控制、通信或视觉接入系统的读者',
-        description: '学习控制、通信、嵌入式视觉与 RTOS，并理解各模块在系统中的职责',
-      },
-      {
-        id: 'phase-3',
-        title: '第三阶段 · 综合提升',
-        overviewLink: `${electricalPath}#phase-3`,
-        audience: '有嵌入式开发基础，正按项目需求选择扩展方向的读者',
-        description: '根据项目需要继续学习控制理论、嵌入式图形界面、物联网与 AI 相关内容',
-      },
-      {
-        id: 'phase-4',
-        title: '第四阶段 · 工程能力',
-        overviewLink: `${electricalPath}#phase-4`,
-        audience: '已经写过外设或控制模块，希望改善项目结构与调试流程的读者',
-        description: '关注代码组织、架构思维与工具使用，把分散的功能整理为可以维护的工程',
-      },
-    ],
-  },
+  'electrical-control': electricalControlTrack,
   'robot-arm-development': robotArmDevelopmentTrack,
 } satisfies Record<string, LearningTrack>
 

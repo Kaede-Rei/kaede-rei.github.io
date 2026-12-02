@@ -1,5 +1,5 @@
 import { defineSiteConfig } from 'valaxy'
-import { legacyArmRedirects } from './data/redirects'
+import { electricalControlRedirects, legacyArmRedirects } from './data/redirects'
 import { profile } from './data/site'
 
 export default defineSiteConfig({
@@ -59,6 +59,6 @@ export default defineSiteConfig({
 
   redirects: {
     useVueRouter: false,
-    rules: legacyArmRedirects,
+    rules: [...legacyArmRedirects, ...electricalControlRedirects],
   },
 })

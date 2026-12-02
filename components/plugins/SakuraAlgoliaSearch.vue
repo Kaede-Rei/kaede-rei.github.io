@@ -11,7 +11,7 @@ defineProps<{
 const addonAlgolia = getAddonModule<typeof import('valaxy-addon-algolia')>(addonAlgoliaNs)
 
 if (isEmptyAddon(addonAlgolia))
-  throw new Error('Please install `valaxy-addon-algolia` to use this plugin.')
+  throw new Error('Please install `valaxy-addon-algolia` to use this plugin')
 
 const addonAlgoliaState = addonAlgolia.useAddonAlgolia?.()
 

@@ -41,7 +41,7 @@ export function plainExcerpt(value: unknown, limit = 150) {
     })[entity] ?? entity)
     .replace(/\s+/g, ' ')
     .trim()
-  return text.length > limit ? `${text.slice(0, limit).trimEnd()}…` : text
+  return text.slice(0, limit).trimEnd().replace(/[.!?,:;\u3002\u2026，、：；！？]+$/u, '')
 }
 
 export function postSummary(post: { summary?: unknown, excerpt?: unknown }, limit = 150) {

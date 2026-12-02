@@ -15,7 +15,7 @@ featured: false
 
 ## 1. 引言
 
-在各类复杂业务场景中，经常需要处理“输入如何表达、失败如何传递、多个步骤如何拼接”的问题；若沿用传统的“bool 返回值 + 输出参数 + 日志”组合，代码往往会陷入以下困境：
+在各类复杂业务场景中，经常需要处理“输入如何表达、失败如何传递、多个步骤如何拼接”的问题；若沿用传统的“bool 返回值 + 输出参数 + 日志”组合，代码往往会陷入以下困境
 
 - 语义缺失： 返回 false 仅能表达失败，却丢失了具体的错误上下文
 - 维护成本高： 过多的输出参数导致函数签名臃肿，中间对象常处于“半初始化”状态
@@ -27,12 +27,12 @@ featured: false
 
 而 TL 库（TartanLlama Libraries）填补了这一空白，该库作为一个兼容 C++11/14/17 的现代库，它提供了 tl::optional 和 tl::expected 等完整实现；通过支持 and_then、map/transform、or_else 等操作符，TL 库可以在旧生产环境中即可构建出语义清晰、错误可追踪且高度组合化的链式代码
 
-仓库地址：
+仓库地址
 
 - [tl::optional](https://github.com/TartanLlama/optional)
 - [tl::expected](https://github.com/TartanLlama/expected)
 
-官方文档：
+官方文档
 
 - [tl libraries](https://tl.tartanllama.xyz/en/latest/)
 
@@ -40,14 +40,14 @@ featured: false
 
 `tl::optional<T>` 用来表达：一个值可能有，也可能没有
 
-其重点不是“更现代”，而是把“可缺失”写进类型系统；例如查询类结果里，并不是每个命令都会返回当前位姿或当前关节角，这类字段很适合写成：
+其重点不是“更现代”，而是把“可缺失”写进类型系统；例如查询类结果里，并不是每个命令都会返回当前位姿或当前关节角，这类字段很适合写成
 
 ```cpp
 tl::optional<geometry_msgs::Pose> current_pose;
 tl::optional<std::vector<double>> current_joints;
 ```
 
-而不是：
+而不是
 
 ```cpp
 geometry_msgs::Pose current_pose;
@@ -66,7 +66,7 @@ bool has_joints;
 
 ### 3.2 某步尝试可能成功，也可能没有结果
 
-例如：
+例如
 
 - 尝试从请求中提取某类目标
 - 尝试从当前状态补全目标位姿
@@ -80,14 +80,14 @@ bool has_joints;
 
 ### 3.4. 但不适合替代多类型输入本身
 
-例如一个目标可能是：
+例如一个目标可能是
 
 - `Pose`
 - `Point`
 - `Quaternion`
 - `PoseStamped`
 
-这种“多选一”问题，本质上应该用 `variant`，而不是 `optional`，因为：
+这种“多选一”问题，本质上应该用 `variant`，而不是 `optional`，因为
 
 - `optional` 解决的是“有没有”
 - `variant` 解决的是“是哪一种”
@@ -96,7 +96,7 @@ bool has_joints;
 
 ### 3.5. 也不适合包住本来就一定存在的核心字段
 
-例如：
+例如
 
 - 命令类型
 - 执行状态
@@ -107,7 +107,7 @@ bool has_joints;
 
 ### 3.6. `variant + monostate` 与 `optional<variant>` 的选择
 
-接口设计里经常会遇到这两种写法：
+接口设计里经常会遇到这两种写法
 
 ```cpp
 using TargetVariant = std::variant<
@@ -119,7 +119,7 @@ using TargetVariant = std::variant<
 >;
 ```
 
-或者：
+或者
 
 ```cpp
 using TargetVariant = std::variant<
@@ -132,24 +132,24 @@ using TargetVariant = std::variant<
 tl::optional<TargetVariant> target;
 ```
 
-**前者的优缺点：**
+**前者的优缺点**
 
-- 优点：
+- 优点
     - 少一层解包
     - 默认构造天然可表示“空目标”
     - 现有 `visit` 流程会更直接
 
-- 缺点：
+- 缺点
     - “空值”被混进了“目标类型集合”
     - 语义上略微混杂
 
-**后者的优缺点：**
+**后者的优缺点**
 
-- 优点：
+- 优点
     - “有没有值”和“值是哪种类型”分层清楚
     - 建模更纯
 
-- 缺点：
+- 缺点
     - 需要先拆 `optional` 再拆 `variant`
     - 调用路径稍微多一层壳
 
@@ -157,7 +157,7 @@ tl::optional<TargetVariant> target;
 
 `tl::expected<T, E>` 用来表达：要么得到一个值 `T`，要么得到一个错误 `E`
 
-它适合出现于以下场景：
+它适合出现于以下场景
 
 - 失败需要结构化原因
 - 调用方必须知道错误详情
@@ -165,14 +165,14 @@ tl::optional<TargetVariant> target;
 - 不希望只靠日志表达错误
 - 不希望抛出 C++ 异常
 
-例如：
+例如
 
 ```cpp
 tl::expected<geometry_msgs::Pose, ErrorCode>
 normalize_target(const TargetVariant& target);
 ```
 
-它表达的含义很明确：
+它表达的含义很明确
 
 - 成功：得到归一化后的 `Pose`
 - 失败：得到一个 `ErrorCode`
@@ -183,7 +183,7 @@ normalize_target(const TargetVariant& target);
 
 ### 5.1. 多步转换中的错误传播
 
-例如一个目标请求可能要经过：
+例如一个目标请求可能要经过
 
 1. 从输入中解析具体类型
 2. 补全缺失位置或姿态
@@ -192,13 +192,15 @@ normalize_target(const TargetVariant& target);
 5. 检查边界与合法性
 6. 送入规划器
 
-如果每一步都只返回 `bool`，最后会得到一串非常冗长的条件分支。
+如果每一步都只返回 `bool`，最后会得到一串非常冗长的条件分支
 
-而如果每一步都返回 `expected<T, ErrorCode>`，就能把失败沿链条自然往上传。
+而如果每一步都返回 `expected<T, ErrorCode>`，就能把失败沿链条自然往上传
 
 ### 5.2. 代替“日志即错误处理”
 
-日志可以辅助排查，但日志不是接口协议；如果错误只留在日志里，而不进返回值，那么调用方拿不到结构化失败原因。`expected` 恰好解决这个问题
+日志可以辅助排查，但日志不是接口协议；如果错误只留在日志里，而不进返回值，那么调用方拿不到结构化失败原因
+
+`expected` 恰好解决这个问题
 
 ### 5.3. 示例
 
@@ -224,7 +226,7 @@ build_pose_from_target(const TargetVariant& target,
 
 这里的“单子”不需要上升到抽象代数层面；在工程代码里，只需要把它理解成：把一系列“可能失败”的步骤包装成相同形式，然后按顺序串起来，让失败自动短路，成功继续向后传值
 
-TL 库提供了几个极其强大的核心操作符：
+TL 库提供了几个极其强大的核心操作符
 
 - `and_then`：当前面的步骤成功时，执行下一步；下一步的函数也会返回 `expected` 或 `optional`（可能失败的转换）
 
@@ -234,7 +236,7 @@ TL 库提供了几个极其强大的核心操作符：
 
 ### 6.1. 链式调用示例
 
-接口有：
+接口有
 
 ```cpp
 tl::expected<TargetVariant, ErrorCode> extract_target(const ArmCmdRequest& req);
@@ -246,7 +248,7 @@ tl::expected<void, ErrorCode> plan_and_execute();
 
 逻辑上就是：提取目标 -> 归一化为完整 Pose -> 转换到基坐标系 -> 设置目标 -> 规划与执行
 
-如果每一步都用统一返回类型，就可以很自然地串起来，而不需要在每一步都写 if/else 来检查错误：
+如果每一步都用统一返回类型，就可以很自然地串起来，而不需要在每一步都写 if/else 来检查错误
 
 ```cpp
 tl::expected<void, ErrorCode> execute_monadic(const ArmCmdRequest& req) {

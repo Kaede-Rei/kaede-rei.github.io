@@ -1,3 +1,3 @@
 # locales
 
-You can custom i18n here.
+You can custom i18n here

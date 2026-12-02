@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 275" role="img" aria-labelledby="t d">
+  <title id="t">场地、车体与传感器的二维坐标链</title>
+  <desc id="d">车体相对场地逆时针转九十度，传感器在车体正前方零点二米，观测点再向前零点八米</desc>
+  <defs><marker id="a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M0 0 10 4 0 8" fill="context-stroke"/></marker></defs>
+  <rect width="540" height="275" rx="12" fill="#f5f7f5"/>
+  <g fill="none" stroke-width="2.6" marker-end="url(#a)">
+    <path d="M65 222H172 M65 222V133" stroke="#175d76"/>
+    <path d="M298 188V130 M298 188H238" stroke="#be501e"/>
+    <path d="M298 152V60 M298 152H260" stroke="#31724d" stroke-dasharray="5 3"/>
+  </g>
+  <path d="M65 222 298 188" stroke="#626e73" stroke-dasharray="4 4"/>
+  <g font-size="18" font-family="system-ui,sans-serif" fill="#1a3037">
+    <text x="37" y="247">场地 F</text><text x="175" y="228">x</text><text x="53" y="126">y</text>
+    <text x="310" y="196">车体 B</text><text x="220" y="193">y</text><text x="277" y="123">x</text>
+    <text x="310" y="157">传感器 S</text><text x="310" y="67">观测点 P</text>
+    <text x="101" y="184">车体原点平移</text><text x="330" y="123">量测 0.8 m</text><text x="330" y="178">安装偏置 0.2 m</text>
+  </g>
+  <g fill="#1a3037"><circle cx="65" cy="222" r="4"/><circle cx="298" cy="188" r="4"/><circle cx="298" cy="152" r="4"/><circle cx="298" cy="60" r="4"/></g>
+</svg>

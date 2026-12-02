@@ -99,7 +99,7 @@ function restoreFocus() {
 async function openResult(link: string, event?: MouseEvent) {
   if (event?.metaKey || event?.ctrlKey || event?.altKey || event?.shiftKey || (event && event.button !== 0)) return
   event?.preventDefault()
-  // Unmount the modal before navigating so native close does not refocus the old trigger.
+  // Unmount the modal before navigating so native close does not refocus the old trigger
   emit('close')
   await router.push(link)
   await nextTick()

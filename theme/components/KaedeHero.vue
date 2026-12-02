@@ -10,7 +10,7 @@ const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 let entrance = 0
 
 if (import.meta.env.SSR) {
-  // Arm the full entrance before first paint. Client-side returns replay the copy only.
+  // Arm the full entrance before first paint. Client-side returns replay the copy only
   useHead({
     script: [{
       key: 'kaede-hero-entry',

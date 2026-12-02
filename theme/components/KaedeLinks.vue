@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import { vViewportEntrance } from '../utils/viewport-entrance'
 const props = defineProps<{ links: string }>()
 const links = ref<{ name: string, url: string, avatar?: string, desc?: string }[]>([])
-const status = ref('正在加载友情链接...')
+const status = ref('正在加载友情链接')
 function http(value: unknown) { try { const url = new URL(String(value)); return ['https:', 'http:'].includes(url.protocol) ? url.href : '' } catch { return '' } }
 onMounted(async () => {
   try {

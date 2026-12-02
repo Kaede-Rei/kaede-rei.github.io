@@ -1,3 +1,6 @@
+import { learningMeta } from '../theme/utils/learning'
+import { electricalControlPath } from '../theme/utils/electrical-control'
+import { electricalBookmark } from '../data/electrical-bookmarks'
 import { useSpring } from '@vueuse/motion'
 import { nextTick, reactive, watch } from 'vue'
 import { defineAppSetup } from 'valaxy'
@@ -23,7 +26,7 @@ function prepareCodeBlock(pre: HTMLPreElement) {
   if (viewport?.classList.contains('kaede-code-viewport'))
     return viewport.previousElementSibling
 
-  // Raw authored HTML does not pass through the Markdown renderer.
+  // Raw authored HTML does not pass through the Markdown renderer
   const collapsible = pre.scrollHeight > COLLAPSED_HEIGHT + 8
   const language = pre.parentElement?.querySelector(':scope > .lang')?.textContent?.trim()
   pre.id ||= `kaede-html-code-${++codeId}`
@@ -109,6 +112,14 @@ function setupCodeBlock(pre: HTMLPreElement) {
 export default defineAppSetup(({ isClient, router }) => {
   if (!isClient) return
 
+  // Valaxy renders each index.md at both the clean URL and the static index file
+  router.beforeEach((to) => {
+    if (!to.path.startsWith(electricalControlPath + '/')) return
+    const path = to.path.replace(/\/index(?:\.html)?\/?$/, '')
+    if (path !== to.path && learningMeta(router.resolve(path).meta.frontmatter).track === 'electrical-control')
+      return { path, hash: to.hash, query: to.query, replace: true }
+  })
+
   router.options.scrollBehavior = async (to, from, savedPosition) => {
     const samePage = samePagePath(to.path, from.path)
     if (savedPosition || !samePage) stopAnchorScroll()
@@ -130,7 +141,16 @@ export default defineAppSetup(({ isClient, router }) => {
   }
   router.isReady().then(() => nextTick()).then(() => requestAnimationFrame(refreshCodeBlocks))
   router.afterEach((to, from, failure) => {
-    if (!failure && to.path !== from.path)
+    if (failure) return
+    const bookmark = electricalBookmark(to.path, to.hash)
+    if (bookmark) {
+      // Hydrate the page served by SSG before navigating across chapter boundaries
+      requestAnimationFrame(() => {
+        if (router.currentRoute.value.fullPath === to.fullPath)
+          void router.replace({ ...bookmark, query: to.query })
+      })
+    }
+    if (to.path !== from.path)
       nextTick(() => requestAnimationFrame(refreshCodeBlocks))
   })
 })

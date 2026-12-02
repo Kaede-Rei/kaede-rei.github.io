@@ -13,14 +13,14 @@ featured: false
 
 ## 1. 引言
 
-在机器人项目开发中，环境的一致性与物理媒介的限制往往是影响工程效率的关键因素；在实际开发过程中，主要会有两个跨环境需求：
+在机器人项目开发中，环境的一致性与物理媒介的限制往往是影响工程效率的关键因素；在实际开发过程中，主要会有两个跨环境需求
 
 - 宿主环境与生产环境的代差：生产环境（工控机）运行于 Ubuntu 20.04，而个人主机已迁移至 Ubuntu 22.04；由于 ROS1 Noetic 并非 22.04 的原生适配版本，无法直接在宿主机上构建生产环境的开发环境
 - 硬件资源约束与多设备协作：个人主机一个是磁盘空间不足，另一个是考虑到项目协同；例如在 LeRobot 等大容量深度学习环境与旧系统 ROS 实验环境的情况下，需要在公用的移动硬盘上构建多个独立的开发环境，并能够在不同设备间无缝迁移
 
-### 为什么选择了 micromamba？
+### 为什么选择了 micromamba
 
-micromamba 是一个轻量级的包管理器，具有以下优势：
+micromamba 是一个轻量级的包管理器，具有以下优势
 
 - 完全的隔离性：通过将虚拟环境、源码、构建产物及脚本边界彻底分开，确保实验性依赖不会破坏宿主机稳定性
 - 极致的移动性：不同于 conda/miniconda/miniforge 等环境管理工具，micromamba 可以将整个 Conda Root 路径部署在移动硬盘中；通过定制化的 “激活脚本” 与 “设备切换脚本”，实现环境在不同主机间的即插即用，消除了对宿主机固定路径的依赖
@@ -28,18 +28,18 @@ micromamba 是一个轻量级的包管理器，具有以下优势：
 
 ## 2. ROS + MoveIt! 环境构建
 
-在 Ubuntu 22.04 上可以用 [RoboStack](https://robostack.github.io/) 构建 ROS Noetic 环境；并经过实测可以构建 ROS Noetic + MoveIt! 的完整环境，主要步骤如下：
+在 Ubuntu 22.04 上可以用 [RoboStack](https://robostack.github.io/) 构建 ROS Noetic 环境；并经过实测可以构建 ROS Noetic + MoveIt! 的完整环境，主要步骤如下
 
 ### 2.1. 安装 micromamba 并编写激活脚本+设备切换脚本
 
-此处不再赘述，这里主要提供一个示例的激活脚本与设备切换脚本：
+此处不再赘述，这里主要提供一个示例的激活脚本与设备切换脚本
 
-- 激活脚本 `activate.sh`：
+- 激活脚本 `activate.sh`
 ```bash
 #!/bin/bash
 # activate.sh
 # 便携式 micromamba 激活脚本
-# 使用方式：
+# 使用方式
 #     . ./activate.sh
 #     . ./activate.sh lerobot
 #     source ./activate.sh lerobot
@@ -57,14 +57,14 @@ fi
 ARCH_TYPE="$(uname -m)"
 REQUIRED_ARCH="x86_64"
 if [ "$ARCH_TYPE" != "$REQUIRED_ARCH" ]; then
-    echo " 警告: 架构不匹配！"
+    echo " 警告: 架构不匹配"
     echo " 需要: $REQUIRED_ARCH, 当前: $ARCH_TYPE"
-    echo " 按任意键继续，或 Ctrl+C 退出..."
+    echo " 按任意键继续，或 Ctrl+C 退出"
     read -n 1
 fi
 
 if grep -qi microsoft /proc/version 2>/dev/null; then
-    echo " 检测到 WSL 环境。建议在原生 Linux 中运行以确保驱动和性能正常"
+    echo " 检测到 WSL 环境，建议在原生 Linux 中运行以确保驱动和性能正常"
     # 如果想强制禁止 WSL，可以取消下面这一行的注释
     # return 1 2>/dev/null || exit 1
 fi
@@ -75,7 +75,7 @@ MAMBA_ROOT="${SCRIPT_DIR}/micromamba"
 # micromamba 可执行文件
 MAMBA_BIN="${MAMBA_ROOT}/bin/micromamba"
 if [ ! -x "$MAMBA_BIN" ]; then
-    echo "错误：未找到 micromamba 可执行文件："
+    echo "错误：未找到 micromamba 可执行文件"
     echo "      $MAMBA_BIN"
     echo "请确认已将 micromamba 解压到 micromamba/ 目录"
     return 1 2>/dev/null || exit 1
@@ -148,12 +148,12 @@ else
 fi
 ```
 
-- 设备切换脚本 `switch_device.sh`：
+- 设备切换脚本 `switch_device.sh`
 ```bash
 #!/bin/bash
 # switch_device.sh
 # 设备切换并激活环境脚本
-# 使用方式:
+# 使用方式
 #     . ./switch_device.sh
 #     . ./switch_device.sh lerobot
 #     source ./switch_device.sh lerobot
@@ -171,14 +171,14 @@ fi
 ARCH_TYPE="$(uname -m)"
 REQUIRED_ARCH="x86_64"
 if [ "$ARCH_TYPE" != "$REQUIRED_ARCH" ]; then
-    echo " 警告: 架构不匹配！"
+    echo " 警告: 架构不匹配"
     echo " 需要: $REQUIRED_ARCH, 当前: $ARCH_TYPE"
-    echo " 按任意键继续，或 Ctrl+C 退出..."
+    echo " 按任意键继续，或 Ctrl+C 退出"
     read -n 1
 fi
 
 if grep -qi microsoft /proc/version 2>/dev/null; then
-    echo " 检测到 WSL 环境。建议在原生 Linux 中运行以确保驱动和性能正常"
+    echo " 检测到 WSL 环境，建议在原生 Linux 中运行以确保驱动和性能正常"
     # 如果想强制禁止 WSL，可以取消下面这一行的注释
     # return 1 2>/dev/null || exit 1
 fi
@@ -190,7 +190,7 @@ MAMBA_ROOT="${SCRIPT_DIR}/micromamba"
 MAMBA_BIN="${MAMBA_ROOT}/bin/micromamba"
 
 if [ ! -x "$MAMBA_BIN" ]; then
-    echo "错误:未找到 micromamba 可执行文件:"
+    echo "错误:未找到 micromamba 可执行文件"
     echo "      $MAMBA_BIN"
     echo "请确认已将 micromamba 解压到 micromamba/ 目录"
     return 1 2>/dev/null || exit 1
@@ -269,12 +269,12 @@ if [ $? -eq 0 ]; then
     
     echo ""
     echo "========================================"
-    echo "执行深度修复检查..."
+    echo "执行深度修复检查"
     echo "========================================"
     
     # 修复可执行文件的 shebang
     echo ""
-    echo "[1/4] 检查可执行文件 shebang..."
+    echo "[1/4] 检查可执行文件 shebang"
     
     BIN_DIR="${ENV_PATH}/bin"
     if [ -d "$BIN_DIR" ]; then
@@ -322,7 +322,7 @@ if [ $? -eq 0 ]; then
     
     # 清理 .pth 文件
     echo ""
-    echo "[2/4] 检查 .pth 文件..."
+    echo "[2/4] 检查 .pth 文件"
     
     PTH_FIXED=0
     if [ -d "${ENV_PATH}/lib" ]; then
@@ -361,7 +361,7 @@ if [ $? -eq 0 ]; then
     
     # 清理旧的包安装
     echo ""
-    echo "[3/4] 检查旧的包安装..."
+    echo "[3/4] 检查旧的包安装"
     
     PKG_FIXED=0
     SITE_PACKAGES="${ENV_PATH}/lib/python*/site-packages"
@@ -398,7 +398,7 @@ if [ $? -eq 0 ]; then
     
     # 验证环境
     echo ""
-    echo "[4/4] 验证环境..."
+    echo "[4/4] 验证环境"
     
     if ! python --version &>/dev/null; then
         echo "  Python 不可用"
@@ -497,7 +497,7 @@ if [ $? -eq 0 ]; then
             
             if [ "$install_ans" = "y" ]; then
                 echo ""
-                echo "正在安装开发包..."
+                echo "正在安装开发包"
                 echo "命令: python -m pip install -e ${WORKSPACE_DIR}"
                 
                 python -m pip install -e "${WORKSPACE_DIR}" --force-reinstall --no-deps
@@ -520,7 +520,7 @@ if [ $? -eq 0 ]; then
     fi
     
     echo ""
-    echo "提示:如果需要诊断,请运行:"
+    echo "提示:如果需要诊断,请运行"
     echo "  python -c \"import sys; print('\\n'.join(sys.path))\""
     echo "  python -c \"import lerobot; print(lerobot.__file__)\""
     echo ""
@@ -552,16 +552,16 @@ micromamba create -n ros_env -c conda-forge -c robostack-noetic \
 
 #### 2.2.2. 激活 micromamba 环境
 
-这里需要先运行 `switch_device.sh` 脚本确保环境配置正确，然后运行 `activate.sh` 激活环境：
+这里需要先运行 `switch_device.sh` 脚本确保环境配置正确，然后运行 `activate.sh` 激活环境
 
 #### 2.2.3. 使用 micromamba 的 gcc 编译工作空间
 
-注意到 micromamba 环境中的 gcc 可能与系统默认的 gcc 版本不同；在 ROS Noetic 的环境中，建议使用 micromamba 提供的 gcc 版本以确保兼容性；这里提供一个示例脚本用于切换到 micromamba 的 gcc：
+注意到 micromamba 环境中的 gcc 可能与系统默认的 gcc 版本不同；在 ROS Noetic 的环境中，建议使用 micromamba 提供的 gcc 版本以确保兼容性；这里提供一个示例脚本用于切换到 micromamba 的 gcc
 
 ```bash
 #!/bin/bash
-# This script sets up the environment variables for using the compilers from the conda environment in ROS.
-# Usage:
+# This script sets up the environment variables for using the compilers from the conda environment in ROS
+# Usage
 #   source ./use-mamba-gcc.sh
 #   . ./use-mamba-gcc.sh
 
@@ -573,7 +573,7 @@ export CMAKE_PREFIX_PATH=$CONDA_PREFIX:$CMAKE_PREFIX_PATH
 export PATH=$CONDA_PREFIX/bin:$PATH
 
 echo "----------------------------------------"
-echo "Using compilers from conda environment:"
+echo "Using compilers from conda environment"
 which gcc
 which g++
 echo "C is set to: $CC"
@@ -581,7 +581,7 @@ echo "C++ is set to: $CXX"
 echo "----------------------------------------"
 ```
 
-然后在每次激活环境后+编译工作空间前都先激活环境中的 gcc，并且要保证 cmake 失能测试+调整最小版本：
+然后在每次激活环境后+编译工作空间前都先激活环境中的 gcc，并且要保证 cmake 失能测试+调整最小版本
 
 ```bash
 # activate the gcc of micromamba environment

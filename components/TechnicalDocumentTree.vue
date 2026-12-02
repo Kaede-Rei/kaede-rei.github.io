@@ -4,6 +4,7 @@ import type { TechnicalDocumentSection } from '../theme/utils/technical-document
 import { isPointerClick } from '../theme/utils/anchor-scroll'
 
 const props = defineProps<{
+  label: string
   sections: TechnicalDocumentSection[]
   currentPath: string
   activeSection?: string
@@ -32,7 +33,7 @@ function toggleSection(id: string, event: MouseEvent) {
 </script>
 
 <template>
-  <nav class="technical-tree" aria-label="机械臂文档">
+  <nav class="technical-tree" :aria-label="`${label}文档`">
     <ul>
       <li v-for="section in sections" :key="section.id">
         <div class="technical-tree-section" :class="{ 'is-current': section.path === currentPath, 'has-branch-motion': movingSection === section.id }">

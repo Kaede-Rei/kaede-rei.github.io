@@ -1,10 +1,10 @@
 # styles
 
-You can override styles here.
+You can override styles here
 
 ## 示例
 
-- New file `index.ts` to import other style files.
+- New file `index.ts` to import other style files
 
 ```ts
 import './vars.scss'
@@ -17,4 +17,4 @@ import './vars.scss'
 }
 ```
 
-More info see <https://valaxy.site/guide/custom/styles>.
+More info see <https://valaxy.site/guide/custom/styles>

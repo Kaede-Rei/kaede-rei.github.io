@@ -82,7 +82,7 @@ function updateScenes(entries: IntersectionObserverEntry[]) {
     if (!(target instanceof HTMLElement) || !target.hasAttribute(scene)) continue
     if (isIntersecting) {
       documentBottom ??= document.documentElement.scrollHeight - window.scrollY
-      // Finish before the last reachable scroll position, including on short pages.
+      // Finish before the last reachable scroll position, including on short pages
       const reachable = documentBottom - boundingClientRect.top - 16
       if (reachable < window.innerHeight) target.style.setProperty('--scene-reachable', `${Math.max(1, reachable)}px`)
       else if (target.style.getPropertyValue('--scene-reachable')) target.style.removeProperty('--scene-reachable')
@@ -112,7 +112,7 @@ export function installScrollSceneFade() {
   let timer: number | undefined
 
   function settle() {
-    // Lenis can still be easing between the final pixel-sized scroll steps.
+    // Lenis can still be easing between the final pixel-sized scroll steps
     const remaining = root.classList.contains('lenis-smooth')
       ? idleDelay
       : idleDelay - (performance.now() - lastScroll)
@@ -204,7 +204,7 @@ function reveal(entries: IntersectionObserverEntry[]) {
 function prepare() {
   frame = 0
   const edge = window.innerHeight + viewportApproach
-  // Collect geometry before changing any selector or animation state.
+  // Collect geometry before changing any selector or animation state
   const batch = !hasReducedMotion() && [...queued].filter(([element]) =>
     !containsDestination(element) && element.getBoundingClientRect().top >= edge,
   )
@@ -235,7 +235,7 @@ export function attachScrollScene(element: HTMLElement, variant: string) {
     if (element.hasAttribute('data-scene-card')) element.setAttribute(activeParts, '3')
   }
   else {
-    // Only allocate native timelines near the viewport. The browser drives every frame inside them.
+    // Only allocate native timelines near the viewport. The browser drives every frame inside them
     if (element.hasAttribute('data-scene-card')) {
       newCards.add(element)
       watchCardEdges(element)

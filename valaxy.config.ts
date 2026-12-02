@@ -26,13 +26,13 @@ export default defineValaxyConfig({
         if (decoded !== route && route.startsWith('/posts/'))
           encodedPages.set(route, decoded)
         // KaTeX CSS requests the font faces used by an article; preloading every
-        // bundled fallback font also downloads them on the illustration homepage.
+        // bundled fallback font also downloads them on the illustration homepage
         return html.replace(/<link\b[^>]*>/gi, tag =>
           /\bas=["']font["']/i.test(tag) && /KaTeX_/.test(tag) ? '' : tag,
         )
       },
       async onFinished() {
-        // HTTP servers decode URL escapes before looking up the static file.
+        // HTTP servers decode URL escapes before looking up the static file
         for (const [route, decoded] of encodedPages) {
           const extension = route.endsWith('/') ? 'index.html' : '.html'
           await rename(resolve('dist', `.${route}${extension}`), resolve('dist', `.${decoded}${extension}`))

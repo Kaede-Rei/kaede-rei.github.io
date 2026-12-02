@@ -41,5 +41,5 @@ export function applyPostLayouts(layouts: PostLayouts) {
   document.documentElement.dataset.mobilePostLayout = layouts.mobile
 }
 
-// Set the CSS attributes before first paint without changing the SSG markup.
+// Set the CSS attributes before first paint without changing the SSG markup
 export const postLayoutBootstrap = `(${applyPostLayouts.toString()})((${readPostLayouts.toString()})())`

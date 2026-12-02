@@ -1,6 +1,6 @@
 import type { RouteRecordNormalized } from 'vue-router'
-import { learningChapters } from './learning'
-import { robotArmDevelopmentReferencesPath, robotArmDevelopmentTrack } from './robot-arm-development'
+import type { LearningTrack } from './learning'
+import { learningChapters, learningMeta } from './learning'
 
 export interface TechnicalDocumentEntry {
   title: string
@@ -12,11 +12,17 @@ export interface TechnicalDocumentSection extends TechnicalDocumentEntry {
   children: TechnicalDocumentEntry[]
 }
 
-export function robotArmDocumentSections(routes: RouteRecordNormalized[]): TechnicalDocumentSection[] {
-  return robotArmDevelopmentTrack.phases.map((phase) => {
-    const children = learningChapters(routes, robotArmDevelopmentTrack, phase)
+export function technicalDocumentSections(routes: RouteRecordNormalized[], track: LearningTrack): TechnicalDocumentSection[] {
+  return track.phases.map((phase) => {
+    const children = learningChapters(routes, track, phase)
       .map(({ title, path }) => ({ title, path }))
-    if (phase.id === 'appendix') children.push({ title: '参考资料', path: robotArmDevelopmentReferencesPath })
+    const references = routes.filter(route => !route.aliasOf && route.path.startsWith(phase.overviewLink + '/')
+      && learningMeta(route.meta.frontmatter).contentType === 'learning-reference')
+    for (const route of references) {
+      const path = route.path.replace(/\/$/, '')
+      if (!children.some(entry => entry.path === path))
+        children.push({ title: String(learningMeta(route.meta.frontmatter).title), path })
+    }
 
     return { id: phase.id, title: phase.title, path: phase.overviewLink, children }
   })

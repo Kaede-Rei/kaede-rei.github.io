@@ -6,7 +6,7 @@ import * as addonWalineNs from 'valaxy-addon-waline'
 const addonWaline = getAddonModule<typeof import('valaxy-addon-waline')>(addonWalineNs)
 
 if (isEmptyAddon(addonWaline))
-  throw new Error('Please install `valaxy-addon-waline` to use this plugin.')
+  throw new Error('Please install `valaxy-addon-waline` to use this plugin')
 
 const addonWalineState = addonWaline.useAddonWaline?.()
 const walineOptions = computed(() => addonWalineState?.options ?? {})

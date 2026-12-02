@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 507" role="img" aria-labelledby="title desc">
+  <title id="title">四种通信路径与实现边界</title>
+  <desc id="desc">UART 与 RS-485、CAN、USB、EtherCAT 的数据如何经过控制器、电气和应用接口</desc>
+  <rect width="456" height="507" fill="#f8fafc"/>
+  <style>
+    text { font-family: 'Microsoft YaHei', sans-serif; fill: #173b50 }
+    .head { font-size: 22px; font-weight: bold }
+    .box { text-anchor: middle; font-size: 18px }
+    .note { font-size: 17px }
+    .arrow { fill: none; stroke: #2c5870; stroke-width: 2 }
+  </style>
+  <g transform="translate(0 17)">
+    <text x="10" y="17" class="head">UART 与 RS-485</text>
+    <rect x="9" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="58.5" y="63" class="box">Modbus 帧</text>
+    <path d="M110 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="122" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="171.5" y="63" class="box">UART 字符</text>
+    <path d="M223 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="235" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="284.5" y="63" class="box">收发器</text>
+    <path d="M336 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="348" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="397.5" y="63" class="box">A / B 线</text>
+    <text x="10" y="105" class="note">协议划分帧，UART 产生字符，DE 决定占线时段</text>
+    <path d="M10 117h436" stroke="#bfced8"/>
+  </g>
+  <g transform="translate(0 142)">
+    <text x="10" y="17" class="head">CAN 与 CAN FD</text>
+    <rect x="9" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="58.5" y="63" class="box">应用字段</text>
+    <path d="M110 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="122" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="171.5" y="63" class="box">FDCAN</text>
+    <path d="M223 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="235" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="284.5" y="63" class="box">收发器</text>
+    <path d="M336 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="348" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="397.5" y="63" class="box">CANH / L</text>
+    <text x="10" y="105" class="note">控制器处理仲裁与校验，收发器驱动差分线</text>
+    <path d="M10 117h436" stroke="#bfced8"/>
+  </g>
+  <g transform="translate(0 267)">
+    <text x="10" y="17" class="head">USB 设备</text>
+    <rect x="9" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="58.5" y="63" class="box">主机驱动</text>
+    <path d="M110 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="122" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="171.5" y="63" class="box">USB 事务</text>
+    <path d="M223 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="235" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="284.5" y="63" class="box">设备端点</text>
+    <path d="M336 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="348" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="397.5" y="63" class="box">应用缓冲</text>
+    <text x="10" y="105" class="note">主机安排事务，端点方向从主机视角定义</text>
+    <path d="M10 117h436" stroke="#bfced8"/>
+  </g>
+  <g transform="translate(0 392)">
+    <text x="10" y="17" class="head">EtherCAT</text>
+    <rect x="9" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="58.5" y="63" class="box">主站映像</text>
+    <path d="M110 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="122" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="171.5" y="63" class="box">总线帧</text>
+    <path d="M223 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="235" y="35" width="99" height="43" rx="6" fill="#e5ecfa"/>
+    <text x="284.5" y="63" class="box">从站 ESC</text>
+    <path d="M336 56h9m-4 -4 4 4-4 4" class="arrow"/>
+    <rect x="348" y="35" width="99" height="43" rx="6" fill="#dceeea"/>
+    <text x="397.5" y="63" class="box">MCU 应用</text>
+    <text x="10" y="105" class="note">ESC 读写映射区，MCU 通过 PDI 交换数据</text>
+  </g>
+</svg>

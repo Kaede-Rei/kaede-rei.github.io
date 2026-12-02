@@ -29,7 +29,7 @@ export function dismissModal(panel?: HTMLDialogElement, pointer = false, afterCl
     return
   }
 
-  // The native dialog and page scroll lock stay active through the visible exit.
+  // The native dialog and page scroll lock stay active through the visible exit
   closingPanels.set(panel, transitions)
   void Promise.allSettled(transitions.map(transition => transition.finished)).then(() => {
     if (closingPanels.get(panel) === transitions) finish()

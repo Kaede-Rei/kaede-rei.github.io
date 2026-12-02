@@ -4,9 +4,8 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { isPlainClick, isPointerClick } from '../theme/utils/anchor-scroll'
 import { dismissModal, presentModal } from '../theme/utils/dialog-motion'
-import { learningPath, learningTitle } from '../theme/utils/learning'
-import { robotArmDevelopmentPath, robotArmDevelopmentTrack } from '../theme/utils/robot-arm-development'
-import { robotArmDocumentSections } from '../theme/utils/technical-documents'
+import { learningPath, learningTitle, learningTrack } from '../theme/utils/learning'
+import { technicalDocumentSections } from '../theme/utils/technical-documents'
 import { vRouteMasthead } from '../theme/utils/route-masthead'
 import { vArticleEntrance, vViewportEntrance } from '../theme/utils/viewport-entrance'
 
@@ -16,17 +15,18 @@ const frontmatter = useFrontmatter()
 const sidebar = ref<HTMLElement>()
 const drawer = ref<HTMLDialogElement>()
 const drawerTrigger = ref<HTMLButtonElement>()
-const sections = computed(() => robotArmDocumentSections(router.getRoutes()))
+const track = computed(() => learningTrack(frontmatter.value))
+const sections = computed(() => track.value ? technicalDocumentSections(router.getRoutes(), track.value) : [])
 const currentPath = computed(() => route.path.replace(/\/$/, ''))
 const section = computed(() => sections.value.find(item => item.id === frontmatter.value.phase))
 const listing = computed(() => {
   if (frontmatter.value.hideDocumentIndex === true) return []
-  if (currentPath.value === robotArmDevelopmentPath) return sections.value
+  if (currentPath.value === track.value?.path) return sections.value
   if (section.value?.path === currentPath.value) return section.value.children
   return []
 })
 const documents = computed(() => [
-  { title: robotArmDevelopmentTrack.title, path: robotArmDevelopmentPath },
+  ...(track.value ? [{ title: track.value.title, path: track.value.path }] : []),
   ...sections.value.flatMap(group => [group, ...group.children]),
 ])
 const index = computed(() => documents.value.findIndex(entry => entry.path === currentPath.value))
@@ -79,11 +79,11 @@ async function selectFromDrawer(event: MouseEvent, path: string) {
 </script>
 
 <template>
-  <div class="kaede-reader technical-doc-reader">
+  <div v-if="track" class="kaede-reader technical-doc-reader">
     <aside ref="sidebar" class="technical-doc-sidebar" aria-label="文档列表">
-      <RouterLink class="technical-doc-tree-title" :to="robotArmDevelopmentPath">{{ robotArmDevelopmentTrack.title }}</RouterLink>
+      <RouterLink class="technical-doc-tree-title" :to="track.path">{{ track.title }}</RouterLink>
       <div class="technical-doc-tree-scroll">
-        <TechnicalDocumentTree :sections="sections" :current-path="currentPath" :active-section="section?.id" />
+        <TechnicalDocumentTree :key="track.path" :label="track.title" :sections="sections" :current-path="currentPath" :active-section="section?.id" />
       </div>
     </aside>
 
@@ -91,9 +91,9 @@ async function selectFromDrawer(event: MouseEvent, path: string) {
       <header :key="currentPath" v-route-masthead class="kaede-page-header" data-route-masthead="document">
         <nav class="kaede-breadcrumb" aria-label="面包屑">
           <RouterLink :to="learningPath">{{ learningTitle }}</RouterLink>
-          <template v-if="currentPath !== robotArmDevelopmentPath">
+          <template v-if="currentPath !== track.path">
             <span aria-hidden="true">/</span>
-            <RouterLink :to="robotArmDevelopmentPath">{{ robotArmDevelopmentTrack.title }}</RouterLink>
+            <RouterLink :to="track.path">{{ track.title }}</RouterLink>
           </template>
           <template v-if="section && section.path !== currentPath">
             <span aria-hidden="true">/</span>
@@ -135,11 +135,11 @@ async function selectFromDrawer(event: MouseEvent, path: string) {
           </button>
         </header>
         <div class="technical-doc-tree-scroll">
-          <RouterLink :to="robotArmDevelopmentPath" custom v-slot="{ href }">
+          <RouterLink :to="track.path" custom v-slot="{ href }">
             <a :href="href" class="technical-doc-tree-title"
-              @click="selectFromDrawer($event, robotArmDevelopmentPath)">{{ robotArmDevelopmentTrack.title }}</a>
+              @click="selectFromDrawer($event, track.path)">{{ track.title }}</a>
           </RouterLink>
-          <TechnicalDocumentTree :sections="sections" :current-path="currentPath" :active-section="section?.id"
+          <TechnicalDocumentTree :key="track.path" :label="track.title" :sections="sections" :current-path="currentPath" :active-section="section?.id"
             @select="selectFromDrawer" />
         </div>
       </div>

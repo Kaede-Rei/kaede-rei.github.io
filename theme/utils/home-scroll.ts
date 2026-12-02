@@ -37,7 +37,7 @@ export function installHomeScroll(router: Router, modalOpen: Readonly<Ref<boolea
     cancelAnimationFrame(frame)
     frame = 0
     if (!lenis) return
-    // Clear the scrolling state before Lenis's pending native-scroll timer can touch the root.
+    // Clear the scrolling state before Lenis's pending native-scroll timer can touch the root
     lenis.stop()
     lenis.destroy()
     lenis = undefined
@@ -63,7 +63,7 @@ export function installHomeScroll(router: Router, modalOpen: Readonly<Ref<boolea
       allowNestedScroll: true,
       virtualScroll({ deltaY, event }) {
         if (!frame && event.type === 'wheel' && deltaY && !event.ctrlKey) {
-          // Prime Lenis's clock before it handles the wheel delta after an idle spell.
+          // Prime Lenis's clock before it handles the wheel delta after an idle spell
           lenis?.raf(performance.now())
           frame = requestAnimationFrame(advance)
         }

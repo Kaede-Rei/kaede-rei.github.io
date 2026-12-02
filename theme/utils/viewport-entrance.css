@@ -122,7 +122,7 @@
       --scene-exit-range: cover calc(100% - min(37svh, var(--scene-out))) cover 100%;
     }
 
-    /* Keep the scroll positions when reading stops, but restore full contrast. */
+    /* Keep the scroll positions when reading stops, but restore full contrast */
     html[data-kaede-scrolling] [data-scroll-scene-active],
     [data-scene-intro] { --scene-fade: 1; }
 
@@ -149,7 +149,7 @@
       --scene-y: 12px;
     }
 
-    /* Preserve document coordinates for the scroll spy and for feed layout springs. */
+    /* Preserve document coordinates for the scroll spy and for feed layout springs */
     :is([data-scroll-scene='section'], .kaede-post-card[data-scroll-scene]) { --scene-y: 0px; }
     [data-scroll-scene='fade'] { --scene-y: 0px; --scene-edge-opacity: .52; }
     [data-scroll-scene='reading'] { --scene-y: 12px; --scene-edge-opacity: .7; }
@@ -244,7 +244,7 @@
       animation-range: var(--part-entry-range);
     }
 
-    /* The homepage already has Lenis and the scroll-driven hero, so keep its image on the card's layer. */
+    /* The homepage already has Lenis and the scroll-driven hero, so keep its image on the card's layer */
     html[data-kaede-home] [data-scroll-scene-active][data-scene-parts-active]:not([data-scene-intro]) :is([data-scene-part='media'], [data-scene-part='meta']) {
       animation: none;
     }

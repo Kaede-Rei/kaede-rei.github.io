@@ -1,3 +1,4 @@
+import { electricalControlPath } from '../theme/utils/electrical-control'
 import { robotArmDevelopmentPath } from '../theme/utils/robot-arm-development'
 
 const oldArmPath = '/learning-path/arm-motion-control'
@@ -62,3 +63,23 @@ export const legacyArmRedirects = [
     to: robotArmDevelopmentPath + to,
   })),
 ]
+
+const electricalDestinations: Record<string, string> = {
+  '1': 'phase-1/1',
+  '2': 'phase-1/2',
+  '3-1': 'phase-4/10',
+  '3-2': 'phase-3/9',
+  '3-3': 'topics/embedded-vision',
+  '3-4': 'phase-1/3',
+  '3-5': 'phase-2/6',
+  '4-1': 'phase-4/10',
+  '4-2': 'topics/gui',
+  '4-3': 'topics/network-host',
+  '4-4': 'topics/embedded-vision',
+  '5': 'phase-2/4',
+}
+
+export const electricalControlRedirects = Object.entries(electricalDestinations).map(([slug, target]) => ({
+  from: [`${electricalControlPath}/${slug}`, `${electricalControlPath}/${slug}/index`],
+  to: `${electricalControlPath}/${target}`,
+}))

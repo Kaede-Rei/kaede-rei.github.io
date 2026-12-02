@@ -30,7 +30,7 @@ export function codeToolbar(id: string, collapsible: boolean, language = '') {
 </div>`
 }
 
-// The fixed 23.1px line box and 32px vertical padding make 12 lines exceed 280px.
+// The fixed 23.1px line box and 32px vertical padding make 12 lines exceed 280px
 const collapsibleLines = 12
 
 export const addCodeControls: NonNullable<MarkdownOptions['config']> = (md) => {
@@ -38,7 +38,7 @@ export const addCodeControls: NonNullable<MarkdownOptions['config']> = (md) => {
     const render = md.renderer.rules[rule]
     if (!render) continue
 
-    // Valaxy's full renderer supports async fences, while Markdown-it's rule type is synchronous.
+    // Valaxy's full renderer supports async fences, while Markdown-it's rule type is synchronous
     md.renderer.rules[rule] = ((...args: Parameters<typeof render>) => {
       const [tokens, index, , env] = args
       const html = render(...args) as string | Promise<string>

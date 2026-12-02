@@ -90,86 +90,247 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/1': RouteRecordInfo<
-      '/learning-path/electrical-control/1',
-      '/learning-path/electrical-control/1',
+    '/learning-path/electrical-control/appendix/': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/',
+      '/learning-path/electrical-control/appendix',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/2': RouteRecordInfo<
-      '/learning-path/electrical-control/2',
-      '/learning-path/electrical-control/2',
+    '/learning-path/electrical-control/appendix/a': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/a',
+      '/learning-path/electrical-control/appendix/a',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/3-1': RouteRecordInfo<
-      '/learning-path/electrical-control/3-1',
-      '/learning-path/electrical-control/3-1',
+    '/learning-path/electrical-control/appendix/b': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/b',
+      '/learning-path/electrical-control/appendix/b',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/3-2': RouteRecordInfo<
-      '/learning-path/electrical-control/3-2',
-      '/learning-path/electrical-control/3-2',
+    '/learning-path/electrical-control/appendix/c': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/c',
+      '/learning-path/electrical-control/appendix/c',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/3-3': RouteRecordInfo<
-      '/learning-path/electrical-control/3-3',
-      '/learning-path/electrical-control/3-3',
+    '/learning-path/electrical-control/appendix/d': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/d',
+      '/learning-path/electrical-control/appendix/d',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/3-4': RouteRecordInfo<
-      '/learning-path/electrical-control/3-4',
-      '/learning-path/electrical-control/3-4',
+    '/learning-path/electrical-control/appendix/e': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/e',
+      '/learning-path/electrical-control/appendix/e',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/3-5': RouteRecordInfo<
-      '/learning-path/electrical-control/3-5',
-      '/learning-path/electrical-control/3-5',
+    '/learning-path/electrical-control/appendix/references/': RouteRecordInfo<
+      '/learning-path/electrical-control/appendix/references/',
+      '/learning-path/electrical-control/appendix/references',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/4-1': RouteRecordInfo<
-      '/learning-path/electrical-control/4-1',
-      '/learning-path/electrical-control/4-1',
+    '/learning-path/electrical-control/guide/': RouteRecordInfo<
+      '/learning-path/electrical-control/guide/',
+      '/learning-path/electrical-control/guide',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/4-2': RouteRecordInfo<
-      '/learning-path/electrical-control/4-2',
-      '/learning-path/electrical-control/4-2',
+    '/learning-path/electrical-control/phase-1/': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-1/',
+      '/learning-path/electrical-control/phase-1',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/4-3': RouteRecordInfo<
-      '/learning-path/electrical-control/4-3',
-      '/learning-path/electrical-control/4-3',
+    '/learning-path/electrical-control/phase-1/1': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-1/1',
+      '/learning-path/electrical-control/phase-1/1',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/4-4': RouteRecordInfo<
-      '/learning-path/electrical-control/4-4',
-      '/learning-path/electrical-control/4-4',
+    '/learning-path/electrical-control/phase-1/2': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-1/2',
+      '/learning-path/electrical-control/phase-1/2',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/learning-path/electrical-control/5': RouteRecordInfo<
-      '/learning-path/electrical-control/5',
-      '/learning-path/electrical-control/5',
+    '/learning-path/electrical-control/phase-1/3': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-1/3',
+      '/learning-path/electrical-control/phase-1/3',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-2/': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-2/',
+      '/learning-path/electrical-control/phase-2',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-2/4': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-2/4',
+      '/learning-path/electrical-control/phase-2/4',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-2/5': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-2/5',
+      '/learning-path/electrical-control/phase-2/5',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-2/6': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-2/6',
+      '/learning-path/electrical-control/phase-2/6',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-3/': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-3/',
+      '/learning-path/electrical-control/phase-3',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-3/7': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-3/7',
+      '/learning-path/electrical-control/phase-3/7',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-3/8': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-3/8',
+      '/learning-path/electrical-control/phase-3/8',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-3/9': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-3/9',
+      '/learning-path/electrical-control/phase-3/9',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-4/': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-4/',
+      '/learning-path/electrical-control/phase-4',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-4/10': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-4/10',
+      '/learning-path/electrical-control/phase-4/10',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-4/11': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-4/11',
+      '/learning-path/electrical-control/phase-4/11',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-4/12': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-4/12',
+      '/learning-path/electrical-control/phase-4/12',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-5/': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-5/',
+      '/learning-path/electrical-control/phase-5',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-5/13': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-5/13',
+      '/learning-path/electrical-control/phase-5/13',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-5/14': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-5/14',
+      '/learning-path/electrical-control/phase-5/14',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/phase-5/15': RouteRecordInfo<
+      '/learning-path/electrical-control/phase-5/15',
+      '/learning-path/electrical-control/phase-5/15',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/',
+      '/learning-path/electrical-control/topics',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/embedded-vision': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/embedded-vision',
+      '/learning-path/electrical-control/topics/embedded-vision',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/gui': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/gui',
+      '/learning-path/electrical-control/topics/gui',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/motor-motion': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/motor-motion',
+      '/learning-path/electrical-control/topics/motor-motion',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/network-host': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/network-host',
+      '/learning-path/electrical-control/topics/network-host',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/rtos': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/rtos',
+      '/learning-path/electrical-control/topics/rtos',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/learning-path/electrical-control/topics/storage': RouteRecordInfo<
+      '/learning-path/electrical-control/topics/storage',
+      '/learning-path/electrical-control/topics/storage',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -514,75 +675,213 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/learning-path/electrical-control/1.md': {
+    'pages/learning-path/electrical-control/appendix/index.md': {
       routes:
-        | '/learning-path/electrical-control/1'
+        | '/learning-path/electrical-control/appendix/'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/2.md': {
+    'pages/learning-path/electrical-control/appendix/a.md': {
       routes:
-        | '/learning-path/electrical-control/2'
+        | '/learning-path/electrical-control/appendix/a'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/3-1.md': {
+    'pages/learning-path/electrical-control/appendix/b.md': {
       routes:
-        | '/learning-path/electrical-control/3-1'
+        | '/learning-path/electrical-control/appendix/b'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/3-2.md': {
+    'pages/learning-path/electrical-control/appendix/c.md': {
       routes:
-        | '/learning-path/electrical-control/3-2'
+        | '/learning-path/electrical-control/appendix/c'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/3-3.md': {
+    'pages/learning-path/electrical-control/appendix/d.md': {
       routes:
-        | '/learning-path/electrical-control/3-3'
+        | '/learning-path/electrical-control/appendix/d'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/3-4.md': {
+    'pages/learning-path/electrical-control/appendix/e.md': {
       routes:
-        | '/learning-path/electrical-control/3-4'
+        | '/learning-path/electrical-control/appendix/e'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/3-5.md': {
+    'pages/learning-path/electrical-control/appendix/references/index.md': {
       routes:
-        | '/learning-path/electrical-control/3-5'
+        | '/learning-path/electrical-control/appendix/references/'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/4-1.md': {
+    'pages/learning-path/electrical-control/guide/index.md': {
       routes:
-        | '/learning-path/electrical-control/4-1'
+        | '/learning-path/electrical-control/guide/'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/4-2.md': {
+    'pages/learning-path/electrical-control/phase-1/index.md': {
       routes:
-        | '/learning-path/electrical-control/4-2'
+        | '/learning-path/electrical-control/phase-1/'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/4-3.md': {
+    'pages/learning-path/electrical-control/phase-1/1.md': {
       routes:
-        | '/learning-path/electrical-control/4-3'
+        | '/learning-path/electrical-control/phase-1/1'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/4-4.md': {
+    'pages/learning-path/electrical-control/phase-1/2.md': {
       routes:
-        | '/learning-path/electrical-control/4-4'
+        | '/learning-path/electrical-control/phase-1/2'
       views:
         | never
     }
-    'pages/learning-path/electrical-control/5.md': {
+    'pages/learning-path/electrical-control/phase-1/3.md': {
       routes:
-        | '/learning-path/electrical-control/5'
+        | '/learning-path/electrical-control/phase-1/3'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-2/index.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-2/'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-2/4.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-2/4'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-2/5.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-2/5'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-2/6.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-2/6'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-3/index.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-3/'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-3/7.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-3/7'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-3/8.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-3/8'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-3/9.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-3/9'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-4/index.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-4/'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-4/10.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-4/10'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-4/11.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-4/11'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-4/12.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-4/12'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-5/index.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-5/'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-5/13.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-5/13'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-5/14.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-5/14'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/phase-5/15.md': {
+      routes:
+        | '/learning-path/electrical-control/phase-5/15'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/index.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/embedded-vision.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/embedded-vision'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/gui.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/gui'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/motor-motion.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/motor-motion'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/network-host.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/network-host'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/rtos.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/rtos'
+      views:
+        | never
+    }
+    'pages/learning-path/electrical-control/topics/storage.md': {
+      routes:
+        | '/learning-path/electrical-control/topics/storage'
       views:
         | never
     }

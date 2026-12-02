@@ -14,15 +14,15 @@ npm run dev
 # or pnpm dev
 ```
 
-See `http://localhost:4859/`, have fun!
+See `http://localhost:4859/`, have fun
 
 ### Config
 
-Modify `valaxy.config.ts` to custom your blog.
+Modify `valaxy.config.ts` to custom your blog
 
-English & Chinese Docs is coming!
+English & Chinese Docs is coming
 
-> Wait a minute.
+> Wait a minute
 
 ### Docker
 
@@ -32,7 +32,7 @@ docker build . -t your-valaxy-blog-name:latest
 
 ## Structure
 
-In most cases, you only need to work in the `pages` folder.
+In most cases, you only need to work in the `pages` folder
 
 ### Main folders
 
@@ -45,7 +45,7 @@ In most cases, you only need to work in the `pages` folder.
 
 ### Other
 
-- `.vscode`: recommend some useful plugins & settings, you can preview icon/i18n/class...
+- `.vscode`: recommend some useful plugins & settings, you can preview icon/i18n/class
 - `.github`: GitHub Actions to auto build & deploy to GitHub Pages
 - `netlify.toml`: for [netlify](https://www.netlify.com/)
 - `vercel.json`: for [vercel](https://vercel.com/)

@@ -1,7 +1,7 @@
-"""Split the arm notes into site pages and resolve Obsidian heading links.
+"""Split the arm notes into site pages and resolve Obsidian heading links
 
 Usage: python scripts/sync-robot-arm-notes.py <notes.md>
-The PDF and its original diagram live under public/files and public/images.
+The PDF and its original diagram live under public/files and public/images
 """
 from pathlib import Path
 from collections import Counter
@@ -19,12 +19,60 @@ PDF = '/files/robot-arm-development/system-map-and-tutorial.pdf'
 
 
 def slugify(text):
-    # Valaxy 0.28's default heading slug, also checked against built HTML.
+    # Valaxy 0.28's default heading slug, also checked against built HTML
     text = unicodedata.normalize('NFKD', text)
     text = re.sub(r'[\u0300-\u036f\x00-\x1f]', '', text)
     text = re.sub(r'''[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+''', '-', text)
     text = re.sub('-{2,}', '-', text).strip('-')
     return re.sub(r'^(\d)', r'_\1', text).lower()
+
+
+INLINE_MARKUP = re.compile(
+    r'(?P<ticks>`+).*?(?P=ticks)|\$\$.*?\$\$|\$[^$\n]+\$'
+    r'|\]\((?:\\.|[^()\n\\]|\([^()\n]*\))*\)|<[^>\n]+>|https?://[^\s<>|]+|\\.'
+)
+MARKS = r'.!?,:;\u3002\u2026，、：；！？．'
+END_MARKS = re.compile(rf'[{MARKS}]+(?=[{MARKS}”’」』）)】*_]*[ \t]*$)')
+
+
+def format_prose(text):
+    """Format the prose of a generated page, retaining Markdown and TeX syntax"""
+    lines = []
+    block = ''
+    for line in text.splitlines():
+        stripped = line.strip()
+        fence = re.match(r'^(`{3,}|~{3,})', stripped)
+        if block:
+            lines.append(line)
+            if re.fullmatch(re.escape(block[0]) + '{' + str(len(block)) + ',}', stripped):
+                block = ''
+            continue
+        if fence or stripped == '$$':
+            block = fence[1] if fence else '$$'
+            lines.append(line)
+            continue
+        if re.fullmatch(r'\|[ \t:|-]+\|', stripped):
+            lines.append(line)
+            continue
+
+        # Hide inline expressions before identifying table boundaries or sentence ends
+        protected = []
+
+        def protect(match):
+            protected.append(match[0])
+            return f'\x00{len(protected) - 1}\x00'
+
+        marked = INLINE_MARKUP.sub(protect, line)
+        if stripped.startswith('|'):
+            cells = marked.split('|')
+            marked = '|'.join(END_MARKS.sub('', cell).replace('\u3002', '<br>') for cell in cells)
+        else:
+            marked = END_MARKS.sub('', marked)
+            continuation = re.match(r'^(\s*(?:[-*+] |\d+[.)] ))', marked)
+            separator = '\n' + ' ' * len(continuation[1]) if continuation else '\n\n'
+            marked = re.sub(r'\u3002+(?=[”’」』）)】])', '', marked).replace('\u3002', separator)
+        lines.append(re.sub(r'\x00(\d+)\x00', lambda m: protected[int(m[1])], marked))
+    return '\n'.join(lines)
 
 
 SUMMARIES = {
@@ -68,13 +116,13 @@ def main(source_path):
     owners = {}
 
     def add(key, title, body, level, content_type, phase=None, order=1):
-        page = dict(key=key, title=title, body=body.strip(), level=level,
+        page = dict(key=key, title=format_prose(title), body=body.strip(), level=level,
                     content_type=content_type, phase=phase, order=order)
         pages.append(page)
         owners[title] = (key, None)
         for heading in re.finditer(r'^#{1,6} (.+)$', body, re.M):
             assert heading[1] not in owners, heading[1]
-            owners[heading[1]] = (key, slugify(heading[1]))
+            owners[heading[1]] = (key, slugify(format_prose(heading[1])))
 
     title = headings[0][2]
     add('', title, source[headings[0].end():starts[0].start()], 1, 'learning-route')
@@ -122,8 +170,9 @@ def main(source_path):
         shift = page['level'] - 1
         if shift:
             body = re.sub(r'^(#{2,6}) ', lambda m: '#' * max(2, len(m[1]) - shift) + ' ', body, flags=re.M)
-        # Source tables may be visually aligned with hundreds of spaces.
+        # Source tables may be visually aligned with hundreds of spaces
         body = '\n'.join(re.sub(r' +\|', ' |', line) if line.startswith('|') else line for line in body.splitlines())
+        body = format_prose(body)
         key = page['key']
         summary_key = key.rsplit('/', 1)[-1] if re.search(r'/\d+$', key) else key
         if re.search(r'/\d+$', key):
@@ -139,7 +188,7 @@ def main(source_path):
         if not key:
             meta['hideDocumentIndex'] = True
         frontmatter = '\n'.join(f'{k}: {json.dumps(v,ensure_ascii=False)}' for k,v in meta.items())
-        # Reference pages use index.md like group overviews.
+        # Reference pages use index.md like group overviews
         relative = key+'/index.md' if page['content_type'] != 'learning-chapter' else key+'.md'
         relative = relative.lstrip('/')
         rendered.append((relative, f'---\n{frontmatter}\n---\n\n{body}'.rstrip() + '\n'))
@@ -149,7 +198,7 @@ def main(source_path):
     combined = '\n'.join(body for _,body in rendered)
     for pattern in [r'https?://[^\s)>]+', r'\$\$[\s\S]*?\$\$|(?<!\$)\$(?!\$)[^\n$]*?\$(?!\$)']:
         assert Counter(re.findall(pattern, source)) == Counter(re.findall(pattern, combined)), 'Source references or equations changed'
-    # Only the dedicated generated document subtree is replaced.
+    # Only the dedicated generated document subtree is replaced
     assert PAGES.resolve() == ROOT.resolve() / 'pages/learning-path/robot-arm-development'
     for path in PAGES.rglob('*.md'):
         assert path.resolve().is_relative_to(PAGES.resolve())
