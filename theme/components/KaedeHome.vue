@@ -153,36 +153,36 @@ async function changeLayout(value: LayoutMode, event: MouseEvent) {
   <template v-if="isHome">
     <div class="kaede-home-entries">
       <section class="kaede-path-entry" aria-labelledby="learning-title">
-        <div v-viewport-entrance:home-overview="'lead'" class="kaede-section-heading">
+        <div v-viewport-entrance="'lead'" class="kaede-section-heading">
           <h2 id="learning-title"><RouterLink to="/learning-path">{{ learningTitle }}</RouterLink></h2>
           <p>我的嵌入式电控与机械臂开发笔记，按主题整理基础知识、工具和工程实践</p>
         </div>
         <div class="kaede-path-entry-links">
-          <RouterLink v-for="track in learning" :key="track.path" v-viewport-entrance:home-tracks="'pair'" data-scene-card="panel" class="kaede-track-entry" :to="track.path">
-            <span :class="track.icon" data-scene-part="media" class="kaede-track-icon" aria-hidden="true" />
-            <strong data-scene-part="title">{{ track.title }}</strong>
-            <span data-scene-part="body" class="kaede-track-description">{{ track.description }}</span>
-            <span data-scene-part="meta" class="kaede-entry-action">{{ track.label }} <span class="kaede-link-arrow" aria-hidden="true">→</span></span>
+          <RouterLink v-for="track in learning" :key="track.path" v-viewport-entrance:home-tracks="'pair'" class="kaede-track-entry" :to="track.path">
+            <span :class="track.icon" class="kaede-track-icon" aria-hidden="true" />
+            <strong>{{ track.title }}</strong>
+            <span class="kaede-track-description">{{ track.description }}</span>
+            <span class="kaede-entry-action">{{ track.label }} <span class="kaede-link-arrow" aria-hidden="true">→</span></span>
           </RouterLink>
         </div>
       </section>
-      <KaedeSidebar v-viewport-entrance:home-overview="'pair'" />
+      <KaedeSidebar v-viewport-entrance:home-tracks="'pair'" />
     </div>
 
     <section id="projects" class="kaede-home-section" aria-labelledby="projects-title">
-      <div v-viewport-entrance:home-projects="'lead'" class="kaede-section-heading">
+      <div v-viewport-entrance="'lead'" class="kaede-section-heading">
         <h2 id="projects-title" tabindex="-1">机器人开发项目</h2>
       </div>
       <div class="kaede-project-grid">
-        <KaedeProjectCard v-for="(project, index) in featuredProjects" :key="project.id"
-          v-viewport-entrance:home-projects="index === 0 ? 'feature' : 'pair'" :project="project"
+        <KaedeProjectCard v-for="(project, index) in featuredProjects" :key="project.id" :project="project"
+          v-viewport-entrance:home-projects="index === 0 ? 'feature' : 'pair'"
           :priority="index === 0 ? 'lead' : index === 2 ? 'compact' : 'standard'" />
       </div>
     </section>
   </template>
 
   <section ref="feed" class="kaede-home-section kaede-feed" aria-labelledby="recent-title">
-    <div v-viewport-entrance:home-articles.fade class="kaede-feed-toolbar">
+    <div v-viewport-entrance="'lead'" class="kaede-feed-toolbar">
       <div class="kaede-section-heading">
         <h2 id="recent-title">{{ isHome ? '最近文章' : '文章列表' }}</h2>
         <p v-if="isHome">设计取舍、调试记录和可复用的工程方法</p>

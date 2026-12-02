@@ -11,7 +11,7 @@ import { imageUrl, postSummary } from '../theme/utils/content'
 import { learningTitle } from '../theme/utils/learning'
 import { postLayoutBootstrap } from '../theme/utils/post-layout'
 import { handleSamePageAnchor, isPointerClick, stopAnchorScroll } from '../theme/utils/anchor-scroll'
-import { installScrollSceneFade, vViewportEntrance } from '../theme/utils/viewport-entrance'
+import { vViewportEntrance } from '../theme/utils/viewport-entrance'
 import { installHomeScroll } from '../theme/utils/home-scroll'
 import { installPointerSprings } from '../theme/utils/pointer-springs'
 import { sampleSpring } from '../theme/utils/spring-frames'
@@ -34,7 +34,7 @@ const navLinks = ref<HTMLElement>()
 const navIndicatorReady = ref(false)
 const indicatorMotion = reactive({ x: 0, scaleX: 1 })
 const navIndicator = ref<HTMLElement>()
-const indicatorSpring = useSpring(indicatorMotion, { stiffness: 440, damping: 28, mass: 1 })
+const indicatorSpring = useSpring(indicatorMotion, { stiffness: 440, damping: 23, mass: 1 })
 let scrollEdge = 0
 let navbarResetFrame = 0
 let navbarHeight = 0
@@ -47,13 +47,12 @@ const menuToggle = ref<HTMLButtonElement>()
 const menuPanel = ref<HTMLElement>()
 const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 const mobileNavigation = useMediaQuery('(max-width: 800px)')
-const menuClosedOffset = -6
+const menuClosedOffset = -16
 const { motionProperties: menuMotion } = useMotionProperties(menuPanel, { y: menuClosedOffset })
-const menuSpring = useSpring(menuMotion, { stiffness: 550, damping: 42, mass: 1 })
+const menuSpring = useSpring(menuMotion, { stiffness: 480, damping: 23, mass: 1 })
 let menuTransition = 0
 let pointerSprings: ReturnType<typeof installPointerSprings> | undefined
 let disposeHomeScroll: ReturnType<typeof installHomeScroll> | undefined
-let disposeScrollSceneFade: ReturnType<typeof installScrollSceneFade> | undefined
 const searchOpen = ref(false)
 const searchPointerOpen = ref(false)
 const searchRef = ref<{ dismiss: () => void }>()
@@ -327,7 +326,6 @@ onMounted(() => {
   document.fonts?.addEventListener('loadingdone', refreshNavIndicator)
   pointerSprings = installPointerSprings()
   disposeHomeScroll = installHomeScroll(router, searchOpen)
-  disposeScrollSceneFade = installScrollSceneFade()
   themeReady.value = true
   app.showLoading = false
   window.addEventListener('keydown', shortcut)
@@ -346,7 +344,6 @@ onUnmounted(() => {
   window.removeEventListener('keydown', shortcut)
   stopAnchorScroll()
   disposeHomeScroll?.()
-  disposeScrollSceneFade?.()
   pointerSprings?.dispose()
   document.removeEventListener('click', activateAnchor, { capture: true })
   document.removeEventListener('click', rememberKeyboardLink, { capture: true })
@@ -403,7 +400,7 @@ onUnmounted(() => {
       </div>
     </header>
     <main id="main-content" class="kaede-main" tabindex="-1" :class="`has-${layout}-layout`"><RouterView /></main>
-    <footer v-viewport-entrance.fade class="kaede-footer">
+    <footer v-viewport-entrance="'section'" class="kaede-footer">
       <div><RouterLink class="kaede-footer-name" to="/">Kaede Rei の 小窝</RouterLink><p>{{ profile.footerText }}</p></div>
       <div class="kaede-footer-links">
         <RouterLink to="/links">友情链接</RouterLink>

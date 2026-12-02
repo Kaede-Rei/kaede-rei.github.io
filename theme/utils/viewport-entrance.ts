@@ -1,299 +1,166 @@
 import type { ObjectDirective } from 'vue'
 import './viewport-entrance.css'
 
-const marker = 'data-viewport-entrance'
-const pending = 'data-viewport-entrance-pending'
-const scene = 'data-scroll-scene'
-const activeScene = 'data-scroll-scene-active'
-const cardIntro = 'data-scene-intro'
-const activeParts = 'data-scene-parts-active'
-const viewportApproach = 36
-const stagger = [0, 105, 186]
-const waiting = new Map<HTMLElement, string | undefined>()
-const queued = new Map<HTMLElement, { group?: string, variant: string }>()
-let observer: IntersectionObserver | undefined
-let frame = 0
-let nativeScenes: boolean | undefined
-let sceneObserver: IntersectionObserver | undefined
-const newCards = new WeakSet<Element>()
-const cardEdges = new Map<HTMLElement, number>()
-let edgeObservers: IntersectionObserver[] = []
-let observingHomeCards = false
+type Entrance = 'lead' | 'feature' | 'pair' | 'editorial' | 'section' | 'reading' | 'masthead' | 'fade' | 'rise'
+type Direction = 'from-bottom' | 'from-top'
 
-function resetCardEdges() {
-  for (const observer of edgeObservers) observer.disconnect()
-  const height = window.innerHeight
-  observingHomeCards = location.pathname === '/'
-  const topBand = (observingHomeCards ? Math.min(height * .28, 254) : Math.min(height * .36, 368)) + 32
-  const bottomBand = (observingHomeCards ? Math.min(height * .34, 318) : Math.min(height * .47, 455)) + 32
-  edgeObservers = [
-    `30px 0px -${Math.max(0, height - topBand)}px`,
-    `-${Math.max(0, height - bottomBand)}px 0px 30px`,
-  ].map((rootMargin, i) => new IntersectionObserver((entries) => {
-    const edge = 1 << i
-    for (const { target, isIntersecting } of entries) {
-      if (!(target instanceof HTMLElement)) continue
-      const current = cardEdges.get(target)
-      if (current === undefined) continue
-      const next = isIntersecting ? current | edge : current & ~edge
-      if (current === next) continue
-      cardEdges.set(target, next)
-      if (next) target.setAttribute(activeParts, String(next))
-      else target.removeAttribute(activeParts)
-    }
-  }, { rootMargin }))
+interface Reveal {
+  group?: string
+  ready: boolean
+  firstReport: boolean
+  direction: Direction
+}
 
-  for (const element of cardEdges.keys()) {
-    cardEdges.set(element, 0)
-    element.removeAttribute(activeParts)
-    for (const observer of edgeObservers) observer.observe(element)
+const reveals = new Map<HTMLElement, Reveal>()
+let enterObserver: IntersectionObserver | undefined
+let resetObserver: IntersectionObserver | undefined
+
+function stop(element: HTMLElement) {
+  element.removeAttribute('data-scroll-enter')
+  element.style.removeProperty('--reveal-delay')
+}
+
+function onFinished(event: AnimationEvent) {
+  if (event.animationName === 'kaede-reveal-spring' && event.target instanceof HTMLElement)
+    stop(event.target)
+}
+
+function onFocus(event: FocusEvent) {
+  if (event.target instanceof Element) {
+    const element = event.target.closest<HTMLElement>('[data-scroll-enter]')
+    if (element) stop(element)
   }
 }
 
-function watchCardEdges(element: HTMLElement) {
-  if (cardEdges.has(element)) return
-  if (!edgeObservers.length) {
-    resetCardEdges()
-    window.addEventListener('resize', resetCardEdges, { passive: true })
-  }
-  else if (observingHomeCards !== (location.pathname === '/')) resetCardEdges()
-  cardEdges.set(element, 0)
-  for (const observer of edgeObservers) observer.observe(element)
+function anchorTarget() {
+  if (!location.hash) return null
+  try { return document.getElementById(decodeURIComponent(location.hash.slice(1))) }
+  catch { return null }
 }
 
-function stopCardIntro(element: HTMLElement) {
-  element.removeAttribute(cardIntro)
-  element.style.removeProperty('--card-delay')
-  element.removeEventListener('animationend', finishCardIntro)
-  element.removeEventListener('animationcancel', finishCardIntro)
-  element.removeEventListener('focusin', finishCardIntro)
+function atDestination(element: HTMLElement, target: HTMLElement | null) {
+  return element.contains(document.activeElement) || !!target && (target.contains(element) || element.contains(target))
 }
 
-function finishCardIntro(event: Event) {
-  if (event.type !== 'focusin' && (event.target !== event.currentTarget
-    || (event as AnimationEvent).animationName !== 'kaede-card-opening')) return
-  if (event.currentTarget instanceof HTMLElement) stopCardIntro(event.currentTarget)
+function prepare(entry: IntersectionObserverEntry, state: Reveal, target: HTMLElement | null) {
+  const element = entry.target as HTMLElement
+  const bounds = entry.boundingClientRect
+  state.direction = bounds.bottom <= (entry.rootBounds?.top ?? 0) ? 'from-top' : 'from-bottom'
+  const savedTop: number | undefined = history.state?.scroll?.top
+  const atSavedPosition = savedTop !== undefined && bounds.bottom + window.scrollY >= savedTop
+    && bounds.top + window.scrollY <= savedTop + window.innerHeight
+  if (!atSavedPosition && !atDestination(element, target))
+    element.setAttribute('data-scroll-wait', state.direction)
 }
 
-function updateScenes(entries: IntersectionObserverEntry[]) {
-  let order = 0
-  let documentBottom: number | undefined
-  for (const { target, isIntersecting, boundingClientRect } of entries) {
-    if (!(target instanceof HTMLElement) || !target.hasAttribute(scene)) continue
-    if (isIntersecting) {
-      documentBottom ??= document.documentElement.scrollHeight - window.scrollY
-      // Finish before the last reachable scroll position, including on short pages
-      const reachable = documentBottom - boundingClientRect.top - 16
-      if (reachable < window.innerHeight) target.style.setProperty('--scene-reachable', `${Math.max(1, reachable)}px`)
-      else if (target.style.getPropertyValue('--scene-reachable')) target.style.removeProperty('--scene-reachable')
-    }
-    target.toggleAttribute(activeScene, isIntersecting)
-    if (!newCards.delete(target) || !isIntersecting || order >= 3 || window.scrollY > 24
-      || boundingClientRect.top < 50 || boundingClientRect.bottom > window.innerHeight - 30
-      || hasReducedMotion() || containsDestination(target)) continue
-
-    target.style.setProperty('--card-delay', `${order++ * 64}ms`)
-    target.setAttribute(cardIntro, '')
-    target.addEventListener('animationend', finishCardIntro)
-    target.addEventListener('animationcancel', finishCardIntro)
-    target.addEventListener('focusin', finishCardIntro)
-  }
-}
-
-function hasReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
-export function installScrollSceneFade() {
-  const root = document.documentElement
-  const scrolling = 'data-kaede-scrolling'
-  const idleDelay = 140
-  let lastScroll = 0
-  let timer: number | undefined
-
-  function settle() {
-    // Lenis can still be easing between the final pixel-sized scroll steps
-    const remaining = root.classList.contains('lenis-smooth')
-      ? idleDelay
-      : idleDelay - (performance.now() - lastScroll)
-    if (remaining > 0) {
-      timer = window.setTimeout(settle, remaining)
-      return
-    }
-
-    timer = undefined
-    root.removeAttribute(scrolling)
-  }
-
-  function onScroll() {
-    lastScroll = performance.now()
-    if (timer !== undefined) return
-    root.setAttribute(scrolling, '')
-    timer = window.setTimeout(settle, idleDelay)
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true })
-  return () => {
-    window.removeEventListener('scroll', onScroll)
-    window.clearTimeout(timer)
-    root.removeAttribute(scrolling)
-  }
-}
-
-function containsDestination(element: HTMLElement) {
-  if (element.contains(document.activeElement)) return true
-  if (!location.hash) return false
-
-  try {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
-    return target && (element.contains(target) || target.contains(element))
-  }
-  catch {
-    return false
-  }
-}
-
-function stopWatching(element: HTMLElement) {
-  if (!waiting.delete(element)) return
-  observer?.unobserve(element)
-  if (!waiting.size) {
-    observer?.disconnect()
-    observer = undefined
-  }
-}
-
-function finish(element: HTMLElement) {
-  queued.delete(element)
-  stopWatching(element)
-  element.removeAttribute(marker)
-  element.removeAttribute(pending)
-  detachScrollScene(element)
-  element.style.removeProperty('--viewport-entrance-delay')
-  element.removeEventListener('focusin', onFinished)
-  element.removeEventListener('animationend', onFinished)
-  element.removeEventListener('animationcancel', onFinished)
-}
-
-function onFinished(event: Event) {
-  if (event.type !== 'focusin' && (event.target !== event.currentTarget
-    || !(event as AnimationEvent).animationName.startsWith('kaede-viewport-'))) return
-  if (event.currentTarget instanceof HTMLElement) finish(event.currentTarget)
-}
-
-function reveal(entries: IntersectionObserverEntry[]) {
-  const groupCounts = new Map<string, number>()
-  const reduced = hasReducedMotion()
-  for (const entry of entries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top
-    || a.boundingClientRect.left - b.boundingClientRect.left)) {
-    const element = entry.target
-    if (!entry.isIntersecting || !(element instanceof HTMLElement) || !waiting.has(element)) continue
-    const group = waiting.get(element)
-    if (reduced || containsDestination(element)) {
-      finish(element)
+function enter(entries: IntersectionObserverEntry[]) {
+  const target = anchorTarget()
+  const savedTop: number | undefined = history.state?.scroll?.top
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const counts = new Map<string, number>()
+  for (const entry of entries) {
+    const element = entry.target as HTMLElement
+    const state = reveals.get(element)
+    if (!state) continue
+    const first = state.firstReport
+    state.firstReport = false
+    if (!entry.isIntersecting) {
+      if (state.ready && !element.hasAttribute('data-scroll-wait')) prepare(entry, state, target)
       continue
     }
 
-    stopWatching(element)
-    const index = group ? groupCounts.get(group) ?? 0 : 0
-    if (group) groupCounts.set(group, index + 1)
-    element.style.setProperty('--viewport-entrance-delay', `${stagger[Math.min(index, stagger.length - 1)]}ms`)
-    element.removeAttribute(pending)
+    if (!state.ready) continue
+    state.ready = false
+    element.removeAttribute('data-scroll-wait')
+    // Keep the destination immediately legible on keyboard navigation, deep links and scroll restoration.
+    if (reduced || atDestination(element, target)
+      || (first && (location.hash || savedTop !== undefined || window.scrollY > 24))
+      || (savedTop !== undefined && Math.abs(window.scrollY - savedTop) < 3)) continue
+
+    const index = state.group ? counts.get(state.group) ?? 0 : 0
+    if (state.group) counts.set(state.group, index + 1)
+    if (index) element.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 38}ms`)
+    element.setAttribute('data-scroll-enter', state.direction)
   }
 }
 
-function prepare() {
-  frame = 0
-  const edge = window.innerHeight + viewportApproach
-  // Collect geometry before changing any selector or animation state
-  const batch = !hasReducedMotion() && [...queued].filter(([element]) =>
-    !containsDestination(element) && element.getBoundingClientRect().top >= edge,
-  )
-  queued.clear()
-  if (!batch || !batch.length) return
-  observer ??= new IntersectionObserver(reveal, { rootMargin: `0px 0px ${viewportApproach}px 0px` })
-  for (const [element, { group, variant }] of batch) {
-    waiting.set(element, group)
-    element.setAttribute(pending, '')
-    element.setAttribute(marker, variant)
-    element.addEventListener('focusin', onFinished)
-    element.addEventListener('animationend', onFinished)
-    element.addEventListener('animationcancel', onFinished)
-    observer.observe(element)
+function reset(entries: IntersectionObserverEntry[]) {
+  const target = anchorTarget()
+  for (const entry of entries) {
+    if (entry.isIntersecting) continue
+    const element = entry.target as HTMLElement
+    const state = reveals.get(element)
+    if (!state) continue
+    state.ready = true
+    stop(element)
+    prepare(entry, state, target)
   }
 }
 
-type EntranceVariant = 'lead' | 'feature' | 'pair' | 'editorial' | 'section'
-
-export function attachScrollScene(element: HTMLElement, variant: string) {
-  nativeScenes ??= typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'view()')
-    && CSS.supports('animation-range', 'cover 0px cover 120px')
-    && CSS.supports('view-timeline-name', '--kaede-scene')
-  if (!nativeScenes) return false
-  element.setAttribute(scene, variant)
-  if (typeof IntersectionObserver === 'undefined') {
-    element.setAttribute(activeScene, '')
-    if (element.hasAttribute('data-scene-card')) element.setAttribute(activeParts, '3')
+export function observeReveal(element: HTMLElement, variant: Entrance, group?: string) {
+  if (reveals.has(element) || typeof IntersectionObserver === 'undefined') return
+  if (!enterObserver || !resetObserver) {
+    // The gap is wider than the largest spring, so its own displacement can't re-arm it.
+    enterObserver = new IntersectionObserver(enter)
+    resetObserver = new IntersectionObserver(reset, { rootMargin: '96px 0px' })
+    document.addEventListener('animationend', onFinished)
+    document.addEventListener('animationcancel', onFinished)
+    document.addEventListener('focusin', onFocus)
   }
-  else {
-    // Only allocate native timelines near the viewport. The browser drives every frame inside them
-    if (element.hasAttribute('data-scene-card')) {
-      newCards.add(element)
-      watchCardEdges(element)
-    }
-    sceneObserver ??= new IntersectionObserver(updateScenes, { rootMargin: '150px 0px' })
-    sceneObserver.observe(element)
-  }
-  return true
+  reveals.set(element, { group, ready: true, firstReport: true, direction: 'from-bottom' })
+  element.setAttribute('data-scroll-scene', variant)
+  enterObserver.observe(element)
+  resetObserver.observe(element)
 }
 
-export function detachScrollScene(element: HTMLElement) {
-  newCards.delete(element)
-  if (cardEdges.delete(element)) {
-    for (const observer of edgeObservers) observer.unobserve(element)
-    element.removeAttribute(activeParts)
-    if (!cardEdges.size) {
-      for (const observer of edgeObservers) observer.disconnect()
-      edgeObservers = []
-      window.removeEventListener('resize', resetCardEdges)
-    }
+export function unobserveReveal(element: HTMLElement) {
+  if (!reveals.delete(element)) return
+  enterObserver?.unobserve(element)
+  resetObserver?.unobserve(element)
+  stop(element)
+  element.removeAttribute('data-scroll-wait')
+  element.removeAttribute('data-scroll-scene')
+  if (!reveals.size) {
+    enterObserver?.disconnect()
+    resetObserver?.disconnect()
+    enterObserver = resetObserver = undefined
+    document.removeEventListener('animationend', onFinished)
+    document.removeEventListener('animationcancel', onFinished)
+    document.removeEventListener('focusin', onFocus)
   }
-  if (element.hasAttribute(cardIntro)) stopCardIntro(element)
-  sceneObserver?.unobserve(element)
-  element.removeAttribute(activeScene)
-  element.style.removeProperty('--scene-reachable')
-  element.removeAttribute(scene)
 }
 
-function enqueue(element: HTMLElement, variant: string, group?: string) {
-  if (attachScrollScene(element, variant) || typeof IntersectionObserver === 'undefined' || hasReducedMotion()) return
-  queued.set(element, { group, variant })
-  if (!frame) frame = requestAnimationFrame(prepare)
-}
-
-export const vViewportEntrance: ObjectDirective<HTMLElement, EntranceVariant | undefined> = {
+export const vViewportEntrance: ObjectDirective<HTMLElement, Entrance | false | undefined> = {
   mounted(element, { arg, modifiers, value }) {
-    enqueue(element, modifiers.fade ? 'fade' : value ?? 'rise', arg)
+    if (value !== false) observeReveal(element, modifiers.fade ? 'fade' : value ?? 'rise', arg)
   },
-  beforeUnmount: finish,
+  updated(element, { arg, modifiers, value, oldValue }) {
+    if (value === oldValue) return
+    unobserveReveal(element)
+    if (value !== false) observeReveal(element, modifiers.fade ? 'fade' : value ?? 'rise', arg)
+  },
+  beforeUnmount: unobserveReveal,
 }
 
-const articleScenes = new WeakMap<HTMLElement, HTMLElement[]>()
-
-function clearArticle(element: HTMLElement) {
-  articleScenes.get(element)?.forEach(finish)
-  articleScenes.delete(element)
-}
+const articles = new WeakMap<HTMLElement, HTMLElement[]>()
 
 function registerArticle(element: HTMLElement) {
   const prose = '.kaede-markdown-frame .prose'
-  const children = [...element.querySelectorAll<HTMLElement>(
-    `${prose} :is(h2,h3,h4)[id], ${prose} > :is(figure, blockquote, table), ${prose} .kaede-code-panel, ${prose} > :is(h2,h3,h4) + :is(p,ul,ol), ${prose} > :is(p,ul,ol,details):has(a[href],button,input,textarea,summary,select)`,
-  )].filter(child => !child.closest('[data-scroll-scene]'))
-  articleScenes.set(element, children)
-  for (const child of children) {
-    if (child.matches('h2,h3,h4')) enqueue(child, 'section', 'article-sections')
-    else attachScrollScene(child, child.matches('p,ul,ol,details') ? 'article-copy' : 'reading')
+  const blocks = element.querySelectorAll<HTMLElement>(
+    `${prose} :is(h2,h3,h4)[id], ${prose} > :is(figure,blockquote,table), ${prose} .kaede-code-panel`,
+  )
+  const registered = []
+  for (const block of blocks) {
+    if (block.closest('[data-scroll-scene]')) continue
+    observeReveal(block, block.matches('h2,h3,h4') ? 'section' : 'reading')
+    registered.push(block)
   }
+  articles.set(element, registered)
+}
+
+function clearArticle(element: HTMLElement) {
+  articles.get(element)?.forEach(unobserveReveal)
+  articles.delete(element)
 }
 
 export const vArticleEntrance: ObjectDirective<HTMLElement, string> = {

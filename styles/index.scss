@@ -24,6 +24,7 @@
   --reading-width: 760px;
   --nav-height: 66px;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-spring: cubic-bezier(.22, 1.54, .36, 1);
   --press-duration: 120ms;
   --hover-duration: 180ms;
   --enter-duration: 240ms;
@@ -45,6 +46,11 @@
   --kaede-accent-soft: var(--accent-soft);
   --kaede-ease-out: var(--ease-out);
   --kaede-gutter: var(--gutter);
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, .34 9%, .8 18%, 1.07 27%, 1.16 36%, 1.11 45%, 1.025 57%, .986 70%, .995 85%, 1);
+  }
 }
 html.dark {
   color-scheme: dark;
@@ -114,28 +120,26 @@ button:disabled { cursor: default; }
 [hidden] { display: none !important; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.lenis-smooth :where(a[href], button, summary, input, select, textarea) { transition: none; }
-
-  :where(html:not(.lenis-smooth)) :where(a[href], button, summary, select, textarea, input:not([type='hidden']), [role='button'], [role='link'], [role='tab'], [role='option'], [role^='menuitem'], [role='checkbox'], [role='radio'], [role='switch']) {
+  :where(a[href], button, summary, select, textarea, input:not([type='hidden']), [role='button'], [role='link'], [role='tab'], [role='option'], [role^='menuitem'], [role='checkbox'], [role='radio'], [role='switch']) {
     transition: color var(--hover-duration) ease, text-underline-offset var(--hover-duration) var(--ease-out),
       border-color var(--hover-duration) ease;
   }
 
-  :where(html:not(.lenis-smooth)) :where(a[href], [role='link']):not([aria-disabled='true']):hover {
+  :where(a[href], [role='link']):not([aria-disabled='true']):hover {
     text-decoration: underline;
     text-decoration-color: var(--accent);
     text-underline-offset: .33em;
   }
 
-  :where(html:not(.lenis-smooth)) :where(button, summary, [role='button'], [role='tab'], [role^='menuitem'], a[href][aria-label]):not([data-scroll-scene], [data-scene-part]) {
-    transition-property: translate, color, text-underline-offset, border-color;
+  :where(button, summary, [role='button'], [role='tab'], [role^='menuitem'], a[href][aria-label]) {
+    transition: translate 320ms var(--ease-spring), color var(--hover-duration), border-color var(--hover-duration);
   }
 
-  :where(html:not(.lenis-smooth)) :where(button, summary, [role='button'], [role='tab'], [role^='menuitem'], a[href][aria-label]):not(:disabled, [aria-disabled='true'], [data-scroll-scene], [data-scene-part]):hover {
+  :where(button, summary, [role='button'], [role='tab'], [role^='menuitem'], a[href][aria-label]):not(:disabled, [aria-disabled='true']):hover {
     translate: 0 -3px;
   }
 
-  :where(html:not(.lenis-smooth)) :where(select, textarea, input:not([type='hidden'])):not(:disabled, [aria-disabled='true']):hover { border-color: var(--accent); }
+  :where(select, textarea, input:not([type='hidden'])):not(:disabled, [aria-disabled='true']):hover { border-color: var(--accent); }
 }
 :where(button, a, label) > span[class*='i-ri'] { display: inline-block; width: 1.12em; height: 1.12em; flex-shrink: 0; vertical-align: -.16em; }
 kbd { font: 12px/1.2 var(--va-font-family-mono); border: 1px solid var(--line); border-radius: 4px; padding: 3px 5px; white-space: nowrap; }
@@ -223,7 +227,7 @@ kbd { font: 12px/1.2 var(--va-font-family-mono); border: 1px solid var(--line); 
 .kaede-link-arrow { display: inline-block; }
 
 .kaede-hero { padding-block: clamp(24px, 4vw, 48px) 0; }
-.kaede-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.kaede-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
 .kaede-hero-copy { position: relative; z-index: 1; min-width: 0; }
 .kaede-hero-identity { color: var(--accent); font-weight: 700; margin: 0 0 12px; font-size: 15px; }
 .kaede-hero-title { margin: 0; font: 600 clamp(37px, 4.25vw, 56px)/1.2 var(--display-font); letter-spacing: -.025em; text-wrap: balance; }
@@ -267,38 +271,47 @@ html[data-kaede-home] .kaede-feed::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root block)) {
-    html:not([data-kaede-hero-enter='direct']) .kaede-hero-art {
-      animation: kaede-hero-recede linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 58svh;
-    }
+  html[data-kaede-hero-visited] .kaede-hero-visual {
+    --hero-scroll: 0;
+    --hero-pitch: 18deg;
+    --hero-turn: 25deg;
+    --hero-size: .91;
+    --hero-zoom: .15;
+    --hero-lift: -30px;
+    transform-origin: 50% 58%;
+    transform: perspective(850px)
+      translateY(calc(var(--hero-lift) * var(--hero-scroll)))
+      rotateX(calc(var(--hero-pitch) - var(--hero-turn) * var(--hero-scroll)))
+      scale(calc(var(--hero-size) + var(--hero-zoom) * var(--hero-scroll)));
+  }
 
-    @media (min-width: 721px) {
-      html:not([data-kaede-hero-enter]) .kaede-hero-copy:not(:focus-within) {
-        animation: kaede-hero-copy-recede linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 8svh 56svh;
-      }
+  @supports (animation-timeline: view(block 64px 0px)) and (animation-range: exit 60% exit 100%) {
+    html[data-kaede-hero-visited] .kaede-hero-visual {
+      animation: kaede-hero-fade-out linear both;
+      animation-timeline: view(block var(--nav-height) 0px);
+      animation-range: exit 60% exit 100%;
     }
+  }
 
+  @media (max-width: 720px) {
+    html[data-kaede-hero-visited] .kaede-hero-visual {
+      --hero-pitch: 12deg;
+      --hero-turn: 17deg;
+      --hero-size: .945;
+      --hero-zoom: .085;
+      --hero-lift: -16px;
+    }
   }
 }
 
-@keyframes kaede-hero-recede {
-  from { translate: 0 0; scale: 1; opacity: 1; }
-  65% { opacity: 1; }
-  to { translate: 0 min(88px, 12svh); scale: .83; opacity: .36; }
-}
-@keyframes kaede-hero-copy-recede {
-  from { translate: 0 0; opacity: 1; }
-  45% { opacity: 1; }
-  to { translate: 0 -28px; opacity: .46; }
+@keyframes kaede-hero-fade-out {
+  from { opacity: 1; }
+  to { opacity: .4; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :where(.kaede-button, .kaede-track-entry, .kaede-contact-links a, .kaede-atil-link, .kaede-post-nav a, .learning-chapter-neighbors a, .kaede-friend-links a) {
-    transition: translate 390ms var(--ease-out), border-color var(--hover-duration) var(--ease-out),
+    transition: translate 390ms var(--ease-spring), border-color var(--hover-duration) var(--ease-out),
       background-color var(--hover-duration) var(--ease-out);
   }
 
@@ -543,7 +556,7 @@ html[data-kaede-home] .kaede-feed::before {
 .kaede-toc-dialog { --toc-max-height: min(75dvh, 720px); width: min(450px, calc(100% - 24px)); max-height: var(--toc-max-height); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: hidden; }
 html:has(.kaede-modal-panel[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .kaede-modal-panel {
-  --modal-enter-duration: 280ms;
+  --modal-enter-duration: 400ms;
   --modal-exit-duration: 150ms;
   --modal-enter-y: 24px;
   --modal-exit-y: 12px;
@@ -558,7 +571,7 @@ html:has(.kaede-modal-panel[open]) { overflow: hidden; scrollbar-gutter: stable;
 .kaede-modal-panel::backdrop { background: #20182791; }
 @media (prefers-reduced-motion: no-preference) {
   .kaede-modal-panel[data-modal-entering][open] {
-    transition: transform var(--modal-enter-duration) var(--ease-out), opacity var(--modal-enter-duration) var(--ease-out);
+    transition: transform var(--modal-enter-duration) var(--ease-spring), opacity 160ms var(--ease-out);
   }
   .kaede-modal-panel[data-modal-entering][open]::backdrop { transition: opacity var(--modal-enter-duration) var(--ease-out); }
   @starting-style {
@@ -580,7 +593,7 @@ html:has(.kaede-modal-panel[open]) { overflow: hidden; scrollbar-gutter: stable;
 }
 @media (max-width: 680px) {
   .kaede-modal-panel {
-    --modal-enter-duration: 320ms;
+    --modal-enter-duration: 440ms;
     --modal-exit-duration: 165ms;
     --modal-enter-y: 60px;
     --modal-exit-y: 36px;

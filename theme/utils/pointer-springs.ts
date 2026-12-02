@@ -2,8 +2,8 @@ import { sampleSpring } from './spring-frames'
 
 const controls = 'a[href], button, summary, select, input:not([type=hidden]), textarea, [role=button], [role=link], [role=tab], [role=option], [role=checkbox], [role=radio], [role=switch], [role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], [role=slider], [role=spinbutton], [role=combobox]'
 const rest = { scale: 1, opacity: 1, x: 0, y: 0 }
-const duration = 330
-const frames = sampleSpring({ duration, stiffness: 550, damping: 30 })
+const releaseDuration = 480
+const releaseFrames = sampleSpring({ duration: releaseDuration, stiffness: 500, damping: 20 })
 
 type Channel = keyof typeof rest
 
@@ -15,7 +15,7 @@ export function installPointerSprings() {
   const motions = new Map<HTMLElement, Animation>()
   let pressed: { element: HTMLElement, channel: Channel, pointerId: number } | undefined
 
-  function move(element: HTMLElement, channel: Channel, target: number, style = getComputedStyle(element)) {
+  function move(element: HTMLElement, channel: Channel, target: number, style = getComputedStyle(element), pressing = false) {
     if (typeof element.animate !== 'function') return
     const translation = channel === 'x' || channel === 'y'
     const start = translation
@@ -24,10 +24,11 @@ export function installPointerSprings() {
 
     motions.get(element)?.cancel()
     const property = translation ? 'translate' : channel
+    const frames = pressing ? [0, 1] : releaseFrames
     const animation = element.animate(frames.map((progress) => {
       const value = start + (target - start) * progress
       return { [property]: channel === 'x' ? `${value}px 0` : channel === 'y' ? `0 ${value}px` : value }
-    }), { duration, fill: 'both' })
+    }), { duration: pressing ? 85 : releaseDuration, easing: pressing ? 'cubic-bezier(.16,1,.3,1)' : 'linear', fill: 'both' })
     motions.set(element, animation)
 
     if (target === rest[channel]) {
@@ -56,9 +57,11 @@ export function installPointerSprings() {
     const style = getComputedStyle(element)
     const channel = style.display === 'inline' && !element.matches('input,select,textarea') ? 'opacity' : 'scale'
     const field = control.matches('input:not([type=button], [type=submit], [type=reset]), select, textarea')
-    const emphasized = element.matches('.kaede-button, .kaede-track-entry, .kaede-contact-links a, .kaede-feed-modes button')
+    const compact = element.matches('.kaede-button, .kaede-contact-links a, .kaede-feed-modes button, .kaede-nav-tools button')
+    const wide = element.matches('.kaede-track-entry, .kaede-archive-item, .kaede-friend-links a')
+    const target = channel === 'opacity' ? .62 : field || wide ? .975 : compact ? .90 : .95
     pressed = { element, channel, pointerId: event.pointerId }
-    move(element, channel, channel === 'opacity' ? .57 : field ? .975 : emphasized ? .91 : .95, style)
+    move(element, channel, target, style, true)
   }
 
   function release(event: PointerEvent) {
@@ -73,7 +76,7 @@ export function installPointerSprings() {
     const arrow = link.querySelector<HTMLElement>('.kaede-link-arrow')
     if (!arrow) return
     const entering = event.type === 'pointerover'
-    if (entering ? document.documentElement.classList.contains('lenis-smooth') : !motions.has(arrow)) return
+    if (!entering && !motions.has(arrow)) return
     move(arrow, link.matches('.kaede-hero .kaede-button--primary') ? 'y' : 'x', entering ? 9 : 0)
   }
 

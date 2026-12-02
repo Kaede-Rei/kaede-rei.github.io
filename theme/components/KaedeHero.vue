@@ -4,71 +4,93 @@ import { useMediaQuery } from '@vueuse/core'
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { profile } from '../../data/site'
 
-const entryMarker = 'data-kaede-hero-enter'
-const hero = ref<HTMLElement>()
-const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
-let entrance = 0
+const art = ref<HTMLElement>()
+const visual = ref<HTMLElement>()
+const prefersMotion = useMediaQuery('(prefers-reduced-motion: no-preference)')
+
+// This also runs in the static page's head, before the first paint
+function prepareHeroEntry() {
+  const root = document.documentElement
+  if (location.pathname !== '/' || root.hasAttribute('data-kaede-hero-visited')) return
+  root.setAttribute('data-kaede-hero-visited', '')
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  if (!location.hash && !window.scrollY && !history.state?.scroll?.top && navigation?.type !== 'back_forward'
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    root.setAttribute('data-kaede-hero-enter', '')
+}
 
 if (import.meta.env.SSR) {
-  // Arm the full entrance before first paint. Client-side returns replay the copy only
   useHead({
     script: [{
       key: 'kaede-hero-entry',
       tagPriority: 'critical',
-      innerHTML: 'if (location.pathname === "/" && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.setAttribute("data-kaede-hero-enter", "direct")',
+      innerHTML: `(${prepareHeroEntry.toString()})()`,
     }],
   })
 }
+else {
+  prepareHeroEntry()
+}
 
 function finishEntry() {
-  entrance++
-  document.documentElement.removeAttribute(entryMarker)
+  document.documentElement.removeAttribute('data-kaede-hero-enter')
 }
 
-function playEntry() {
-  if (!hero.value || reducedMotion.value || location.hash) {
-    finishEntry()
-    return
+watch([visual, prefersMotion], ([element, motionAllowed], _, onCleanup) => {
+  if (!element || !motionAllowed) return
+  const grid = element.parentElement!
+  let start = 0
+  let distance = 1
+  let previous = -1
+
+  const update = () => {
+    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance))
+    if (progress === previous) return
+    previous = progress
+    element.style.setProperty('--hero-scroll', progress.toFixed(4))
   }
-  const root = document.documentElement
-  if (!root.hasAttribute(entryMarker)) root.setAttribute(entryMarker, 'return')
-  const round = ++entrance
-  const animations = hero.value.getAnimations({ subtree: true }).filter(animation =>
-    'animationName' in animation && /^kaede-hero-(?:title-arrive|copy-arrive|picture-unmask|picture-settle|wave-settle)/.test(String(animation.animationName)),
-  )
-  void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-    if (round === entrance) finishEntry()
+  const measure = () => {
+    // Grid-relative layout offsets stay fixed as the illustration pitches towards the reader
+    const top = grid.getBoundingClientRect().top + window.scrollY + element.offsetTop
+    const nav = Number.parseFloat(getComputedStyle(grid).getPropertyValue('--nav-height'))
+    start = Math.max(0, top - window.innerHeight * .68)
+    distance = Math.max(1, top + element.offsetHeight * .62 - nav - start)
+    update()
+  }
+  measure()
+  const size = new ResizeObserver(measure)
+  size.observe(grid)
+  size.observe(element)
+  window.addEventListener('resize', measure)
+  window.addEventListener('scroll', update, { passive: true })
+  onCleanup(() => {
+    size.disconnect()
+    window.removeEventListener('resize', measure)
+    window.removeEventListener('scroll', update)
+    element.style.removeProperty('--hero-scroll')
   })
-}
-
-function replayRestoredPage(event: PageTransitionEvent) {
-  if (event.persisted) playEntry()
-}
+}, { flush: 'post' })
 
 onMounted(() => {
-  playEntry()
-  window.addEventListener('pageshow', replayRestoredPage)
+  const entrance = art.value?.getAnimations()[0]
+  if (entrance) void entrance.finished.then(finishEntry, finishEntry)
+  window.addEventListener('pagehide', finishEntry)
 })
 
-watch(reducedMotion, (reduced) => {
-  if (reduced) finishEntry()
-})
 onUnmounted(() => {
-  window.removeEventListener('pageshow', replayRestoredPage)
+  window.removeEventListener('pagehide', finishEntry)
   finishEntry()
 })
 </script>
 
 <template>
-  <header ref="hero" class="kaede-hero">
+  <header class="kaede-hero">
     <div class="kaede-hero-grid">
       <div class="kaede-hero-copy">
         <p class="kaede-hero-identity">{{ profile.name }} · 机器人开发者</p>
         <h1 class="kaede-hero-title" tabindex="-1">
-          <span class="kaede-hero-title-motion">
-            <span class="kaede-hero-title-line"><span>让机器人从模型</span></span><br class="kaede-hero-break">
-            <span class="kaede-hero-title-line"><span>走向真实运行</span></span>
-          </span>
+          <span class="kaede-hero-title-line">让机器人从模型</span><br class="kaede-hero-break">
+          <span class="kaede-hero-title-line">走向真实运行</span>
         </h1>
         <p class="kaede-hero-intro">我是华南农业大学本科生、AgroTech-SCAU 主要负责人之一，从事机械臂控制、嵌入式软件与系统集成，整理可复用的代码、工具和工程经验</p>
         <div class="kaede-actions">
@@ -76,17 +98,19 @@ onUnmounted(() => {
           <RouterLink to="/archives" class="kaede-button">阅读技术笔记 <span aria-hidden="true" class="kaede-link-arrow">→</span></RouterLink>
         </div>
       </div>
-      <div class="kaede-hero-art">
-        <picture>
-          <img src="/images/optimized/hero-1920.webp"
-            srcset="/images/optimized/hero-960.webp 960w, /images/optimized/hero-1920.webp 1920w"
-            sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1180px) 49vw, 565px"
-            alt="爱音与素世插画" width="1920" height="1358" fetchpriority="high" decoding="async">
-        </picture>
-        <svg class="kaede-waves" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true">
-          <path class="kaede-wave-back" d="M0 17C134 61 273 2 403 21s147 28 197-8v39H0Z" />
-          <path class="kaede-wave-front" d="M0 33C160 5 245 68 402 34s166 10 198-8v26H0Z" />
-        </svg>
+      <div ref="visual" class="kaede-hero-visual">
+        <div ref="art" class="kaede-hero-art" @animationend.self="finishEntry">
+          <picture>
+            <img src="/images/optimized/hero-1920.webp"
+              srcset="/images/optimized/hero-960.webp 960w, /images/optimized/hero-1920.webp 1920w"
+              sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1180px) 49vw, 565px"
+              alt="爱音与素世插画" width="1920" height="1358" fetchpriority="high" decoding="async">
+          </picture>
+          <svg class="kaede-waves" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true">
+            <path class="kaede-wave-back" d="M0 17C134 61 273 2 403 21s147 28 197-8v39H0Z" />
+            <path class="kaede-wave-front" d="M0 33C160 5 245 68 402 34s166 10 198-8v26H0Z" />
+          </svg>
+        </div>
       </div>
     </div>
   </header>
@@ -113,100 +137,58 @@ onUnmounted(() => {
   }
 }
 
-.kaede-hero-title-motion {
-  display: block;
-}
-
 @media (min-width: 721px) {
-  .kaede-hero-title-line,
-  .kaede-hero-title-line > span {
+  .kaede-hero-title-line {
     display: block;
   }
 
-  .kaede-hero-title-motion .kaede-hero-break {
+  .kaede-hero-break {
     display: none;
   }
 }
 
-@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
-  html[data-kaede-hero-enter] .kaede-hero-title-line {
-    overflow: clip;
-    overflow-clip-margin: 2px;
-  }
-
-  html[data-kaede-hero-enter] .kaede-hero-title-line > span {
-    transform-origin: center bottom;
-    animation: kaede-hero-title-arrive 760ms var(--ease-out) both;
-  }
-
-  html[data-kaede-hero-enter] .kaede-hero-title-line:last-child > span {
-    animation-delay: 108ms;
-  }
-}
-
-@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
-  html[data-kaede-hero-enter] .kaede-hero-title {
-    overflow: clip;
-    overflow-clip-margin: 2px;
-  }
-
-  html[data-kaede-hero-enter] .kaede-hero-title-motion {
-    transform-origin: center bottom;
-    animation: kaede-hero-title-arrive 760ms var(--ease-out) both;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  html[data-kaede-hero-enter] .kaede-hero-identity {
-    --hero-rise: 8px;
-    animation: kaede-hero-copy-arrive 520ms var(--ease-out) 42ms both;
+  .kaede-hero {
+    --hero-title-rise: 26px;
+    --hero-title-peak: -7px;
+    --hero-art-from: translateY(32px) rotate(-2deg) scale(.88);
+    --hero-art-peak: translateY(-10px) rotate(.7deg) scale(1.055);
+    --hero-art-settle: translateY(3px) rotate(-.2deg) scale(.985);
+    --hero-art-time: 780ms;
   }
 
-  html[data-kaede-hero-enter] .kaede-hero-intro {
-    --hero-rise: 18px;
-    animation: kaede-hero-copy-arrive 630ms var(--ease-out) 180ms both;
+  html[data-kaede-hero-enter] .kaede-hero-title:not(:focus-visible) {
+    animation: kaede-hero-title-arrive 630ms var(--ease-out) backwards;
   }
 
-  html[data-kaede-hero-enter='direct'] .kaede-hero-art picture {
-    animation: kaede-hero-picture-unmask 780ms var(--ease-out) 96ms both;
+  html[data-kaede-hero-enter] .kaede-hero-art {
+    animation: kaede-hero-art-arrive var(--hero-art-time) var(--ease-out) 65ms both;
+    transform-origin: 52% 58%;
   }
 
-  html[data-kaede-hero-enter='direct'] .kaede-hero-art img {
-    animation: kaede-hero-picture-settle 780ms var(--ease-out) 96ms both;
-  }
-
-  html[data-kaede-hero-enter='direct'] .kaede-wave-back {
-    animation: kaede-hero-wave-settle 660ms var(--ease-out) 96ms both;
-  }
-
-  html[data-kaede-hero-enter] .kaede-hero-title:focus-visible :is(.kaede-hero-title-motion, .kaede-hero-title-line > span) {
-    animation: none;
+  @media (max-width: 720px) {
+    .kaede-hero {
+      --hero-title-rise: 18px;
+      --hero-title-peak: -5px;
+      --hero-art-from: translateY(20px) rotate(-1.4deg) scale(.9);
+      --hero-art-peak: translateY(-7px) rotate(.45deg) scale(1.035);
+      --hero-art-settle: translateY(2px) rotate(-.15deg) scale(.991);
+      --hero-art-time: 620ms;
+    }
   }
 }
 
 @keyframes kaede-hero-title-arrive {
-  from { transform: perspective(520px) translateY(112%) rotateX(-34deg); }
-  72% { transform: perspective(520px) translateY(-4%) rotateX(0); }
-  to { transform: perspective(520px) translateY(0) rotateX(0); }
+  from { opacity: .18; transform: translateY(var(--hero-title-rise)); }
+  48% { opacity: 1; transform: translateY(var(--hero-title-peak)); }
+  72% { transform: translateY(2px); }
+  to { transform: none; }
 }
 
-@keyframes kaede-hero-copy-arrive {
-  from { opacity: 0; transform: translateY(var(--hero-rise)); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes kaede-hero-picture-unmask {
-  from { clip-path: inset(0 0 94%); }
-  to { clip-path: inset(0); }
-}
-
-@keyframes kaede-hero-picture-settle {
-  from { transform: translateY(-12px) scale(1.1); }
-  to { transform: translateY(0) scale(1); }
-}
-
-@keyframes kaede-hero-wave-settle {
-  from { transform: translateY(4px); }
-  to { transform: translateY(0); }
+@keyframes kaede-hero-art-arrive {
+  from { opacity: .25; transform: var(--hero-art-from); }
+  50% { opacity: 1; transform: var(--hero-art-peak); }
+  75% { transform: var(--hero-art-settle); }
+  to { transform: none; }
 }
 </style>
