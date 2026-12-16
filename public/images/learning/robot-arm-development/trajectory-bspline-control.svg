@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="458" viewBox="0 0 960 458" role="img" aria-labelledby="title description">
   <title id="title">三次 B 样条的控制值与刀尖高度</title>
-  <desc id="description">横坐标从 0 到 180 毫米。虚线对应中间控制值 30 毫米，刀尖最高 20 毫米。实线对应中间控制值 45 毫米，刀尖最高 30 毫米。两条曲线在前后各 30 毫米内重合。</desc>
+  <desc id="description">横坐标从 0 到 180 毫米，虚线的中间控制值为 30 毫米，刀尖最高 20 毫米，实线的中间控制值为 45 毫米，刀尖最高 30 毫米，两条曲线在前后各 30 毫米内重合</desc>
   <style>
     text { font: 25px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172f42 }
     .small { font-size: 23px }

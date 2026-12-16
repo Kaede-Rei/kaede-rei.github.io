@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" role="img" aria-labelledby="title desc">
   <title id="title">直角过渡中，偏离折线的距离与到顶点的距离</title>
-  <desc id="desc">左图为边长各 200 毫米的折线。二次贝塞尔曲线的中点距下边 50 毫米，距顶点 70.7 毫米。右图将转角放大六倍，半径 20 毫米的相切圆弧离顶点最近 8.28 毫米，未进入半径 5 毫米的容差区。</desc>
+  <desc id="desc">左图的折线两边各长 200 毫米，二次贝塞尔曲线的中点距下边 50 毫米，距顶点 70.7 毫米，右图将转角放大六倍，半径 20 毫米的相切圆弧离顶点最近 8.28 毫米，未进入半径 5 毫米的容差区</desc>
   <style>
     text { font: 24px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172f42 }
     .heading { font-size: 26px; font-weight: 600 }
