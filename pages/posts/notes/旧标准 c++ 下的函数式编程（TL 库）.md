@@ -89,8 +89,8 @@ bool has_joints;
 
 这种“多选一”问题，本质上应该用 `variant`，而不是 `optional`，因为
 
-- `optional` 解决的是“有没有”
-- `variant` 解决的是“是哪一种”
+- `optional` 表示有没有值
+- `variant` 表示值属于哪一种类型
 
 两者不是同一个维度
 
@@ -136,11 +136,11 @@ tl::optional<TargetVariant> target;
 
 - 优点
     - 少一层解包
-    - 默认构造天然可表示“空目标”
+    - 默认构造就能表示空目标
     - 现有 `visit` 流程会更直接
 
 - 缺点
-    - “空值”被混进了“目标类型集合”
+    - 把空值也算作一种目标类型
     - 语义上略微混杂
 
 **后者的优缺点**
@@ -228,11 +228,11 @@ build_pose_from_target(const TargetVariant& target,
 
 TL 库提供了几个极其强大的核心操作符
 
-- `and_then`：当前面的步骤成功时，执行下一步；下一步的函数也会返回 `expected` 或 `optional`（可能失败的转换）
+- `and_then` 在前面的步骤成功时执行下一步，下一步的转换仍可能失败，函数返回 `expected` 或 `optional`
 
-- `transform` (或 `map`)：当前面的步骤成功时，执行下一步；下一步的函数返回普通值（绝对不会失败的转换）
+- `transform` 或 `map` 在前面的步骤成功时执行下一步，适用于不会失败、直接返回普通值的转换
 
-- `or_else`：当前面的步骤失败时，执行错误处理（如重试或提供默认值）
+- `or_else` 在前面的步骤失败时处理错误，例如重试或提供默认值
 
 ### 6.1. 链式调用示例
 
@@ -266,7 +266,7 @@ tl::expected<void, ErrorCode> execute_monadic(const ArmCmdRequest& req) {
 
 #### 用 `optional` 的时候
 
-- 只想表达“可能没有”
+- 只想表达可能没有值
 - “没有值”不是错误，只是缺失
 - 不关心详细失败原因
 
@@ -277,4 +277,4 @@ tl::expected<void, ErrorCode> execute_monadic(const ArmCmdRequest& req) {
 - 调用方必须知道错误类型
 - 多步转换需要稳定传递错误
 
-在接口层里，`expected` 通常比 `optional` 更适合承载“转换失败”
+在接口层里，`expected` 通常比 `optional` 更适合表达转换失败的情况
