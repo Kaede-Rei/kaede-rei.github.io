@@ -39,8 +39,8 @@ In most cases, you only need to work in the `pages` folder
 - `pages`: your all pages
   - `posts`: write your posts here, will be counted as posts
 - `styles`: override theme styles, `index.scss`/`vars.csss`/`index.css` will be loaded automatically
-- `components`: custom your vue components (will be loaded automatically)
-- `layouts`: custom layouts (use it by `layout: xxx` in md)
+- `components` contains custom Vue components that load automatically
+- `layouts` contains custom layouts selected with `layout: xxx` in Markdown
 - `locales`: custom i18n
 
 ### Other
