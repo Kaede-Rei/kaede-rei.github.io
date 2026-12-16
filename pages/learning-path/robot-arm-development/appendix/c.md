@@ -62,4 +62,4 @@ categories: ["技术积累", "机械臂系统开发"]
 | 仿真与实机响应不同 | 同一输入下的模型、驱动内环、限幅、采样及物理时间 | [13](/learning-path/robot-arm-development/phase-4/13)、[附录、B](/learning-path/robot-arm-development/appendix/b) |
 | 日志显示成功，工件实际未到位 | 软件回执、实物测量、数据缺失和任务完成条件 | [14–15](/learning-path/robot-arm-development/phase-4/14) |
 
-同一现象可能有多个原因；用表中的量构造能区分原因的观测，再沿记录找到首次出现差异的环节
+同一个现象可能对应几种原因，先从表里找出能把它们区分开的一组观测，再沿记录往回查，看实测结果从哪一刻开始偏离预期
