@@ -250,7 +250,7 @@ kbd { font: 12px/1.2 var(--va-font-family-mono); border: 1px solid var(--line); 
 .kaede-track-description, .kaede-track-entry .kaede-entry-action { grid-column: 1 / -1; }
 .kaede-track-description { color: var(--muted); font-size: 14px; }
 .kaede-entry-action { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--accent); font-size: 14px; font-weight: 650; }
-.kaede-project-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 20px; }
+.kaede-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
 .kaede-project-card--lead { grid-column: 1 / -1; }
 
 html[data-kaede-home] :is(#projects, .kaede-feed) { position: relative; isolation: isolate; }

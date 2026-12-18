@@ -92,7 +92,7 @@ onUnmounted(() => {
           <span class="kaede-hero-title-line">让机器人从模型</span><br class="kaede-hero-break">
           <span class="kaede-hero-title-line">走向真实运行</span>
         </h1>
-        <p class="kaede-hero-intro">我是华南农业大学本科生、AgroTech-SCAU 主要负责人之一，从事机械臂控制、嵌入式软件与系统集成，整理可复用的代码、工具和工程经验</p>
+        <p class="kaede-hero-intro">我在华南农业大学做农业机器人，主要开发机械臂控制软件和 MCU 固件。作为 AgroTech-SCAU 会长层成员，我也和各项目负责人一起协调分工、推进联调</p>
         <div class="kaede-actions">
           <RouterLink to="/#projects" class="kaede-button kaede-button--primary">查看开发项目 <span aria-hidden="true" class="kaede-link-arrow">↓</span></RouterLink>
           <RouterLink to="/archives" class="kaede-button">阅读技术笔记 <span aria-hidden="true" class="kaede-link-arrow">→</span></RouterLink>

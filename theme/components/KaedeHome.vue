@@ -174,9 +174,9 @@ async function changeLayout(value: LayoutMode, event: MouseEvent) {
         <h2 id="projects-title" tabindex="-1">机器人开发项目</h2>
       </div>
       <div class="kaede-project-grid">
-        <KaedeProjectCard v-for="(project, index) in featuredProjects" :key="project.id" :project="project"
-          v-viewport-entrance:home-projects="index === 0 ? 'feature' : 'pair'"
-          :priority="index === 0 ? 'lead' : index === 2 ? 'compact' : 'standard'" />
+        <KaedeProjectCard v-for="project in featuredProjects" :key="project.id" :project="project"
+          v-viewport-entrance:home-projects="'image' in project ? 'feature' : 'pair'"
+          :priority="'image' in project ? 'lead' : 'standard'" />
       </div>
     </section>
   </template>
