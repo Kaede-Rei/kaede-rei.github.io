@@ -24,7 +24,7 @@ const frontmatter = useFrontmatter()
       </div>
     </div>
     <p id="公开工作方向" data-masthead-copy="detail" class="kaede-page-summary" tabindex="-1">
-      我是 {{ association.organization }} 的{{ profile.associationRole }}，参与项目组织与开发，主要关注机械臂控制、嵌入式软件和系统集成，也为后续项目整理公共模块和接口文档
+      作为 {{ association.organization }} {{ profile.associationRole }}，我和各组负责人一起梳理项目进度、协调分工与资源，跟进跨组联调。我个人的开发工作主要集中在机械臂控制和 MCU 固件
     </p>
   </header>
 </template>

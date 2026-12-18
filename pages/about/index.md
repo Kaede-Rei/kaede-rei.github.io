@@ -1,7 +1,7 @@
 ---
 title: 关于 Kaede Rei
 titleTemplate: 关于 Kaede Rei
-description: Kaede Rei 是华南农业大学本科生、机器人开发者、AgroTech-SCAU 主要负责人之一，关注机械臂控制、机器人嵌入式系统与系统集成
+description: Kaede Rei 是华南农业大学本科生、机器人开发者、AgroTech-SCAU 会长层成员，主要开发机械臂控制软件和 MCU 固件
 summary: Kaede Rei 的机器人项目和联系方式，涵盖机械臂控制、嵌入式系统与系统集成
 markdownClass: about-page
 comment: false
@@ -19,21 +19,24 @@ import { vViewportEntrance } from '../../theme/utils/viewport-entrance'
 
 ## 开发方向
 
-- 机械臂方向关注模型、驱动、控制与标定在可调试工具中的实现
-- 嵌入式方向参与通信、设备抽象与控制开发，整理可跨项目复用的模块
-- 系统集成方向通过接口、配置与状态管理串起设备、软件模块与任务流程
+- **机械臂控制** · 从模型和电机的关节映射开始，用实测数据校正重力模型，再回放轨迹检查跟踪误差
+- **MCU 固件** · 编写电机和传感器驱动，调试舵轮底盘、机械臂和增稳云台。遇到异常时，我会对照总线报文与设备反馈，检查每一步动作
 
-我也在探索双臂遥操作、示教数据与模仿学习的训练和部署
+最近我也在做巡检机器人的整机仿真，关注任务中断后设备有没有停下，以及相机是否拍齐了每个视角
 
 <span id="参与项目"></span>
 
-## 相关项目 {#projects}
+## 代表项目 {#projects}
 
-<KaedeProjectIndex :projects="[...featuredProjects, projects.calibration, projects.dualArm, projects.atlas, projects.longinus]" show-owners />
+<KaedeProjectIndex :projects="featuredProjects" show-owners />
+
+## 近期探索与公共模块
+
+<KaedeProjectIndex :projects="[projects.inspection, projects.embeddedSdk, projects.calibration, projects.dualArm, projects.longinus]" show-owners />
 
 ## 我在 ATIL 的工作
 
-我参与 AgroTech-SCAU 的项目组织与开发，持续整理公共模块、工程文档与学习材料
+我和各项目负责人一起安排跨组协作、协调设备使用、跟进联调进度，也维护协会的项目导航和仓库模板
 
 <RouterLink v-viewport-entrance="'pair'" data-scene-card="row" class="about-association" :to="association.path">
   <ATILBrand variant="compact" decorative data-scene-part="media" />
