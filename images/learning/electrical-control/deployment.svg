@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="510" viewBox="0 0 480 510" role="img" aria-labelledby="title desc"><title id="title">压力工位的部署与接口</title><desc id="desc">主机下发压力目标，MCU 下发开度，驱动器作用于气路，运行状态和压力观测各自返回</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#79475f"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#386963"/></marker></defs>
+  <style>text{font:19px "Microsoft YaHei",sans-serif;fill:#302c31}.head{font-size:23px;font-weight:650}.bold{font-weight:650}.sub{font-size:17px;fill:#554d51}.node{fill:white;stroke:#a37d8c;stroke-width:1.4}.fwd,.rev{fill:none;stroke-width:2.5}.fwd{stroke:#79475f;marker-end:url(#arrow)}.rev{stroke:#386963;stroke-dasharray:5 3;marker-end:url(#back)}</style><rect width="480" height="510" rx="12" fill="#faf7f3"/>
+
+  <text x="20" y="36" class="head">压力工位 · 部署与接口</text>
+  <text x="20" y="67" class="sub">实线为向下的请求和作用，虚线为返回信息</text>
+  <rect x="25" y="91" width="252" height="57" rx="6" class="node"/><text x="37" y="114" class="bold">主机 · 工序任务</text><text x="37" y="137" class="sub">操作编号、目标与保压判据</text>
+  <rect x="25" y="191" width="252" height="57" rx="6" class="node"/><text x="37" y="214" class="bold">MCU · 压力控制</text><text x="37" y="237" class="sub">压力采样、估计与开度计算</text>
+  <rect x="25" y="291" width="252" height="57" rx="6" class="node"/><text x="37" y="314" class="bold">驱动器 · 阀电流环</text><text x="37" y="337" class="sub">电流反馈闭合局部环</text>
+  <rect x="25" y="391" width="252" height="57" rx="6" class="node"/><text x="37" y="414" class="bold">气路 · 容腔</text><text x="37" y="437" class="sub">净流量改变容腔压力</text>
+  <path d="M59 149V187" class="fwd"/><text x="75" y="176" class="sub">压力目标 / 操作编号</text>
+  <path d="M59 249V287" class="fwd"/><text x="75" y="276" class="sub">阀开度请求</text>
+  <path d="M59 349V387" class="fwd"/><text x="75" y="376" class="sub">阀口实际流量</text>
+  <path d="M278 204H302V112H280" class="rev"/><text x="313" y="160" class="sub">压力与运行状态</text>
+  <path d="M278 306H302V237H280" class="rev"/><text x="313" y="277" class="sub">驱动回执</text>
+  <path d="M278 425H450V226H280" class="rev"/><text x="306" y="401" class="sub">压力传感器</text>
+  <text x="25" y="484" class="sub">工序移交依据容腔压力和保持时间</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="336" viewBox="0 0 480 336" role="img" aria-labelledby="title desc"><title id="title">轮速采样与接收的教学时间轴</title><desc id="desc">序号100、101、103、104、105各产生一个独立观测，重复101在23毫秒收到</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#79475f"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#386963"/></marker></defs>
+  <style>text{font:19px "Microsoft YaHei",sans-serif;fill:#302c31}.head{font-size:23px;font-weight:650}.bold{font-weight:650}.sub{font-size:17px;fill:#554d51}.node{fill:white;stroke:#a37d8c;stroke-width:1.4}.fwd,.rev{fill:none;stroke-width:2.5}.fwd{stroke:#79475f;marker-end:url(#arrow)}.rev{stroke:#386963;stroke-dasharray:5 3;marker-end:url(#back)}</style><rect width="480" height="336" rx="12" fill="#faf7f3"/>
+  <text x="20" y="36" class="head">轮速回放 · 采样与接收</text><text x="20" y="67" class="sub">同一时基，相对于起始采样的毫秒数</text>
+  <g fill="none" stroke="#b6a8ae"><path d="M76 130H450M76 210H450"/></g>
+  <text x="15" y="135" class="bold">采样</text><text x="15" y="215" class="bold">接收</text>
+  <path d="M85 130L98.2 210" stroke="#88737e"/><circle cx="85" cy="130" r="5" fill="#79475f"/><circle cx="98.2" cy="210" r="5" fill="#386963"/><text x="85" y="114" class="sub" text-anchor="middle">100</text>
+<path d="M151 130L170.8 210" stroke="#88737e"/><circle cx="151" cy="130" r="5" fill="#79475f"/><circle cx="170.8" cy="210" r="5" fill="#386963"/><text x="151" y="114" class="sub" text-anchor="middle">101</text>
+<path d="M283 130L316 210" stroke="#88737e"/><circle cx="283" cy="130" r="5" fill="#79475f"/><circle cx="316" cy="210" r="5" fill="#386963"/><text x="283" y="114" class="sub" text-anchor="middle">103</text>
+<path d="M349 130L382 210" stroke="#88737e"/><circle cx="349" cy="130" r="5" fill="#79475f"/><circle cx="382" cy="210" r="5" fill="#386963"/><text x="349" y="114" class="sub" text-anchor="middle">104</text>
+<path d="M415 130L434.79999999999995 210" stroke="#88737e"/><circle cx="415" cy="130" r="5" fill="#79475f"/><circle cx="434.79999999999995" cy="210" r="5" fill="#386963"/><text x="415" y="114" class="sub" text-anchor="middle">105</text>
+  <path d="M151 130L236.8 210" stroke="#995e36" stroke-dasharray="5 4"/><circle cx="236.8" cy="210" r="6" fill="#faf7f3" stroke="#995e36" stroke-width="2"/><text x="201" y="236" class="sub">101 重发</text>
+  <text x="85" y="269" class="sub" text-anchor="middle">0</text><text x="151" y="269" class="sub" text-anchor="middle">10</text><text x="217" y="269" class="sub" text-anchor="middle">20</text><text x="283" y="269" class="sub" text-anchor="middle">30</text><text x="349" y="269" class="sub" text-anchor="middle">40</text><text x="415" y="269" class="sub" text-anchor="middle">50</text><text x="443" y="269" class="sub">ms</text>
+  <text x="20" y="309" class="sub">缺少序号 102，两次新采样之间相隔 20 ms</text>
+</svg>

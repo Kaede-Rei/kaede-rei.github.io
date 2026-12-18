@@ -1,0 +1,1 @@
+import{Et as e,Ft as t,Lt as n,wt as r}from"./theme.2Gm_vpm5.js";import{offerResolver as i}from"./index23.CavgEWY_.js";var a=e({defaults:{"@type":`AggregateOffer`},inheritMeta:[{meta:`currency`,key:`priceCurrency`}],resolve(e,a){return e.offers=t(e.offers,a,i),e.offers&&n(e,`offerCount`,r(e.offers).length),e}});export{a as aggregateOfferResolver};

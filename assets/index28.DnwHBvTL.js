@@ -1,0 +1,1 @@
+import{Et as e}from"./theme.2Gm_vpm5.js";var t=e({defaults:{"@type":`PostalAddress`}});export{t as addressResolver};

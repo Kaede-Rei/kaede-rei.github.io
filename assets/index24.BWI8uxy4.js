@@ -1,0 +1,1 @@
+import{Et as e}from"./theme.2Gm_vpm5.js";var t=e({defaults:{"@type":`OpeningHoursSpecification`,opens:`00:00`,closes:`23:59`}});export{t as openingHoursResolver};

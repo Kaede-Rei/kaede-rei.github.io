@@ -1,0 +1,1 @@
+import{Et as e}from"./theme.2Gm_vpm5.js";var t=e({cast(e){return typeof e==`string`?{url:e}:e},defaults:{"@type":`VirtualLocation`}});export{t as virtualLocationResolver};

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="458" viewBox="0 0 960 458" role="img" aria-labelledby="title description">
+  <title id="title">三次 B 样条的控制值与刀尖高度</title>
+  <desc id="description">横坐标从 0 到 180 毫米，虚线的中间控制值为 30 毫米，刀尖最高 20 毫米，实线的中间控制值为 45 毫米，刀尖最高 30 毫米，两条曲线在前后各 30 毫米内重合</desc>
+  <style>
+    text { font: 25px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172f42 }
+    .small { font-size: 23px }
+    .teal { fill: #08796e }
+    .orange { fill: #a84716 }
+    .axis { fill: none; stroke: #728898; stroke-width: 1.8 }
+    .grid { fill: none; stroke: #bdcbd5; stroke-width: 1.5; stroke-dasharray: 6 6 }
+    .high { fill: none; stroke: #08796e; stroke-width: 5.5 }
+    .low { fill: none; stroke: #b4521b; stroke-width: 4; stroke-dasharray: 10 7 }
+  </style>
+  <rect width="960" height="458" fill="#fff"/>
+  <rect x="228" y="85" width="528" height="241" fill="#eef7f6"/>
+  <text x="26" y="48">高度 / mm</text>
+  <path class="low" d="M304 39H375"/>
+  <text x="393" y="48" class="orange">H = 30 mm</text>
+  <path class="high" d="M627 39H698"/>
+  <text x="717" y="48" class="teal">H = 45 mm</text>
+  <path class="grid" d="M96 128H888 M96 194H888 M96 238H888 M228 85V326 M492 128V238 M756 85V326"/>
+  <path class="axis" d="M96 78V326H899 M86 128H96 M86 194H96 M86 238H96 M86 326H96 M96 326V337 M228 326V337 M360 326V337 M492 326V337 M624 326V337 M756 326V337 M888 326V337"/>
+  <g text-anchor="end">
+    <text x="77" y="136">45</text><text x="77" y="202">30</text>
+    <text x="77" y="246">20</text><text x="77" y="334">0</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="96" y="369">0</text><text x="228" y="369">30</text>
+    <text x="360" y="369">60</text><text x="492" y="369">90</text>
+    <text x="624" y="369">120</text><text x="756" y="369">150</text>
+    <text x="888" y="369">180</text>
+    <text x="492" y="433">沿工件的距离 x / mm</text>
+  </g>
+  <path class="axis" stroke-dasharray="4 5" d="M360 326L492 128 624 326"/>
+  <rect x="486" y="122" width="12" height="12" fill="#728898"/>
+  <text x="509" y="119" class="small">调整后的控制值</text>
+  <g transform="translate(96 326) scale(4.4 -4.4)">
+    <path class="high" vector-effect="non-scaling-stroke" d="M0 0H30 C40 0 50 0 60 7.5 S80 30 90 30 S110 15 120 7.5 S140 0 150 0 H180"/>
+    <path class="low" vector-effect="non-scaling-stroke" d="M0 0H30 C40 0 50 0 60 5 S80 20 90 20 S110 10 120 5 S140 0 150 0 H180"/>
+  </g>
+  <circle cx="492" cy="194" r="7" fill="#08796e" stroke="#fff" stroke-width="2"/>
+  <circle cx="492" cy="238" r="6" fill="#b4521b" stroke="#fff" stroke-width="2"/>
+  <path class="axis" d="M498 189L530 164H572 M492 246V278"/>
+  <text class="teal" x="582" y="173">30 mm</text>
+  <text class="orange" x="492" y="308" text-anchor="middle">20 mm</text>
+  <path class="axis" d="M96 389V397H228V389 M756 389V397H888V389"/>
+  <g text-anchor="middle">
+    <text x="162" y="432">不变</text>
+    <text x="822" y="432">不变</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 392" role="img" aria-labelledby="title desc">
+  <title id="title">一个周期命令从提交到物理反馈的时序</title>
+  <desc id="desc">在给定教学时序中，1 ms 提交，2 ms 受理，4 ms 锁存，9 ms 获得物理样本</desc>
+  <rect width="456" height="392" fill="#f8fafc"/>
+  <style>
+    text { font: 18px 'Microsoft YaHei', sans-serif; fill: #173b50 }
+    .title { font-size: 22px; font-weight: bold }
+    .note { font-size: 17px }
+    .grid { stroke: #c2d2da; stroke-dasharray: 3 5 }
+    .line { stroke: #829ba9; stroke-width: 1.5 }
+    .trace { fill: none; stroke: #16715e; stroke-width: 2 }
+    .point { fill: #16715e }
+  </style>
+  <text x="13" y="29" class="title">命令 42 的时序</text>
+  <text x="13" y="58" class="note">总线每 2 ms 交换，设备每 4 ms 更新</text>
+  <text x="13" y="82" class="note">反馈按实际采样时刻记录</text>
+  <path d="M113 98v224m68-224v224m68-224v224m68-224v224m68-224v224" class="grid"/>
+  <path d="M113 124h316m-316 56h316m-316 56h316m-316 56h316" fill="none" class="line"/>
+  <text x="13" y="130">请求</text>
+  <text x="13" y="186">设备接受</text>
+  <text x="13" y="242">应用锁存</text>
+  <text x="13" y="298">物理观测</text>
+  <path d="m147 124 34 56 68 56 170 56" class="trace"/>
+  <g class="point"><circle cx="147" cy="124" r="5"/><circle cx="181" cy="180" r="5"/><circle cx="249" cy="236" r="5"/><circle cx="419" cy="292" r="5"/></g>
+  <text x="156" y="117" class="note">1 ms · 主机提交</text>
+  <text x="191" y="171" class="note">2 ms · 受理并限幅</text>
+  <text x="259" y="227" class="note">4 ms · 开始生效</text>
+  <text x="432" y="318" text-anchor="end" class="note">9 ms · 取得样本</text>
+  <g text-anchor="middle">
+    <text x="113" y="347">0</text><text x="181" y="347">2</text><text x="249" y="347">4</text><text x="317" y="347">6</text><text x="385" y="347">8</text>
+  </g>
+  <text x="432" y="377" text-anchor="end">时间 t / ms</text>
+</svg>
