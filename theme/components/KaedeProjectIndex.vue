@@ -20,6 +20,9 @@ defineProps<{
       </p>
       <div v-if="showDetails" data-scene-part="meta">
         <p v-if="project.detail">{{ project.detail }}</p>
+        <template v-if="project.release">
+          <a :href="project.release.url">{{ project.release.tag }}</a> ·
+        </template>
         <a v-if="project.more" :href="project.more.url">{{ project.more.label }}</a>
       </div>
     </li>

@@ -131,7 +131,7 @@ export const projects = {
     summary: '我开发任务运行模块，用行为树编排各个 ROS 2 子系统的动作，用层级状态机管理任务进度。取消任务后，运行模块会核对设备的停止回执',
     url: robotStudio,
     repositoryKind: 'organization',
-    displayGroup: 'featured',
+    displayGroup: 'exploration',
     stageLabel: '已有 Linux 发行版 · 持续开发',
     repositoryArchived: false,
     release: {
@@ -163,13 +163,13 @@ export const projects = {
   },
   embeddedSdk: {
     id: 'embedded-sdk',
-    title: 'Embedded Control SDK',
-    subtitle: '可跨项目复用的 MCU 基础设施与设备模块',
-    summary: '我把电机、遥控器和 IMU 驱动整理为公共模块，各项目分别配置板级接口、安装参数和控制逻辑',
+    title: 'Shared MCU SDK',
+    subtitle: 'MCU 软件架构 · 设备接口与板级适配',
+    summary: '我把板级 I/O、设备协议和应用状态机分开。达妙与大疆电机使用同一套控制接口，各自的驱动负责报文编解码，应用层只处理控制目标和反馈',
     url: embeddedSdk,
     repositoryKind: 'organization',
-    displayGroup: 'resource',
-    stageLabel: '持续维护 · 按模块标注成熟度',
+    displayGroup: 'featured',
+    stageLabel: '协会共用模块 · 从整车开发中提取',
     repositoryArchived: false,
     evidence: {
       checkedAt,
@@ -180,9 +180,7 @@ export const projects = {
       scope: '公共层边界与模块成熟度说明',
     },
     action: '查看 SDK',
-    more: { label: '查看模块状态', url: `${embeddedSdk}/blob/main/docs/module-status.md` },
-    detail: 'Stable 对应模块文档中已确认的使用路径',
-    modules: ['infra', 'domain', 'device'],
+    more: { label: '查看架构说明', url: `${embeddedSdk}/blob/main/docs/architecture.md` },
   },
   calibration: {
     id: 'handeye-calibration',
@@ -202,11 +200,13 @@ export const projects = {
   dualArm: {
     id: 'dual-dm-arm',
     title: 'Dual-DM-Arm-LeRobot',
-    summary: '双臂遥操作、示教数据处理与模仿学习策略部署实验',
+    subtitle: '双臂遥操作 · 示教采集与模仿学习',
+    summary: '我将 Dynamixel 主臂和达妙从臂接入 LeRobot，采集单臂和双臂示教数据。录制后，我用脚本平滑轨迹、插值处理数据，再训练和运行 ACT 与 SmolVLA 策略',
+    more: { label: '查看实验脚本', url: `${dualArm}/tree/IL-RL/scripts` },
     url: `${dualArm}/tree/IL-RL`,
     repositoryKind: 'personal',
-    displayGroup: 'exploration',
-    stageLabel: '探索与实验',
+    displayGroup: 'featured',
+    stageLabel: '个人实验 · IL-RL 分支',
     repositoryArchived: false,
     evidence: {
       checkedAt,
@@ -309,5 +309,6 @@ export const projects = {
   },
 } satisfies Record<string, ProjectRecord>
 
-export const featuredProjects = [projects.serialArm, projects.atlas, projects.gimbal, projects.robotStudio]
+export const featuredProjects = [projects.serialArm, projects.atlas, projects.gimbal, projects.dualArm, projects.embeddedSdk]
+export const integrationProjects = [projects.robotStudio, projects.inspection]
 export const historicalProjects = Object.values(projects).filter(project => project.displayGroup === 'history')

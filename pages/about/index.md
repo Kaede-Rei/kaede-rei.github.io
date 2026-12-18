@@ -8,7 +8,7 @@ comment: false
 ---
 
 <script setup>
-import { association, featuredProjects, profile, projects } from '../../data/site'
+import { association, featuredProjects, integrationProjects, profile, projects } from '../../data/site'
 import { vViewportEntrance } from '../../theme/utils/viewport-entrance'
 </script>
 
@@ -30,9 +30,9 @@ import { vViewportEntrance } from '../../theme/utils/viewport-entrance'
 
 <KaedeProjectIndex :projects="featuredProjects" show-owners />
 
-## 近期探索与公共模块
+## 系统集成与其他探索
 
-<KaedeProjectIndex :projects="[projects.inspection, projects.embeddedSdk, projects.calibration, projects.dualArm, projects.longinus]" show-owners />
+<KaedeProjectIndex :projects="[...integrationProjects, projects.calibration, projects.longinus]" show-owners />
 
 ## 我在 ATIL 的工作
 

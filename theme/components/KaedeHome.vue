@@ -4,7 +4,7 @@ import { useSpring } from '@vueuse/motion'
 import { usePostList, useSiteConfig } from 'valaxy'
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { featuredProjects } from '../../data/site'
+import { featuredProjects, integrationProjects } from '../../data/site'
 import { isPointerClick } from '../utils/anchor-scroll'
 import { formatPostDate } from '../utils/content'
 import { currentLearningTracks, learningTitle } from '../utils/learning'
@@ -171,13 +171,20 @@ async function changeLayout(value: LayoutMode, event: MouseEvent) {
 
     <section id="projects" class="kaede-home-section" aria-labelledby="projects-title">
       <div v-viewport-entrance="'lead'" class="kaede-section-heading">
-        <h2 id="projects-title" tabindex="-1">机器人开发项目</h2>
+        <h2 id="projects-title" tabindex="-1">代表项目</h2>
       </div>
       <div class="kaede-project-grid">
         <KaedeProjectCard v-for="project in featuredProjects" :key="project.id" :project="project"
-          v-viewport-entrance:home-projects="'image' in project ? 'feature' : 'pair'"
-          :priority="'image' in project ? 'lead' : 'standard'" />
+          v-viewport-entrance:home-projects="project.id === 'serialarm' ? 'feature' : 'pair'"
+          :priority="project.id === 'serialarm' ? 'lead' : 'standard'" />
       </div>
+    </section>
+
+    <section class="kaede-home-section" aria-labelledby="integration-title">
+      <div v-viewport-entrance="'lead'" class="kaede-section-heading">
+        <h2 id="integration-title">系统集成与巡检仿真</h2>
+      </div>
+      <KaedeProjectIndex :projects="integrationProjects" show-details />
     </section>
   </template>
 
