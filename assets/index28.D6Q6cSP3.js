@@ -1,0 +1,1 @@
+import{Et as e}from"./theme.Colg3AqC.js";var t=e({defaults:{"@type":`PostalAddress`}});export{t as addressResolver};

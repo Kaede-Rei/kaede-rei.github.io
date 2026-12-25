@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="436" viewBox="0 0 480 436" role="img" aria-labelledby="title desc"><title id="title">一次保压操作的统一时间轴</title><desc id="desc">逐行显示压力工位时间、模式、命令、设备动作、观测与结果，计时区间为 100 毫秒</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#79475f"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#386963"/></marker></defs>
+  <style>text{font:19px "Microsoft YaHei",sans-serif;fill:#302c31}.head{font-size:23px;font-weight:650}.bold{font-weight:650}.sub{font-size:17px;fill:#554d51}.node{fill:white;stroke:#a37d8c;stroke-width:1.4}.fwd,.rev{fill:none;stroke-width:2.5}.fwd{stroke:#79475f;marker-end:url(#arrow)}.rev{stroke:#386963;stroke-dasharray:5 3;marker-end:url(#back)}</style><rect width="480" height="436" rx="12" fill="#faf7f3"/>
+  <text x="20" y="36" class="head">保压操作 · 从请求到完成</text><text x="20" y="66" class="sub">教学条件：目标 80 kPa，允许带 ±2 kPa</text>
+  <text x="21" y="107" class="bold">时刻</text><text x="116" y="107" class="bold">命令、模式与物理证据</text>
+  <path d="M93 137V382" stroke="#bb9aaa" stroke-width="2"/>
+  <circle cx="93" cy="145" r="5.4" fill="#79475f"/><text x="74" y="150" text-anchor="end" class="sub">0 ms</text><text x="116" y="147" class="bold">调压模式 · 发出目标</text><text x="116" y="170" class="sub">压力 65 kPa</text>
+<circle cx="93" cy="205" r="5.4" fill="#79475f"/><text x="74" y="210" text-anchor="end" class="sub">2 ms</text><text x="116" y="207" class="bold">设备受理</text><text x="116" y="230" class="sub">操作编号进入队列</text>
+<circle cx="93" cy="265" r="5.4" fill="#79475f"/><text x="74" y="270" text-anchor="end" class="sub">4 ms</text><text x="116" y="267" class="bold">驱动应用开度</text><text x="116" y="290" class="sub">阀开始作用于气路</text>
+<circle cx="93" cy="325" r="5.4" fill="#79475f"/><text x="74" y="330" text-anchor="end" class="sub">120 ms</text><text x="116" y="327" class="bold">进入保压计时</text><text x="116" y="350" class="sub">首次在带内，此后每 10 ms 采样</text>
+<circle cx="93" cy="385" r="5.4" fill="#79475f"/><text x="74" y="390" text-anchor="end" class="sub">220 ms</text><text x="116" y="387" class="bold">交接 · 工序完成</text><text x="116" y="410" class="sub">连续 100 ms 的有效样本均在带内</text>
+</svg>

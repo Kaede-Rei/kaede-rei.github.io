@@ -1,0 +1,1 @@
+import{Et as e,Ft as t,Lt as n}from"./theme.Colg3AqC.js";import{listItemResolver as r}from"./index16.BxsZ9ciN.js";var i=e({defaults:{"@type":`ItemList`},resolve(e,i){if(e.itemListElement){let a=1;e.itemListElement=t(e.itemListElement,i,r,{array:!0,afterResolve(e){n(e,`position`,a++)}})}return e}});export{i as itemListResolver};

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" role="img" aria-labelledby="title desc">
+  <title id="title">直角过渡中，偏离折线的距离与到顶点的距离</title>
+  <desc id="desc">左图的折线两边各长 200 毫米，二次贝塞尔曲线的中点距下边 50 毫米，距顶点 70.7 毫米，右图将转角放大六倍，半径 20 毫米的相切圆弧离顶点最近 8.28 毫米，未进入半径 5 毫米的容差区</desc>
+  <style>
+    text { font: 24px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172f42 }
+    .heading { font-size: 26px; font-weight: 600 }
+    .edge { stroke: #8799ac; stroke-width: 2.5; stroke-dasharray: 8 6; fill: none }
+    .path { fill: none; stroke: #08796e; stroke-width: 5; stroke-linecap: round }
+    .guide { fill: none; stroke: #8194a3; stroke-width: 1.6 }
+    .distance { fill: none; stroke: #a84716; stroke-width: 4 }
+    .offset { fill: none; stroke: #27559a; stroke-width: 4 }
+    .orange { fill: #a84716 }
+    .blue { fill: #27559a }
+  </style>
+  <rect width="960" height="452" fill="#ffffff"/>
+  <path d="M480 22V430" stroke="#dde4e9" stroke-width="2"/>
+  <g>
+    <text class="heading" x="36" y="42">二次贝塞尔曲线</text>
+    <path class="edge" d="M50 360H350V60"/>
+    <path class="path" d="M50 360Q350 360 350 60"/>
+    <path class="guide" d="M275 285H350 M337 285V298H350 M262 360V347H275"/>
+    <path class="offset" d="M275 285V360"/>
+    <path class="distance" d="M275 285L350 360"/>
+    <path class="guide" d="M275 285L205 215H164 M275 329L301 371L270 391H229 M313 323L374 261H463"/>
+    <g fill="#172f42">
+      <circle cx="50" cy="360" r="5"/><circle cx="350" cy="360" r="5"/><circle cx="350" cy="60" r="5"/>
+    </g>
+    <circle cx="275" cy="285" r="6" fill="#08796e"/>
+    <circle cx="275" cy="360" r="4" fill="#27559a"/>
+    <text x="15" y="391">P₀</text><text x="361" y="378">P₁</text><text x="366" y="67">P₂</text>
+    <text x="98" y="207">曲线中点</text>
+    <text class="blue" x="145" y="398">50 mm</text>
+    <text class="orange" x="361" y="251">70.7 mm</text>
+    <path class="guide" d="M50 371V435 M350 372V435 M50 425H139 M260 425H350"/>
+    <text x="200" y="433" text-anchor="middle">200 mm</text>
+  </g>
+  <g transform="translate(-21 0)">
+    <text class="heading" x="537" y="42">相切圆弧（局部放大）</text>
+    <circle cx="850" cy="360" r="45" fill="#e7f0fc" stroke="#27559a" stroke-width="2"/>
+    <path class="edge" d="M670 360H850V180"/>
+    <path class="guide" d="M670 360V180H850 M670 180L797.279 307.279"/>
+    <path class="path" d="M540 360H670A180 180 0 0 0 850 180V72"/>
+    <path class="distance" d="M797.279 307.279L850 360"/>
+    <path class="guide" d="M824 334L881 285H962 M818.18 391.82L795 415H776"/>
+    <circle cx="670" cy="180" r="4.5" fill="#172f42"/>
+    <circle cx="797.279" cy="307.279" r="6" fill="#08796e"/>
+    <circle cx="850" cy="360" r="5" fill="#172f42"/>
+    <text x="642" y="174">O</text><text x="862" y="371">P₁</text>
+    <text x="760" y="165" text-anchor="middle">R = 20 mm</text>
+    <text class="orange" x="858" y="274">8.28 mm</text>
+    <text class="blue" x="533" y="422">半径 5 mm 的容差区</text>
+  </g>
+</svg>

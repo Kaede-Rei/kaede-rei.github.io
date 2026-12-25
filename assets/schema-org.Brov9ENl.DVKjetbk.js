@@ -1,0 +1,1 @@
+import{Et as e}from"./theme.Colg3AqC.js";var t=e({cast(e){return e===`number`?{ratingValue:e}:e},defaults:{"@type":`Rating`,bestRating:5,worstRating:1}});export{t};

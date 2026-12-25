@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html  lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/brand/atil-mark.png">
+    <script>
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{opacity:0!important}</style><style>body{transition:opacity .15s ease}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      if (!links[i].sheet) return;
+    }
+    reveal();
+  }
+  new MutationObserver(check).observe(document.head, {
+    childList: true,
+    attributes: true,
+    attributeFilter: ["media", "rel"]
+  });
+  addEventListener("load", reveal);
+  if (maxDuration)
+    setTimeout(reveal, maxDuration);
+})(5000)</script>
+    <script>
+    const locale = localStorage.getItem('valaxy-locale') || 'zh-CN';
+    document.documentElement.setAttribute('lang', locale);
+    </script>
+    
+  <script type="module" crossorigin src="/assets/index.CQEhoKHj.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.CYVBeYYp.js">
+  <link rel="modulepreload" crossorigin href="/assets/framework.BxU7WtNw.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-i18n.COkzp55q.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/@vueuse/motion.CyH62ANl.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/dayjs.D-Oligom.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/pinia.kLFMDsOw.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-router.DSsatk_i.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme.Colg3AqC.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/nprogress.D5yedX_s.js">
+  <link rel="stylesheet" crossorigin href="/assets/style.CA0L3imj.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="modulepreload" crossorigin href="/assets/theme.Colg3AqC.js">
+<link rel="modulepreload" crossorigin href="/assets/about.Dq5pltiA.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.B3mR1rkQ.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 Kaede Rei</title>
+<script data-hid="post-layout">(function applyPostLayouts(layouts) {
+	document.documentElement.dataset.desktopPostLayout = layouts.desktop;
+	document.documentElement.dataset.mobilePostLayout = layouts.mobile;
+})((function readPostLayouts() {
+	const defaults = {
+		version: 2,
+		desktop: "image",
+		mobile: "image"
+	};
+	try {
+		const storage = window.localStorage;
+		const key = "kaede-post-layout-v2";
+		const isDesktop = (mode) => mode === "image" || mode === "text" || mode === "alternate";
+		const isMobile = (mode) => mode === "image" || mode === "text";
+		const saved = storage.getItem(key);
+		if (saved !== null) {
+			const value = JSON.parse(saved);
+			return {
+				version: 2,
+				desktop: value?.version === 2 && isDesktop(value.desktop) ? value.desktop : "image",
+				mobile: value?.version === 2 && isMobile(value.mobile) ? value.mobile : "image"
+			};
+		}
+		const legacy = storage.getItem("kaede-post-layout");
+		const migrated = {
+			version: 2,
+			desktop: isDesktop(legacy) ? legacy : "image",
+			mobile: isMobile(legacy) ? legacy : "image"
+		};
+		if (legacy !== null) storage.setItem(key, JSON.stringify(migrated));
+		return migrated;
+	} catch {
+		return defaults;
+	}
+})())</script>
+<meta name="description" content="Kaede Rei 的机器人项目和联系方式，涵盖机械臂控制、嵌入式系统与系统集成">
+<meta property="og:description" content="Kaede Rei 的机器人项目和联系方式，涵盖机械臂控制、嵌入式系统与系统集成">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:locale:alternate" content>
+<meta property="og:site_name" content="Kaede Rei の 小窝 · 机器人开发与技术笔记">
+<meta property="og:title" content="关于 Kaede Rei">
+<meta property="og:image" content="https://kaede-rei.github.io/images/optimized/hero-1920.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaede-rei.github.io/about">
+<link rel="icon" href="/images/brand/atil-mark.png" type="image/png">
+<meta name="generator" content="Valaxy 0.28.4">
+<meta name="theme-color" content="#F8F5F0">
+<link rel="canonical" href="https://kaede-rei.github.io/about">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于 Kaede Rei">
+<meta name="twitter:description" content="Kaede Rei 的机器人项目和联系方式，涵盖机械臂控制、嵌入式系统与系统集成">
+<meta name="twitter:image" content="https://kaede-rei.github.io/images/optimized/hero-1920.webp">
+</head>
+<body>
+  <div id="app"><!--[--><a class="kaede-skip-link" href="#main-content" data-v-9218f8cb>跳转到正文</a><header class="kaede-navbar" data-v-9218f8cb><div class="kaede-navbar-inner" data-v-9218f8cb><a href="/" class="kaede-brand" data-v-9218f8cb><img src="/images/kaede-rei-avatar.jpg" alt width="36" height="36" data-v-9218f8cb><span data-v-9218f8cb>Kaede Rei</span></a><nav class="kaede-nav-links" aria-label="主导航" data-v-9218f8cb><!--[--><a href="/" class="" data-v-9218f8cb>首页</a><a href="/archives" class="" data-v-9218f8cb>文章</a><a href="/learning-path" class="" data-v-9218f8cb>技术积累</a><a aria-current="page" href="/about" class="router-link-active router-link-exact-active is-current" data-v-9218f8cb>关于</a><!--]--><span class="kaede-nav-indicator" aria-hidden="true" data-v-9218f8cb></span></nav><div class="kaede-nav-tools" data-v-9218f8cb><button type="button" class="kaede-search-trigger" aria-label="搜索文章与学习内容" aria-keyshortcuts="Control+K Meta+K" title="搜索文章与学习内容（Ctrl / ⌘ + K）" data-v-9218f8cb><span class="i-ri-search-line" aria-hidden="true" data-v-9218f8cb></span><kbd data-v-9218f8cb>Ctrl K</kbd></button><label class="kaede-theme-control" data-v-9218f8cb><span class="i-ri-contrast-2-line" aria-hidden="true" data-v-9218f8cb></span><select aria-label="显示主题" title="显示主题" data-v-9218f8cb><option value="auto" data-v-9218f8cb selected>跟随系统</option><option value="light" data-v-9218f8cb>浅色</option><option value="dark" data-v-9218f8cb>深色</option></select></label><button type="button" class="kaede-menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="kaede-mobile-nav" data-v-9218f8cb><span class="kaede-menu-symbol kaede-menu-symbol--open i-ri-menu-line" aria-hidden="true" data-v-9218f8cb></span><span class="kaede-menu-symbol kaede-menu-symbol--close i-ri-close-line" aria-hidden="true" data-v-9218f8cb></span></button></div><nav id="kaede-mobile-nav" class="kaede-mobile-nav" inert aria-label="移动导航" data-v-9218f8cb><!--[--><a href="/" class="" style="--menu-step:0;" data-v-9218f8cb>首页</a><a href="/archives" class="" style="--menu-step:1;" data-v-9218f8cb>文章</a><a href="/learning-path" class="" style="--menu-step:2;" data-v-9218f8cb>技术积累</a><a aria-current="page" href="/about" class="router-link-active router-link-exact-active is-current" style="--menu-step:3;" data-v-9218f8cb>关于</a><!--]--></nav></div></header><main id="main-content" tabindex="-1" class="has-undefined-layout kaede-main" data-v-9218f8cb><section class="kaede-page content" data-route-masthead="profile" data-v-9218f8cb><header class="kaede-page-header"><nav class="kaede-breadcrumb" aria-label="面包屑"><a href="/" class="">首页</a></nav><h1 class="kaede-page-title" tabindex="-1"><span class="kaede-masthead-window"><span class="kaede-masthead-title"><!--[-->关于 Kaede Rei<!--]--></span></span></h1></header><div class="kaede-markdown-frame" data-v-ba08959a><!--[--><article class="about-page"><!--[--><div class="prose"><!--[--><p data-scene-card="row" class="about-intro" data-v-ba08959a><img src="/images/kaede-rei-avatar.jpg" data-scene-part="media" alt="" width="96" height="96" data-v-ba08959a><span data-scene-part="body" data-v-ba08959a>我是 Kaede Rei，华南农业大学本科生、机器人开发者，也是 AgroTech-SCAU 的会长层成员</span></p><h2 id="开发方向" tabindex="-1" data-v-ba08959a>开发方向 <a class="header-anchor" href="#开发方向" aria-label="Permalink to &quot;开发方向&quot;" data-v-ba08959a>​</a></h2><ul data-v-ba08959a><li data-v-ba08959a><strong data-v-ba08959a>机械臂控制</strong> · 从模型和电机的关节映射开始，用实测数据校正重力模型，再回放轨迹检查跟踪误差</li><li data-v-ba08959a><strong data-v-ba08959a>MCU 固件</strong> · 编写电机和传感器驱动，调试舵轮底盘、机械臂和增稳云台。遇到异常时，我会对照总线报文与设备反馈，检查每一步动作</li></ul><p data-v-ba08959a>最近我也在做巡检机器人的整机仿真，关注任务中断后设备有没有停下，以及相机是否拍齐了每个视角</p><p data-v-ba08959a><span id="参与项目" data-v-ba08959a></span></p><h2 id="projects" tabindex="-1" data-v-ba08959a>代表项目 <a class="header-anchor" href="#projects" aria-label="Permalink to &quot;代表项目 {#projects}&quot;" data-v-ba08959a>​</a></h2><ul class="kaede-project-index" role="list" data-v-ba08959a data-v-eb355bfc><!--[--><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/Kaede-Rei/SerialArm-Core" data-v-eb355bfc>SerialArm-Core</a></div><p data-scene-part="body" data-v-eb355bfc>我用 C++17 和 Pinocchio 实现串联机械臂的动力学计算、重力补偿、阻抗与导纳控制，在工作台里核对关节映射、辨识参数并整定增益</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->个人仓库 · <!--]--> 已有 Linux 发行版 · 持续开发</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/Competition-Robot-2026-Atlas" data-v-eb355bfc>Atlas</a></div><p data-scene-part="body" data-v-eb355bfc>我用 STM32 协调舵轮底盘、五轴机械臂和吸盘，通过状态机切换遥控、主从遥操作和自主控制。比赛任务由 YASMIN 编排</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 我目前最完整的 MCU 工程 · 计划继续参赛</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/Three-Axis-Stabilized-Gimbal" data-v-eb355bfc>三轴增稳云台</a></div><p data-scene-part="body" data-v-eb355bfc>我在团队中开发云台固件，处理电机上电握手、手动重瞄和三轴增益整定。手动调整后，控制器检查反馈与机械限位，再按当前朝向恢复增稳</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 固件开发与实机调试中</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/Kaede-Rei/Dual-DM-Arm-LeRobot/tree/IL-RL" data-v-eb355bfc>Dual-DM-Arm-LeRobot</a></div><p data-scene-part="body" data-v-eb355bfc>我将 Dynamixel 主臂和达妙从臂接入 LeRobot，采集单臂和双臂示教数据。录制后，我用脚本平滑轨迹、插值处理数据，再训练和运行 ACT 与 SmolVLA 策略</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->个人仓库 · <!--]--> 个人实验 · IL-RL 分支</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/Embedded-Electronic-Control-Standard" data-v-eb355bfc>Shared MCU SDK</a></div><p data-scene-part="body" data-v-eb355bfc>我把板级 I/O、设备协议和应用状态机分开。达妙与大疆电机使用同一套控制接口，各自的驱动负责报文编解码，应用层只处理控制目标和反馈</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 协会共用模块 · 从整车开发中提取</p><!----></li><!--]--></ul><h2 id="系统集成与其他探索" tabindex="-1" data-v-ba08959a>系统集成与其他探索 <a class="header-anchor" href="#系统集成与其他探索" aria-label="Permalink to &quot;系统集成与其他探索&quot;" data-v-ba08959a>​</a></h2><ul class="kaede-project-index" role="list" data-v-ba08959a data-v-eb355bfc><!--[--><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/AT-System-Integration" data-v-eb355bfc>ATIL Robot Studio</a></div><p data-scene-part="body" data-v-eb355bfc>我开发任务运行模块，用行为树编排各个 ROS 2 子系统的动作，用层级状态机管理任务进度。取消任务后，运行模块会核对设备的停止回执</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 已有 Linux 发行版 · 持续开发</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/Inspection-Robot" data-v-eb355bfc>Inspection-Robot</a></div><p data-scene-part="body" data-v-eb355bfc>我负责花草巡检项目，和团队在 ROS 2 与 MuJoCo 中联调协会已有的导航系统、机械臂和腕部相机，完成两站六视角拍摄并验证缺拍检测</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 巡检仿真与整机集成 · 进行中</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/Handeye-Calibration-App" data-v-eb355bfc>Handeye Calibration</a></div><p data-scene-part="body" data-v-eb355bfc>面向眼在手上场景的可视化手眼标定工作台，将相机与机器人数据接入统一流程，串联采样、诊断求解和独立验证</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 公开工具 · 眼在手上流程</p><!----></li><li data-scene-card="row" data-v-eb355bfc><div data-scene-part="title" data-v-eb355bfc><a class="kaede-project-index-name" href="https://github.com/AgroTech-SCAU/Competition-Robot-2026-Longinus" data-v-eb355bfc>Longinus</a></div><p data-scene-part="body" data-v-eb355bfc>我尝试将 Atlas 的部分底盘代码迁移到公共 SDK，分离设备驱动与整车控制逻辑，整机验证尚未完成</p><p data-scene-part="meta" class="kaede-project-index-meta" data-v-eb355bfc><!--[-->组织项目 · <!--]--> 集成与验证中</p><!----></li><!--]--></ul><h2 id="我在-atil-的工作" tabindex="-1" data-v-ba08959a>我在 ATIL 的工作 <a class="header-anchor" href="#我在-atil-的工作" aria-label="Permalink to &quot;我在 ATIL 的工作&quot;" data-v-ba08959a>​</a></h2><p data-v-ba08959a>我和各项目负责人一起安排跨组协作、协调设备使用、跟进联调进度，也维护协会的项目导航和仓库模板</p><a href="/agrotech" class="about-association" data-scene-card="row" data-v-ba08959a><picture class="atil-brand-mark" data-scene-part="media" data-v-ba08959a data-v-1cdc9fc7><source type="image/webp" srcset="/images/brand/atil-mark-256.webp 256w, /images/brand/atil-mark-512.webp 512w" sizes="(max-width: 640px) 56px, 72px" data-v-1cdc9fc7><img src="/images/brand/atil-mark.png" alt="" width="1254" height="1254" loading="lazy" decoding="async" data-v-1cdc9fc7></picture><span data-scene-part="title" data-v-ba08959a>查看我在 ATIL 的工作</span></a><h2 id="阅读与交流" tabindex="-1" data-v-ba08959a>阅读与交流 <a class="header-anchor" href="#阅读与交流" aria-label="Permalink to &quot;阅读与交流&quot;" data-v-ba08959a>​</a></h2><p data-v-ba08959a>技术笔记记录设计取舍和调试过程，技术积累按主题整理我在嵌入式电控与机械臂系统开发中的学习和实践</p><p data-v-ba08959a>技术问题可以在对应公开仓库讨论，也可以通过邮箱联系我</p><ul data-v-ba08959a><li data-v-ba08959a>GitHub <a href="https://github.com/Kaede-Rei" data-v-ba08959a>Kaede-Rei</a></li><li data-v-ba08959a>邮箱 <a href="mailto:kaerei86@gmail.com" data-v-ba08959a>kaerei86@gmail.com</a></li><li data-v-ba08959a>文章订阅 <a href="/atom.xml" data-v-ba08959a>RSS</a></li></ul><!--]--><!--[--><!--]--></div><!--]--><!----><!----></article><!--]--><!--[--><!--]--><!--[--><!--]--></div></section></main><footer class="kaede-footer" data-v-9218f8cb><div data-v-9218f8cb><a href="/" class="kaede-footer-name" data-v-9218f8cb>Kaede Rei の 小窝</a><p data-v-9218f8cb>记录代码、工具与机器人开发中的具体问题</p></div><div class="kaede-footer-links" data-v-9218f8cb><a href="/links" class="" data-v-9218f8cb>友情链接</a><a href="https://github.com/Kaede-Rei" data-v-9218f8cb>GitHub</a><a href="mailto:kaerei86@gmail.com" data-v-9218f8cb>邮箱</a><a href="/atom.xml" data-v-9218f8cb>RSS</a></div><small data-v-9218f8cb>© 2026 Kaede Rei · 由 Valaxy 驱动 · 布局参考 <a href="https://github.com/hairyf/valaxy-theme-hairy" data-v-9218f8cb>Hairy</a></small></footer><!----><!--[--><!--]--><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"app":{"showLoading":true}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://kaede-rei.github.io/#identity","@type":"Person","name":"Kaede Rei","url":"https://kaede-rei.github.io/","image":{"@id":"https://kaede-rei.github.io/#/schema/image/1"},"sameAs":["https://github.com/Kaede-Rei","https://space.bilibili.com/24410561","mailto:kaerei86@gmail.com","/atom.xml"]},{"@id":"https://kaede-rei.github.io/#website","@type":"WebSite","dateModified":"2026-12-25T16:10:26.854Z","datePublished":"2026-12-25T16:10:26.854Z","inLanguage":"zh-CN","name":"关于 Kaede Rei","url":"https://kaede-rei.github.io/","publisher":{"@id":"https://kaede-rei.github.io/#identity"}},{"@id":"https://kaede-rei.github.io/#webpage","@type":"WebPage","description":"Kaede Rei 的机器人项目和联系方式，涵盖机械臂控制、嵌入式系统与系统集成","name":"关于 Kaede Rei","url":"https://kaede-rei.github.io/","about":{"@id":"https://kaede-rei.github.io/#identity"},"isPartOf":{"@id":"https://kaede-rei.github.io/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://kaede-rei.github.io/"]}]},{"@id":"https://kaede-rei.github.io/#/schema/image/1","@type":"ImageObject","contentUrl":"https://kaede-rei.github.io/images/kaede-rei-avatar.jpg","inLanguage":"zh-CN","url":"https://kaede-rei.github.io/images/kaede-rei-avatar.jpg"}]}</script>
+  
+</body>
+</html>
